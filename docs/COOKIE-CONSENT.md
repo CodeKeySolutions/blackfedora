@@ -1,9 +1,10 @@
 # Optional analytics and advertising
 
 The consent controls are implemented in `client/core/cookies.js`. Google Analytics
-4 is supported directly or through Google Tag Manager. AdSense remains disabled
-pending selection and integration of a certified consent platform. Do not paste
-tracker scripts directly into the HTML.
+4 is supported directly or through Google Tag Manager. AdSense uses Google
+Privacy & messaging and requires both the player's local advertising choice and
+the CMP's live consent result. Leave the CMP script URL empty to keep ads disabled.
+Do not paste additional tracker or AdSense tags directly into the HTML or GTM.
 
 ## Your Google Tag Manager container
 
@@ -17,8 +18,9 @@ GA4_MEASUREMENT_ID=
 
 Restart `blackfedora.service` afterward. GTM takes precedence if both IDs are set.
 The container is never downloaded until analytics consent is granted. Accepting
-advertising alone does not load GTM or ads. The application queues analytics
-consent before loading GTM; all Google advertising consent signals remain denied.
+advertising alone does not load GTM. The application queues analytics
+consent before loading GTM; its Google advertising consent-mode signals remain denied.
+AdSense is handled separately through the CMP and TCF.
 Withdrawal clears accessible GA cookies and reloads the page, which blocks GTM
 on the next load. Changes also apply across tabs.
 
@@ -56,7 +58,7 @@ the production `.env`, then restart. The direct adapter applies the settings
 above, sends one sanitized page view after opt-in, and never enables Google
 advertising signals. Disable Enhanced Measurement in the stream here as well.
 
-## AdSense setup still needed
+## Google Privacy & messaging and AdSense
 
 Your publisher ID is `ca-pub-2291100587432740`. The public `client/ads.txt` contains
 `google.com, pub-2291100587432740, DIRECT, f08c47fec0942fa0`, following
@@ -66,22 +68,78 @@ can read it. Publishing this seller declaration does not load advertising script
 or enable ads. After deploying, check `https://YOUR-DOMAIN/ads.txt` and use the
 AdSense Sites page to request an ads.txt recheck.
 
-Choose a Google-certified consent management platform (CMP). The existing custom checkbox is not a certified CMP.
-Google requires a certified CMP integrated with the IAB TCF for personalized ads
-in the EEA, UK, and Switzerland. Google's Privacy & messaging is one available
-option; creating and publishing its message requires access to your AdSense account.
-Keep advertising tags out of GTM until that integration is complete.
+The selected CMP is **Google Privacy & messaging**. The application's checkbox
+does not replace its consent dialog. Publishing a message needs access to your
+AdSense account; it cannot be completed from this repository.
 
-After a CMP is chosen, connect its consent and revocation APIs, update this policy
-with the actual ad partners and cookies, bump the consent version, configure the
-ad placements and any required `ads.txt`, and verify real ad requests against the
-CMP's choices. A boolean environment variable claiming CMP readiness is not a
-substitute for these working signals.
+1. In AdSense, open **Privacy & messaging → European regulations → Create**
+   (or **Manage**, then create/edit the message).
+2. Select your production site and languages. Provide your actual privacy policy
+   URL; the cookie policy alone does not document all account, security, or payment
+   processing. Select the ad partners and review their purposes.
+3. Turn **Do not consent** on so refusal is available on the first screen. Keep
+   choices freely accessible and publish the message.
+4. This application manages GA4 consent separately. Leave Google's optional
+   consent-mode integration off for this setup, so the CMP does not overwrite the
+   independent analytics category. AdSense reads the CMP's TCF signals directly.
+5. For Auto ads, enable and review placements in **Ads → By site → Edit**. Avoid
+   formats that obscure navigation, account forms, or gameplay controls. The
+   integration loads the Auto ads publisher script, not manually placed ad units.
+6. Set the following in the production `.env`, then restart the service:
+
+```dotenv
+ADSENSE_PUBLISHER_ID=ca-pub-2291100587432740
+GOOGLE_CMP_SCRIPT_URL=https://fundingchoicesmessages.google.com/i/pub-2291100587432740?ers=1
+```
+
+The publisher-specific Google loader above returned HTTP 200 with JavaScript
+during setup. This verifies the loader endpoint, not message publication, account
+approval, ad eligibility, or the production site's consent behaviour. The
+European regulations screen may not expose a separate tagging field. Google
+normally deploys messages through publisher tags; a standalone messaging tag is
+also available via **Ad blocking recovery → Tagging**, without needing to publish
+an ad-blocking-recovery message. Do not enable a recovery wall for players who
+reject optional advertising.
+
+The application loads the messaging script only when a player opts into the
+local advertising category or opens **Google privacy settings**. It subscribes to
+the live TCF API using `CONSENT_API_READY` and `addEventListener`; unknown, failed,
+loading, or refused states keep ads off. Applicable consent requires Google as a
+permitted vendor, device-storage consent, and the bases needed for basic ads.
+Personalized ads additionally require the corresponding personalization choices.
+Google's ad tag still validates the full TC string, restrictions, and eligibility.
+Outside the applicable region, explicit local advertising opt-in is still required
+and the integration requests non-personalized ads.
+
+While the CMP dialog is open, new ad requests pause. Withdrawing the local choice
+or changing the CMP to refuse ads pauses requests, removes accessible first-party
+ad cookies, and reloads the page. A prior CMP grant cannot override a local refusal.
+The Google consent record is not silently erased: use **Google privacy settings**
+to change the vendor record, and **Reject optional cookies** to stop this site's
+optional services immediately. Third-party cookies require browser controls to remove.
+
+### Verify on the live HTTPS domain
+
+- With cleared site data, confirm neither the CMP nor AdSense loads before any choice.
+- Reject optional cookies: the game must remain usable with no ad requests.
+- Allow advertising: the Google message should appear, while AdSense stays blocked until a valid decision is received.
+- Refuse Google consent and reload: no ads should load despite the local advertising category being selected.
+- Grant eligible consent: check AdSense requests and your intended Auto ads placements.
+- Open Google privacy settings, refuse, and verify ads stop. Also test the one-click local withdrawal.
+- Test CMP blocking/network failure: ads must remain off.
+
+To preview a published European message, use
+`https://YOUR-DOMAIN/?fc=alwaysshow&fctype=gdpr`, then opt into advertising or open
+Google privacy settings so the messaging script loads. Do not infer successful
+production integration from the mocked automated tests; live CMP and ad serving
+depend on your published account settings and domain approval.
 
 References: [Google's CMP requirement](https://support.google.com/adsense/answer/13554116?hl=en),
 [Google Privacy & messaging setup](https://support.google.com/adsense/answer/10960768?hl=en),
 [GA4 cookie configuration](https://developers.google.com/analytics/devguides/collection/ga4/reference/config),
 and [Google's analytics opt-out control](https://developers.google.com/tag-platform/security/guides/privacy).
+See also the [Google Privacy & messaging API](https://developers.google.com/funding-choices/fc-api-docs)
+and [AdSense request pausing and personalization](https://support.google.com/adsense/answer/7670312?hl=en).
 
 ## Current behaviour
 

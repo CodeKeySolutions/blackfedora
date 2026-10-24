@@ -97,6 +97,7 @@ function initializeGooglePrivacy(publisherId, cmpScriptUrl) {
     script.async = true;
     script.src = cmpScriptUrl;
     script.onerror = () => {
+      cmpPending = false;
       permission = { allowed: false };
       reconcile();
       if (status) status.textContent = "Google privacy settings could not load. Ads remain off.";

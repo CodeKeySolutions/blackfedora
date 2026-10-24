@@ -10,7 +10,7 @@ umask 077
 
 base=/opt/blackfedora
 state=/var/lib/blackfedora
-branch=main
+branch=master
 repo="$base/repo"
 db="$state/blackfedora.sqlite"
 exec 9>/run/lock/blackfedora-update.lock

@@ -186,8 +186,9 @@ advertising choices. Optional categories default to off; choices last up to 180
 days and can be changed or withdrawn in the footer. Earlier notice acknowledgements
 do not grant tracking permission. This does not accept separate Terms of Service.
 Google Analytics 4 can be configured directly or through Tag Manager and loads
-only after analytics consent. AdSense remains disabled pending a certified consent
-platform integration. Follow [the tracking integration guide](docs/COOKIE-CONSENT.md).
+only after analytics consent. AdSense supports Google Privacy & messaging, with ad
+requests gated by local opt-in and the CMP's live consent result. Its loader URL
+defaults to blank; publish your message and follow [the tracking integration guide](docs/COOKIE-CONSENT.md) to enable it.
 
 The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
 and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.

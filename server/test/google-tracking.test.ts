@@ -108,6 +108,12 @@ test('AdSense waits for local opt-in and live Google CMP consent, pauses during 
     assert.equal(b.scripts.length, 2);
     assert.match(b.scripts[1].src, /adsbygoogle.js\?client=ca-pub-2291100587432740$/);
     assert.equal(b.fakeWindow.adsbygoogle.requestNonPersonalizedAds, 0);
+    let reviews = 0;
+    b.fakeWindow.googlefc.showRevocationMessage = () => { reviews++; };
+    b.click('cookie-google-review');
+    b.fakeWindow.googlefc.callbackQueue.at(-1).CONSENT_API_READY();
+    assert.equal(reviews, 1);
+    assert.equal(b.scripts.length, 2, 'review must reuse the loaded CMP');
     notify({ ...granted, eventStatus: 'cmpuishown' }, true);
     assert.equal(b.fakeWindow.adsbygoogle.pauseAdRequests, 1);
     b.click('cookie-save');
