@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:03,000
+One city. No rounds.
+A persistent, text-based mafia RPG.
+
+2
+00:00:03,000 --> 00:00:06,000
+Work the streets.
+Take jobs. Build your reputation.
+
+3
+00:00:06,000 --> 00:00:09,000
+Craft. Trade. Make your move.
+Make equipment. Trade with players.
+
+4
+00:00:09,000 --> 00:00:12,000
+Build your family.
+Find your crew. Compete for turf.
+
+5
+00:00:12,000 --> 00:00:15,000
+Make your name.
+Enter Marrow Bay. Play in your browser.
