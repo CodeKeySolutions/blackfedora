@@ -33,8 +33,8 @@ as_app git -C "$repo" archive "$revision" | as_app tar -x -C "$release"
   # Tests must not inherit production cookie settings or live credentials.
   as_app env NODE_ENV=test npm ci --include=dev
   as_app env NODE_ENV=test npm run typecheck
-  as_app env NODE_ENV=test npm test
   as_app env NODE_ENV=test npm run build:client
+  as_app env NODE_ENV=test npm test
   as_app ln -s "$state/.env" .env
   # Validate the real production configuration before stopping the running app.
   as_app env NODE_ENV=production node --import=tsx --input-type=module -e \
