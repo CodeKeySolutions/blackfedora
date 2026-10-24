@@ -312,6 +312,7 @@ plan. The local health check does not verify domain DNS, HTTPS, or Stripe paymen
 | Stripe key rejected | Use a live secret/restricted key with `NODE_ENV=production`, or leave it blank to disable purchases. |
 | Permission denied fetching GitHub | Verify the application's deploy key and `known_hosts`, using `sudo -u blackfedora ssh -T git@github.com`. |
 | Repeated attempts to deploy the same commit | Inspect the updater journal for failed builds, tests, configuration validation, or health checks. |
+| `npm ci` reports a missing lockfile | Run `npm install` in your development checkout, then commit and push both `package.json` and `package-lock.json` to the deployment branch. Uncommitted files in the VPS checkout are not included in release archives. |
 | Nginx returns 502 | Check `blackfedora.service`, its journal, and the configured port (8788 in this guide). |
 
 The updater and systemd/Nginx files are installed as root-owned system files.

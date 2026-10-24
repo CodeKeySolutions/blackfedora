@@ -30,6 +30,10 @@ install -d -o blackfedora -g blackfedora -m 0750 "$release"
 as_app git -C "$repo" archive "$revision" | as_app tar -x -C "$release"
 (
   cd "$release"
+  if [[ ! -s package-lock.json ]]; then
+    echo "Deployment requires package-lock.json committed to GitHub branch '$branch'. Run npm install locally, commit package.json and package-lock.json together, and push." >&2
+    exit 1
+  fi
   # Tests must not inherit production cookie settings or live credentials.
   as_app env NODE_ENV=test npm ci --include=dev
   as_app env NODE_ENV=test npm run typecheck
