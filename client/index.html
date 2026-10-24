@@ -12,15 +12,21 @@
 </head>
 <body>
 <aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-heading" hidden>
-  <div><h2 id="cookie-heading">Cookies in the city</h2><p>We use a necessary cookie to keep you signed in and browser storage to remember your appearance and this notice. Read our <a href="/cookies.html">cookie policy</a> before accepting. There are no advertising or analytics cookies in the game.</p><p class="sm mut">Accepting acknowledges the cookie policy. You can keep browsing without dismissing this notice.</p></div>
-  <button id="cookie-accept" class="btn pri" type="button">Accept cookies</button>
+  <div><h2 id="cookie-heading">Your cookie choices</h2><p>Necessary storage keeps you signed in and remembers your settings. Optional analytics helps measure how the game is used; optional advertising supports ad delivery and measurement. Optional services stay off until you choose them, and only run when a provider has been configured. Read the <a href="/cookies.html">cookie policy</a>.</p><p class="sm mut">You can play with optional cookies rejected. Change your choices or withdraw consent at any time using the footer controls.</p>
+    <fieldset class="cookie-categories"><legend>Choose optional categories</legend>
+      <label><input type="checkbox" checked disabled> Necessary — always on</label>
+      <label><input id="cookie-analytics" type="checkbox"> Analytics — optional</label>
+      <label><input id="cookie-advertising" type="checkbox"> Advertising — optional</label>
+    </fieldset>
+    <div class="cookie-actions"><button id="cookie-accept" class="btn" type="button">Accept all</button><button id="cookie-reject" class="btn" type="button">Reject optional</button><button id="cookie-save" class="btn" type="button">Save choices</button></div>
+  </div>
 </aside>
 <div class="wrap">
   <header class="top" id="top" hidden><div id="hud"></div></header>
   <div class="shell" id="shell" hidden><nav id="nav" aria-label="City"></nav><main id="main"></main></div>
   <div id="gate" class="gate"></div>
 </div>
-<footer class="cookie-notice">We use a sign-in cookie and browser storage for appearance preferences. <a href="/cookies.html">Cookie policy</a> · <button id="cookie-review" class="btn link" type="button">Review cookie notice</button></footer>
+<footer class="cookie-notice"><a href="/cookies.html">Cookie policy</a> · <button id="cookie-review" class="btn link" type="button">Cookie settings</button> · <button id="cookie-withdraw" class="btn link" type="button">Reject optional cookies</button> <button id="cookie-google-review" class="btn link" type="button" hidden>Google privacy settings</button><span id="cookie-status" class="cookie-status" role="status"></span></footer>
 <div id="toasts" aria-live="polite"></div>
 <script type="module" src="/main.js"></script>
 </body>

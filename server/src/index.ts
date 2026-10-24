@@ -21,6 +21,10 @@ const app = createApp({
   store,
   clientDir: cfg.clientDir,
   trustProxy: cfg.trustProxy,
+  ga4MeasurementId: cfg.ga4MeasurementId,
+  gtmContainerId: cfg.gtmContainerId,
+  adsensePublisherId: cfg.adsensePublisherId,
+  googleCmpScriptUrl: cfg.googleCmpScriptUrl,
   payments: createPayments({ secretKey: cfg.stripeSecretKey, webhookSecret: cfg.stripeWebhookSecret, publicUrl: cfg.publicUrl, currency: cfg.storeCurrency }),
   artDrawer: cfg.anthropicKey ? anthropicDrawer(cfg.anthropicKey, cfg.anthropicModel) : null,
 });

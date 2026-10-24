@@ -15,7 +15,8 @@
     <p>This policy explains the cookies and similar browser storage used by BlackFedora. Cookies are small values a website stores in your browser and receives with later requests. Local storage keeps values on your device until they are removed.</p>
 
     <h2>What we use</h2>
-    <p>We use functional storage to keep you signed in and remember your appearance settings. The game application does not install advertising cookies or analytics trackers. We do not ask you to accept tracking cookies to play.</p>
+    <p>We use necessary storage to keep you signed in and remember your appearance and cookie choices. Analytics and advertising are optional categories, disabled until you explicitly allow them. Rejecting optional cookies does not prevent you from playing.</p>
+    <p>Optional analytics is provided by Google Analytics 4, either directly or through Google Tag Manager, when configured by the operator. Google tags load only after analytics consent. AdSense advertising is not enabled: the advertising choice is remembered, but Google advertising consent remains denied until a compatible consent platform is integrated. Earlier cookie choices are not treated as permission for these newly named services.</p>
     <div class="cookie-table" tabindex="0" role="region" aria-label="Cookie and browser storage details">
       <table>
         <caption>Storage used by the BlackFedora application</caption>
@@ -23,12 +24,23 @@
         <tbody>
           <tr><th scope="row"><code>BlackFedora.session</code><br>First-party cookie</th><td>Keeps you signed in after registration or login. Contains a random session token, not your password. Sent only to this site's <code>/api</code> routes. It is inaccessible to page JavaScript, uses SameSite=Lax, and is HTTPS-only in production.</td><td>Up to 30 days from sign-in. Signing out clears this cookie and revokes that session. Sessions can also end earlier for account security.</td></tr>
           <tr><th scope="row"><code>BlackFedora.theme</code><br>First-party local storage</th><td>Remembers light, dark, or device-default appearance on this browser. It does not contain a login token or password. Your account also saves your selected theme on the server.</td><td>No automatic expiry. Retained until overwritten or you clear this site's browser data.</td></tr>
-          <tr><th scope="row"><code>BlackFedora.cookiesAcknowledged</code><br>First-party local storage</th><td>Stores the version of the cookie notice you acknowledged using Accept cookies. This is a browser preference, not consent to advertising or analytics and not acceptance of separate Terms of Service.</td><td>No automatic expiry. A revised notice is shown again when its version changes. Clear this site's browser data to remove the stored acknowledgement.</td></tr>
+          <tr><th scope="row"><code>BlackFedora.cookieConsent</code><br>First-party local storage</th><td>Remembers your separate analytics and advertising choices, the policy version, and the time you chose. Necessary storage remains enabled. This does not accept separate Terms of Service.</td><td>Choices are valid for up to 180 days, or until the policy version changes or you clear this site's browser data. Expired choices are ignored and you are asked again; the stored record is replaced when you save a new choice.</td></tr>
+          <tr><th scope="row"><code>BlackFedora.cookiesAcknowledged</code><br>Legacy first-party local storage</th><td>An older notice acknowledgement. It does not grant permission for analytics or advertising. Removed when you save a new cookie choice.</td><td>No automatic browser expiry; retained until removed or you clear site data.</td></tr>
           <tr><th scope="row"><code>BlackFedora.token</code><br>Legacy first-party local storage</th><td>Only for older players who already have a stored login token. The application reads it to support account migration; new sign-ins use the session cookie instead.</td><td>Removed after a successful sign-in or account claim, or when you clear this site's browser data. An unused legacy value has no automatic browser expiry.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>The session cookie is necessary for the signed-in service you request. Theme storage remembers your appearance preference. These functional uses are described here without an advertising or analytics consent prompt.</p>
+    <p>The session cookie is necessary for the signed-in service you request. Theme storage remembers your appearance preference. Cookie-choice storage remembers both acceptance and rejection. These uses remain available regardless of your optional choices.</p>
+
+    <h2>Optional analytics and advertising</h2>
+    <p>Analytics can help measure page use and understand how the game performs. Advertising can support ad delivery, personalization, and measurement. These categories require separate choices. Neither checkbox is selected by default, and continued browsing does not give consent.</p>
+    <p>Use Accept all to allow both categories, Reject optional to refuse both, or select categories and choose Save choices. Future integrations must load only after consent for their category, stop collection when consent is withdrawn, and remove cookies they can control. We cannot delete cookies stored on a third party's domain; you can remove those through your browser's site-data controls.</p>
+    <h3>Google Analytics 4 and Google Tag Manager</h3>
+    <p>Provider: Google Ireland Limited / Google LLC. Analytics measures visits and how the game is used. Google receives network information such as your IP address and browser/device details, plus configured page information. The application sends a fixed page title and a page address without query parameters or fragments; it does not intentionally send passwords, session tokens, usernames, chat, or payment details. The Tag Manager container must be configured to use these sanitized fields.</p>
+    <p>GA4 can create first-party cookies named <code>_ga</code> and <code>_ga_&lt;stream identifier&gt;</code> to distinguish browsers and sessions. Our direct integration sets their maximum lifetime to 180 days without rolling renewal, and disables Google signals and ad personalization. A Tag Manager deployment must use the same settings described in the installation guide. Rejecting or withdrawing analytics prevents future loading; withdrawing after tags have loaded clears accessible GA cookies and reloads the page to stop the running tags.</p>
+    <p>Google may process data outside your country. See <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites using its services</a>. Data already collected before withdrawal is not automatically erased by clearing cookies.</p>
+    <h3>Google AdSense</h3>
+    <p>AdSense is planned but not currently active. No AdSense script or ad requests are added by this application. Before activation, this policy and the consent platform must describe the active ad partners, purposes, cookie lifetimes, and choices. The custom advertising checkbox alone does not replace Google's required consent-platform signals for personalized ads.</p>
 
     <h2>Stripe payments</h2>
     <p>If you choose to buy gold, we redirect you to Stripe-hosted Checkout. We do not embed Stripe's payment JavaScript in the game. Stripe may use its own cookies and storage for checkout, security, fraud prevention, and preferences. These are separate from the application storage listed above.</p>
@@ -38,12 +50,13 @@
     <p>The game loads fonts from Google Fonts, which means your browser connects to Google's font servers and sends request information such as your IP address and browser headers. This is separate from our sign-in cookie. See <a href="https://fonts.google.com/faq">Google Fonts' privacy information</a>. This policy page uses local styles and does not load external fonts or payment scripts.</p>
 
     <h2>Your choices</h2>
-    <p>The game's Accept cookies button acknowledges this policy and dismisses the notice on this browser. You can reopen it using Review cookie notice in the site footer. Accepting does not enable additional trackers, and you can use the site without dismissing the notice. If your browser blocks local storage, the notice can be dismissed for the current page but may appear again after reloading.</p>
+    <p>Open Cookie settings in the game footer to change your choices. Use Reject optional cookies in that footer to withdraw both optional permissions immediately. Choices apply to this browser, not every device you use. If local storage is blocked, choices apply for the current visit and the notice may appear again when you reload.</p>
+    <p><a href="/?cookie-settings=1">Open cookie settings in the game</a>.</p>
     <p>You can block or delete cookies and local storage through your browser's site-data or privacy settings. Blocking the session cookie prevents you from staying signed in and playing. Removing local theme storage resets the browser's remembered preference; your saved account theme may be applied again after sign-in.</p>
     <p>Use Sign out in the game to end the current session. Clearing browser data removes your local copy of a token; it does not itself revoke a server session or delete your account, character, or server-saved progress.</p>
 
     <h2>Changes to this policy</h2>
-    <p>We will update this page when the application's storage changes. If we introduce optional tracking that requires consent, we will request that consent before activating it. Hosting or security services added by a website operator may use additional cookies and must be reflected in this policy.</p>
+    <p>We will update this page and request fresh consent when providers or purposes materially change. Earlier notice acknowledgements are not treated as permission for new tracking. Hosting or security services added by a website operator may use additional cookies and must be reflected in this policy.</p>
     <p><a href="/">Return to the city</a></p>
   </main>
 </body>

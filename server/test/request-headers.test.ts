@@ -6,6 +6,27 @@ import { createApp } from '../src/http.ts';
 import { MemoryStore } from '../src/store/memory.ts';
 import { checkRequestHeaders } from '../src/request-headers.ts';
 import { BROWSER_AGENT } from './browser-client.ts';
+import { fileURLToPath } from 'node:url';
+
+test('ads.txt is readable by crawlers without exposing other routes', async () => {
+  const store = new MemoryStore();
+  const app = createApp({ store, clientDir: fileURLToPath(new URL('../../client', import.meta.url)) });
+  await new Promise<void>(resolve => app.server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + (app.server.address() as AddressInfo).port;
+  try {
+    const headers = { 'user-agent': 'Google-adstxt' };
+    const response = await fetch(base + '/ads.txt', { headers });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') || '', /text\/plain/);
+    assert.equal((await response.text()).trim(), 'google.com, pub-2291100587432740, DIRECT, f08c47fec0942fa0');
+    const head = await fetch(base + '/ads.txt', { method: 'HEAD', headers });
+    assert.equal(head.status, 200);
+    assert.equal(await head.text(), '');
+    assert.equal((await fetch(base + '/ads.txt', { method: 'POST', headers })).status, 403);
+    assert.equal((await fetch(base + '/api/me', { headers })).status, 403);
+    assert.equal((await fetch(base + '/', { headers })).status, 403);
+  } finally { app.close(); await store.close(); }
+});
 
 test('headers: reject script clients before pages, artwork and API handlers', async () => {
   const store = new MemoryStore();

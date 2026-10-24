@@ -11,8 +11,8 @@ export function checkRequestHeaders(req: IncomingMessage, pathname: string): { s
     if (SINGLE_HEADERS.has(name) && seen.has(name)) return { status: 400, code: 'invalid_headers' };
     seen.add(name);
   }
-  // Keep a single read-only endpoint usable by uptime monitors.
-  if (pathname === '/api/health' && (req.method === 'GET' || req.method === 'HEAD')) return null;
+  // Public read-only resources for uptime monitors and ad seller verification.
+  if ((pathname === '/api/health' || pathname === '/ads.txt') && (req.method === 'GET' || req.method === 'HEAD')) return null;
   const agent = req.headers['user-agent'] || '';
   const accept = req.headers.accept || '';
   if (!agent.trim() || agent.length > 1024 || /[\x00-\x1f\x7f]/.test(agent) ||

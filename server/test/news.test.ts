@@ -93,7 +93,10 @@ test('news: authors pull their own articles, staff pull anyone\'s, others cannot
     await s.setRoles('moddy', ['moderator']);
     assert.ok((await s.news(ink.cookie, 'post', story)).json.result.ok);
     assert.ok((await s.news(other.cookie, 'post', { title: 'Rail Strike Looms', body: 'Workers at the yards say they will walk out on Monday.' })).json.result.ok);
-    const [penny, inky] = await s.paper(joe.cookie);
+    // Posts may share a timestamp; identify authors without relying on tie order.
+    const paper = await s.paper(joe.cookie);
+    const penny = paper.find(post => post.by === other.uid)!;
+    const inky = paper.find(post => post.by === ink.uid)!;
 
     assert.equal((await s.news(joe.cookie, 'remove', { id: inky.id })).status, 403);
     assert.equal((await s.news(other.cookie, 'remove', { id: inky.id })).status, 403, 'reporters cannot pull each other');
@@ -103,7 +106,7 @@ test('news: authors pull their own articles, staff pull anyone\'s, others cannot
     assert.equal((await s.news(mod.cookie, 'remove', { id: penny.id })).json.result.ok, false);
 
     const log = (await s.call('/api/mod', mod.cookie)).json.log;
-    assert.deepEqual(log.slice(0, 2).map((e: any) => e.a + ':' + e.reason), ['delnews:pulled by staff', 'delnews:pulled by its author']);
+    assert.deepEqual(log.filter((e: any) => e.a === 'delnews').map((e: any) => e.reason).sort(), ['pulled by its author', 'pulled by staff']);
   } finally { await s.close(); }
 });
 

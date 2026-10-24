@@ -20,6 +20,10 @@ import { createPayments } from './payments.ts';
 import type { Payments } from './payments.ts';
 
 export interface AppOptions {
+  ga4MeasurementId?: string;
+  gtmContainerId?: string;
+  adsensePublisherId?: string;
+  googleCmpScriptUrl?: string;
   store: Store;
   clientDir?: string;
   artDrawer?: ArtDrawer | null;
@@ -133,7 +137,11 @@ export function createApp(opts: AppOptions): { server: Server; hub: Hub; close()
     }
     switch (route) {
       case 'GET /api/health': return send(res, 200, { ok: true });
-      case 'GET /api/config': return send(res, 200, { art: !!opts.artDrawer, store: payments.enabled ? payments.mode : '' });
+      case 'GET /api/config': return send(res, 200, {
+        art: !!opts.artDrawer, store: payments.enabled ? payments.mode : '',
+        ga4MeasurementId: opts.ga4MeasurementId || '', gtmContainerId: opts.gtmContainerId || '',
+        adsensePublisherId: opts.adsensePublisherId || '', googleCmpScriptUrl: opts.googleCmpScriptUrl || '',
+      });
       case 'POST /api/register': {
         const ip = ipOf(req);
         if (!registerLimiter.take(ip)) throw new HttpError(429, 'slow_down');

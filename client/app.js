@@ -17,6 +17,9 @@ import { showToast } from "./components/toast.js";
 import { configureAuthentication } from "./features/auth/actions.js";
 import { bindEvents } from "./app/events.js";
 import { handleCheckoutReturn } from "./features/store/actions.js";
+import { initializeGoogleAnalytics } from "./core/google-analytics.js";
+import { initializeGoogleTagManager } from "./core/google-tag-manager.js";
+import { initializeGooglePrivacy } from "./core/google-privacy.js";
 
 let hasStarted = false;
 
@@ -45,6 +48,9 @@ async function boot() {
   try {
     const config = await requestApi("GET", "/api/config");
     viewState.artEnabled = !!config.art;
+    initializeGooglePrivacy(config.adsensePublisherId, config.googleCmpScriptUrl);
+    if (config.gtmContainerId) initializeGoogleTagManager(config.gtmContainerId);
+    else initializeGoogleAnalytics(config.ga4MeasurementId);
   } catch {
     return showAccountGate("error");
   }
