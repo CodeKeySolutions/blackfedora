@@ -376,6 +376,20 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
   #toasts{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 
+/* Cookie information is always reachable, including before sign-in. */
+.cookie-notice{max-width:1180px;margin:20px auto;padding:12px;border-top:1px solid var(--line);font:13px/1.6 var(--sans);color:var(--mut);text-align:center}
+.cookie-notice a,.cookie-policy a,.ld-note a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.cookie-policy{max-width:900px;margin:24px auto;padding:24px;background:var(--panel);border:1px solid var(--line);font:16px/1.65 var(--sans)}
+.cookie-policy h1{font:700 36px/1.2 var(--print)}
+.cookie-policy h2{margin-top:28px;font:700 24px/1.3 var(--print)}
+.cookie-policy code{font-size:.85em;overflow-wrap:anywhere}
+.cookie-table{overflow-x:auto}
+.cookie-table table{width:100%;min-width:600px;border-collapse:collapse}
+.cookie-table caption{text-align:left;font-weight:700;padding:8px 0}
+.cookie-table th,.cookie-table td{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal}
+.cookie-table th{font-weight:600}
+@media(max-width:600px){.cookie-policy{padding:16px;margin:12px auto}}
+
 /* Gold store */
 .gild{color:var(--brass);text-shadow:0 0 1px var(--brass);font-weight:700;letter-spacing:.02em}
 .ttl{font:italic 12px var(--print);color:var(--mut);white-space:nowrap}

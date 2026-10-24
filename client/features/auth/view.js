@@ -46,6 +46,7 @@ const registerForm = (isClaiming) =>
   field("reg-password", "Password", 'type="password" required minlength="10" autocomplete="new-password"') +
   field("reg-confirm-password", "Confirm password", 'type="password" required minlength="10" autocomplete="new-password"') +
   '<p class="ld-note">At least 10 characters. Your character and progress live on the server, so you can sign in from any browser.</p>' +
+  '<p class="ld-note">Signing in uses a necessary session cookie. Read our <a href="/cookies.html">cookie policy</a> for details and browser storage choices.</p>' +
   '<button type="submit" hidden>Continue</button>' +
   buttonHtml(
     "auth",
@@ -60,7 +61,7 @@ function cardHtml(kind) {
     return (
       '<p class="ld-card-kicker">New in town?</p><h2>Make your name</h2>' +
       registerForm(false) +
-      '<p class="ld-switch">Already in the ledger? ' + buttonHtml("authmode", "Sign in", { to: "login" }, "ld-link") + "</p>"
+      '<p class="ld-switch">Already in the fedora? ' + buttonHtml("authmode", "Sign in", { to: "login" }, "ld-link") + "</p>"
     );
   if (kind === "claim")
     return (
@@ -92,8 +93,8 @@ function landingHtml(kind) {
     '<div class="ld-hero-in">' +
     '<div class="ld-pitch">' +
     '<p class="ld-kicker">A persistent crime city · 1930 to 1960</p>' +
-    '<h1 class="ld-title"><span class="ld-neon">Black</span> <span class="ld-gold">Ledger</span></h1>' +
-    '<p class="ld-lede">Every racket in Marrow Bay is written down somewhere. Start with nothing, take jobs on the waterfront, swear into a family and make sure the ledger remembers your name.</p>' +
+    '<h1 class="ld-title"><span class="ld-neon">Black</span> <span class="ld-gold">Fedora</span></h1>' +
+    '<p class="ld-lede">Every racket in Marrow Bay is written down somewhere. Start with nothing, take jobs on the waterfront, swear into a family and make sure the fedora remembers your name.</p>' +
     '<ul class="ld-points"><li>Free to play in your browser</li><li>One shared city, real rivals</li><li>Your progress saved on the server</li></ul>' +
     "</div>" +
     '<div class="ld-card"><div class="ld-card-in">' + cardHtml(kind) + "</div></div>" +
@@ -110,7 +111,7 @@ function landingHtml(kind) {
     '<section class="ld-reel" aria-label="Scenes from Marrow Bay"><div class="ld-reel-track">' +
     REEL.concat(REEL).map((scene) => photo(scene, "ld-shot")).join("") +
     "</div></section>" +
-    '<section class="ld-cta" style="--cta:url(' + scenes.backroom.src + ')"><div class="rv"><p class="ld-kicker">The city never sleeps</p><h2 class="ld-h2">Every name goes in the ledger.</h2>' +
+    '<section class="ld-cta" style="--cta:url(' + scenes.backroom.src + ')"><div class="rv"><p class="ld-kicker">The city never sleeps</p><h2 class="ld-h2">Every name goes in the fedora.</h2>' +
     (isOnboarding ? buttonHtml("authmode", "Claim your seat at the table", { to: "register" }, "pri ld-btn ld-big") : "") +
     "</div></section>" +
     '<footer class="ld-foot">BlackFedora · A fictional city. Any resemblance to real families is coincidence.</footer>' +

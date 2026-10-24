@@ -72,7 +72,8 @@ function renderSettings() {
     appearance +
     email +
     "</div>" +
-    password
+    password +
+    panel("Cookies and browser storage", '<p>We use a necessary sign-in cookie and remember your appearance on this device.</p><p><a href="/cookies.html">Read the cookie policy and learn how to manage browser storage</a>.</p>')
   );
 }
 

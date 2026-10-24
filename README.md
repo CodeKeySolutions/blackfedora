@@ -172,6 +172,11 @@ Staff roles come from the `roles` list on each row of the `accounts` collection:
 
 ## Settings
 
+The public [cookie policy](client/cookies.html) documents the session cookie, theme
+storage, legacy login migration, and Stripe-hosted Checkout. It is linked before
+registration, in the site footer, in Settings, and in the Store. Update it when
+adding storage, tracking, or hosting/security services that set additional cookies.
+
 The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
 and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.
 Email and password changes need the current password and share the login rate limit. An address can be linked to one

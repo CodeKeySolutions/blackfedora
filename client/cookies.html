@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How BlackFedora uses sign-in cookies, theme preferences, and Stripe checkout cookies.">
+  <title>Cookie policy · BlackFedora</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="cookie-policy">
+    <a href="/">← Back to BlackFedora</a>
+    <h1>Cookie policy</h1>
+    <p class="mut">Last updated: <time datetime="2026-10-24">24 October 2026</time></p>
+    <p>This policy explains the cookies and similar browser storage used by BlackFedora. Cookies are small values a website stores in your browser and receives with later requests. Local storage keeps values on your device until they are removed.</p>
+
+    <h2>What we use</h2>
+    <p>We use functional storage to keep you signed in and remember your appearance settings. The game application does not install advertising cookies or analytics trackers. We do not ask you to accept tracking cookies to play.</p>
+    <div class="cookie-table" tabindex="0" role="region" aria-label="Cookie and browser storage details">
+      <table>
+        <caption>Storage used by the BlackFedora application</caption>
+        <thead><tr><th scope="col">Name and type</th><th scope="col">Purpose and information</th><th scope="col">Lifetime</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>BlackFedora.session</code><br>First-party cookie</th><td>Keeps you signed in after registration or login. Contains a random session token, not your password. Sent only to this site's <code>/api</code> routes. It is inaccessible to page JavaScript, uses SameSite=Lax, and is HTTPS-only in production.</td><td>Up to 30 days from sign-in. Signing out clears this cookie and revokes that session. Sessions can also end earlier for account security.</td></tr>
+          <tr><th scope="row"><code>BlackFedora.theme</code><br>First-party local storage</th><td>Remembers light, dark, or device-default appearance on this browser. It does not contain a login token or password. Your account also saves your selected theme on the server.</td><td>No automatic expiry. Retained until overwritten or you clear this site's browser data.</td></tr>
+          <tr><th scope="row"><code>BlackFedora.token</code><br>Legacy first-party local storage</th><td>Only for older players who already have a stored login token. The application reads it to support account migration; new sign-ins use the session cookie instead.</td><td>Removed after a successful sign-in or account claim, or when you clear this site's browser data. An unused legacy value has no automatic browser expiry.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The session cookie is necessary for the signed-in service you request. Theme storage remembers your appearance preference. These functional uses are described here without an advertising or analytics consent prompt.</p>
+
+    <h2>Stripe payments</h2>
+    <p>If you choose to buy gold, we redirect you to Stripe-hosted Checkout. We do not embed Stripe's payment JavaScript in the game. Stripe may use its own cookies and storage for checkout, security, fraud prevention, and preferences. These are separate from the application storage listed above.</p>
+    <p>Stripe lists, for example, <code>__stripe_mid</code> (up to one year) and <code>__stripe_sid</code> (up to 30 minutes) for fraud prevention on its checkout services. The cookies actually used depend on your checkout session and Stripe's services. Review Stripe's <a href="https://stripe.com/legal/cookies-policy">cookie policy</a> and <a href="https://stripe.com/cookie-settings">cookie settings</a> for its current list, purposes, durations, and choices.</p>
+
+    <h2>Other external services</h2>
+    <p>The game loads fonts from Google Fonts, which means your browser connects to Google's font servers and sends request information such as your IP address and browser headers. This is separate from our sign-in cookie. See <a href="https://fonts.google.com/faq">Google Fonts' privacy information</a>. This policy page uses local styles and does not load external fonts or payment scripts.</p>
+
+    <h2>Your choices</h2>
+    <p>You can block or delete cookies and local storage through your browser's site-data or privacy settings. Blocking the session cookie prevents you from staying signed in and playing. Removing local theme storage resets the browser's remembered preference; your saved account theme may be applied again after sign-in.</p>
+    <p>Use Sign out in the game to end the current session. Clearing browser data removes your local copy of a token; it does not itself revoke a server session or delete your account, character, or server-saved progress.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We will update this page when the application's storage changes. If we introduce optional tracking that requires consent, we will request that consent before activating it. Hosting or security services added by a website operator may use additional cookies and must be reflected in this policy.</p>
+    <p><a href="/">Return to the city</a></p>
+  </main>
+</body>
+</html>

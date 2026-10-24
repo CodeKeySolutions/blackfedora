@@ -91,9 +91,9 @@ function renderNewspaper() {
     writer = canWriteNews(),
     [lead, ...rest] = articles;
   return (
-    '<section class="paper" aria-label="The Marrow Bay Ledger">' +
+    '<section class="paper" aria-label="The Marrow Bay Fedora">' +
     '<header class="masthead"><div class="mh-ear"><span>Vol. VII · Marrow Bay</span><span>Price two cents</span></div>' +
-    '<h2 class="mh-name">The Marrow Bay Ledger</h2>' +
+    '<h2 class="mh-name">The Marrow Bay Fedora</h2>' +
     '<div class="mh-rule"><span>' +
     dateLine(lead ? lead.ts : Date.now()) +
     '</span><span class="mh-motto">All the news the Families allow</span><span>' +

@@ -44,7 +44,7 @@ function renderStore() {
             "</div>",
         )
         .join("") +
-      '</div><p class="sm mut">Payment is handled by Stripe. Your card details never reach this server.</p>',
+      '</div><p class="sm mut">Payment is handled by Stripe. Your card details never reach this server. Stripe uses its own checkout cookies; see our <a href="/cookies.html">cookie policy</a>.</p>',
   );
 
   const itemCard = (id, item, extra, disabledReason) =>

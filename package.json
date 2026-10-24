@@ -3,27 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Black Ledger: a persistent text-based mafia city. Server, browser client and shared rules.",
+  "description": "BlackFedora: a persistent text-based mafia city. Server, browser client and shared rules.",
   "scripts": {
-    "prestart": "npm run build:client",
-    "start": "node --import=tsx server/src/index.ts",
-    "predev": "npm run build:client",
-    "dev": "node --import=tsx --watch server/src/index.ts",
+    "start": "node server/src/index.ts",
+    "dev": "node --watch server/src/index.ts",
     "build:client": "node scripts/build-client.mjs",
-    "test": "node --import=tsx --test server/test/*.test.ts",
-    "typecheck": "tsc -p .",
-    "build:art": "node scripts/build-art.mjs"
+    "test": "node --test server/test/*.test.ts",
+    "typecheck": "tsc -p ."
   },
-  "engines": {
-    "node": ">=22.18"
-  },
+  "engines": { "node": ">=22.18" },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.8.0"
-  },
-  "dependencies": {
-    "esbuild": "^0.28.2",
-    "sharp": "^0.35.5",
-    "tsx": "^4.23.15"
   }
 }
