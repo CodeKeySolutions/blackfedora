@@ -1,0 +1,11 @@
+[Unit]
+Description=Check GitHub for BlackFedora updates every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=30
+Unit=blackfedora-update.service
+
+[Install]
+WantedBy=timers.target

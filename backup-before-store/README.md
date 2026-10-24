@@ -1,0 +1,178 @@
+# BlackFedora
+
+A persistent, text-based mafia city in the spirit of Torn: one continuous world with no rounds, an economy made by the players
+(they craft, price and trade everything), and 1930s sepia photograph art. This repo is the server/client split of the game.
+
+```
+shared/   the rules and data both sides use (TypeScript): items, recipes, districts, crimes, formulas, art sanitizer
+server/   the authoritative game server (TypeScript): rules, storage, HTTP API, live updates, PNG rendering
+client/   the browser app (static files; the shared code is compiled into client/shared/)
+docs/     architecture and scaling notes
+```
+
+## Run it
+
+Needs **Node 22.18 or newer**. Run `npm install` first (includes Sharp for PNG rendering).
+
+```bash
+npm start                     # http://localhost:8787  (data in server/data/BlackFedora.sqlite)
+npm test                      # rules, accounts, client modules, storage, HTTP, live updates and art sanitizer
+npm run typecheck             # needs `npm install` first (TypeScript + @types/node)
+npm run build:client          # only after you change anything in shared/src
+npm run build:art             # rebuild PNGs after editing scripts/art-sources
+```
+
+Create an account with a username, password and optional character alias. Sign in from any browser to resume the same character.
+Different players see each other live (market, wire, chat, turf). Accounts and progress persist in the server's SQLite database.
+
+Optional: set `ANTHROPIC_API_KEY` to turn on the portrait and crest studio, where Claude draws players' portraits and family crests.
+See `.env.example`.
+
+Artwork is served as real PNG images. Prebuilt scenes, skyline, icons and paper texture live in
+`client/assets/art/`; their hashed filenames allow long-lived browser caching. Original SVG generators
+remain in `scripts/art-sources/` for rebuilding and are not loaded by the browser. Icons use PNG masks
+to follow the current theme colour. Portraits and crests are rasterized by `/art/figure.png`, with a bounded
+server cache and browser caching. Existing saved drawings and the art studio keep their sanitized shape
+data, so no player-data migration is needed. Sharp must also be installed on the deployed server.
+
+## How it works
+
+* **The server decides everything.** The client sends intents (`{a:'buy', args:{id, qty}, rid}`); the server validates, applies them
+  inside one storage transaction and returns the player's new state. Sales, muggings, bounties and street tax change several
+  players at once, atomically. A modified client cannot give itself cash.
+* **Time-based recovery.** Energy, nerve, life, heat and crafting are computed from timestamps when a player is read. Nothing ticks in the background.
+* **Retry-safe.** Every action carries a request id. A retried request returns the original result instead of running twice.
+* **Live updates.** The server pushes "market changed" style events over Server-Sent Events; clients refetch what changed.
+* **Storage behind one small interface** (`server/src/store/types.ts`): JSON documents in collections, with transactions. SQLite and an in-memory
+  store ship today. Postgres is the planned next adapter (see `docs/SCALING.md`).
+
+## HTTP API
+
+| Method and path | What it does |
+|---|---|
+| `POST /api/register` `{username, password, name?}` | Creates an account and player, sets a session cookie, returns `{uid}` |
+| `POST /api/login` `{username, password}` | Signs in to an existing character and sets a session cookie |
+| `POST /api/logout` `{}` | Revokes the current session and clears its cookie |
+| `POST /api/account/claim` `{username, password}` | Adds credentials to an authenticated legacy player, preserving progress |
+| `GET /api/me` | The player's own state, brought up to date |
+| `GET /api/world?topics=market,feed` | The shared city (players, market, orders, bounties, families, roster, turf, feed, chat) |
+| `POST /api/act` `{a, args, rid}` | Performs an action, returns `{result, state}` |
+| `POST /api/art/draw` `{kind, desc}` | Asks Claude for a portrait or crest (needs the API key) |
+| `GET /api/events` | Server-sent events: `change` with the topics that changed |
+| `GET /api/mod` | Staff only: active bans and mutes, staff list and the latest 100 audit log entries |
+| `GET /api/mod/player?uid=` | Staff only: the player inspector |
+| `POST /api/mod` `{a, args}` | Staff only: `ban mute unban unmute delchat rename famrename role resolve filter clearart clearcrest ipban ipunban adjust takeitem undo`. Every action needs `args.reason` |
+| `GET /api/config`, `GET /api/health` | Feature flags, liveness |
+
+Actions: `report ignore hustle crime craft equip unequip use pawn list buy unlist order fill uncancel send mug bounty uncbounty fnew fapply fok fkick fhand fdis fmotto artuse artclear dep wd clinic bail chat`.
+Usernames are case-insensitive, with 3?24 letters, numbers or underscores. Passwords must contain at least 10 characters
+and at most 256 bytes. The server stores salted scrypt password hashes and hashed session tokens. Sessions expire after
+30 days and use HttpOnly, SameSite=Lax cookies. Set `NODE_ENV=production` behind HTTPS to enable Secure cookies.
+POST requests require JSON and reject cross-origin browser requests.
+
+All pages, artwork and game API routes filter request headers before doing work. Missing, oversized or
+obvious script/automation User-Agent values (including Python clients, curl, Node and headless Chrome)
+are rejected with `403 browser_required`; malformed or duplicate checked headers receive `400 invalid_headers`.
+API requests with cross-origin browser fetch metadata or an invalid/different Origin receive
+`403 forbidden_origin`. Fetch metadata remains optional for older browsers and development over HTTP.
+External links and bookmarks can still open the website. `GET /api/health` remains open to uptime monitors.
+This is a coarse browser filter: scripts can copy accepted browser headers, and browser automation can
+still pass. Authentication and rate limits remain necessary. Unusual browsers or privacy tools that remove
+User-Agent or Accept may be rejected.
+
+The browser never writes account credentials, tokens or game progress to localStorage. Existing players are offered a one-time
+upgrade using their old browser key; successful migration preserves their character, revokes the old key, and removes it from localStorage.
+New sessions use cookies automatically, including live updates. Legacy bearer tokens remain accepted for compatibility.
+
+The browser client uses native ES modules, organized by feature:
+
+```text
+client/
+  main.js           browser entry point
+  app.js            startup and session restoration
+  app/              page rendering, navigation, event dispatch and HUD
+  core/             in-memory state, API requests, shared-rule adapters and live updates
+  components/       reusable buttons, panels, tables, item displays, timers, toasts and PNG art
+  features/         home, streets, workshop, stash, market, players, family, wire, ranks, downtown, auth, art
+```
+
+Each feature has an `index.js` descriptor and a `view.js` where it renders a screen. Interactive features own their
+`actions.js`, with `selectors.js` for derived data where needed. Workshop, stash and market panels are broken into
+feature-local `components/`. The registry in `client/features/index.js` combines feature navigation, screens, actions
+and DOM events. Imports are free of DOM setup; application startup binds events once.
+
+## Moderation
+
+Staff roles come from the `roles` list on each row of the `accounts` collection: `superadmin`, `admin` or `moderator`
+(`banned` in that list is a permanent ban). Anyone with a staff role sees a **Mod** tab. Set the first superadmin in the database
+(`UPDATE accounts SET roles = 'superadmin' WHERE username = 'yourname';`, see below); after that, admins can make moderators and superadmins can make admins from the Mod tab. Changes apply on the next request.
+
+* **Ban** (hours, or 0 for permanent) signs the player out everywhere, closes their live connection and blocks login and every API call until it ends.
+* **Mute** stops a player from posting street talk for a number of hours.
+* **Remove** next to a street-talk line (staff only) deletes that message.
+* **Rename** replaces an offensive player alias or family name (optionally clearing the motto) and frees the old name.
+* Staff can only act on players below their own level. Admins grant or remove moderators; only superadmins grant or remove admins.
+* **Reports**: players can report a street-talk message or a player (from their profile). Open reports appear at the top of the
+  Mod tab with a count on the tab; staff close them with a note. Each player can have 10 open reports and send one every 20 seconds.
+* **Word filter**: blocked words are starred out in street talk and refused in aliases, family names, tags and mottos, catching
+  swaps like `0` for `o` and `$` for `s`. Links in street talk are refused. Admins edit the list (and allow links) on the Mod tab.
+  A default list applies until then.
+* **Ignore**: players can hide someone's street talk from their profile. It is saved on the server and follows them to any browser.
+* **Inspect** a player from the Mod tab (or by clicking a name in reports and shared addresses): their account, cash, vault,
+  stash, the last 60 days of trades (market buys, deliveries, items sent, muggings, bounties), addresses, reports and staff history.
+* **Reverse a trade** from the inspector: cash and goods go back where they came from, as far as the receiver still has them,
+  and the result says what was missing. Staff can also take cash or items directly; only admins can give cash.
+* **Clear portrait / Clear crest** removes an offensive drawing.
+* **Addresses**: the server remembers which address each player signs up, logs in and plays from. The Mod tab lists players who
+  share an address. Admins see the addresses themselves and can ban one (or all of a player's addresses along with a ban), which
+  blocks sign-ups, logins and play from it. Set `TRUST_PROXY=1` when the server runs behind a reverse proxy so the real address is used.
+* Every staff action requires a reason and is written to the `modlog` collection, shown as the audit log on the Mod tab.
+
+## Settings
+
+The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
+and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.
+Email and password changes need the current password and share the login rate limit. An address can be linked to one
+account only (the `emails` collection maps each address to its username). Linked emails start as not verified, because
+the game cannot send email yet. A password change signs out every other session.
+
+## Today's deaths
+
+The home page lists everyone knocked out cold since midnight (on the viewer's clock) and what did it: mugged by a player
+(with the weapon they used), beaten by the player they tried to mug, or a botched job (with the job's name). Nobody
+dies for good: a "death" is the knockout that sends a player to hospital. Each one is stored in the `deaths` collection
+(readable as the `deaths` view) and sent live as the `deaths` world topic; entries older than two days are pruned.
+
+## The Marrow Bay Ledger (news)
+
+The home page opens with a newspaper. Players with `newsagent` in their account `roles` (reporters) see **Write an article** on the
+masthead; staff (moderator and up) can write too. Admins make or remove reporters from the Mod tab, or set the role in the database
+(`UPDATE accounts SET roles = 'newsagent' WHERE username = 'theirname';`). Headlines are 4 to 90 characters and copy 20 to 3000;
+the word filter refuses blocked words and links, muted players cannot publish, and each reporter can publish once a minute.
+Reporters can pull their own articles and staff can pull anyone's. Publishing and pulling are written to the audit log.
+Articles live in the `news` collection (readable as the `news` view); the paper keeps the latest 30 and shows 12.
+
+## Looking at the database
+
+The game keeps everything in one table, `docs`, as JSON rows (one row per document, grouped by `coll`). That keeps the storage
+adapter tiny, but it is hard to read. So on every start the server also creates read-only **views** in the SQLite file, one per
+collection, with named columns and readable UTC dates: `accounts`, `players`, `families`, `family_members`, `market_listings`,
+`buy_orders`, `bounties`, `turf`, `wire_feed`, `chat`, `sessions`, `bans_and_mutes`, `mod_log`, `reports`, `word_filter`, `trade_history`, `addresses` and `banned_addresses`
+(empty until an admin first saves the filter). Open the file in a tool such as
+DB Browser for SQLite and browse those instead of `docs`. Password hashes are left out of `accounts`.
+
+The views are for looking. The one exception is the `roles` column of `accounts`, which can be edited as a comma-separated list:
+
+```sql
+UPDATE accounts SET roles = 'superadmin' WHERE username = 'yourname';
+```
+
+Make other changes through the game, and stop the server before editing the file by hand.
+
+## Known limits
+
+* Password reset and email recovery are not implemented. Players must keep their username and password.
+* Keep backups of the server SQLite database: accounts and progress depend on that data. `STORE=memory` is for disposable testing only.
+* SQLite runs one write at a time. That is fine for a first community; move to Postgres when concurrency grows.
+* The Postgres adapter, Redis pub/sub and payments (support packages) are designed for, not built.
+* Tests, the type-check and a two-browser run were done against Node 22 here; the Claude art studio was tested with a stub artist, not against the live API.

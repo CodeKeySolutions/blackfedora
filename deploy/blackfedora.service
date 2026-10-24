@@ -1,0 +1,23 @@
+[Unit]
+Description=BlackFedora game server
+After=network.target
+
+[Service]
+Type=simple
+User=blackfedora
+Group=blackfedora
+WorkingDirectory=/opt/blackfedora/current
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --import=tsx server/src/index.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/blackfedora
+
+[Install]
+WantedBy=multi-user.target

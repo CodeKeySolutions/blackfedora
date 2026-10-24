@@ -1,0 +1,10 @@
+[Unit]
+Description=Build and deploy BlackFedora from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/blackfedora-update
+TimeoutStartSec=15min
+UMask=0077

@@ -1,0 +1,39 @@
+import { loadEnvFile } from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { loadConfig } from './config.ts';
+import { createApp } from './http.ts';
+import { MemoryStore } from './store/memory.ts';
+import { SqliteStore } from './store/sqlite.ts';
+import { anthropicDrawer } from './art.ts';
+import { createPayments } from './payments.ts';
+
+// Resolve from this file so startup also works outside the project directory.
+// Host environment variables take precedence over values in .env.
+try {
+  loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)));
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+}
+
+const cfg = loadConfig();
+const store = cfg.store === 'memory' ? new MemoryStore() : new SqliteStore(cfg.dbFile);
+const app = createApp({
+  store,
+  clientDir: cfg.clientDir,
+  trustProxy: cfg.trustProxy,
+  payments: createPayments({ secretKey: cfg.stripeSecretKey, webhookSecret: cfg.stripeWebhookSecret, publicUrl: cfg.publicUrl, currency: cfg.storeCurrency }),
+  artDrawer: cfg.anthropicKey ? anthropicDrawer(cfg.anthropicKey, cfg.anthropicModel) : null,
+});
+app.server.listen(cfg.port, cfg.host, () => {
+  console.log(`BlackFedora listening on http://localhost:${cfg.port}  (store: ${cfg.store}${cfg.store === 'sqlite' ? ', ' + cfg.dbFile : ''})`);
+  if (!cfg.anthropicKey) console.log('ANTHROPIC_API_KEY not set: the portrait and crest studio is turned off.');
+  if (!cfg.stripeSecretKey) console.log('STRIPE_SECRET_KEY not set: the store shows, but buying gold is turned off.');
+  else {
+    console.log('Gold store: Stripe ' + (/^(sk|rk)_live_/.test(cfg.stripeSecretKey) ? 'LIVE mode, real payments' : 'test mode, no real money'));
+    if (!cfg.stripeWebhookSecret) console.log('STRIPE_WEBHOOK_SECRET not set: purchases are only credited when the player returns from Checkout.');
+    if (!cfg.publicUrl) console.log('PUBLIC_URL not set: Checkout return links use the address the player browsed to.');
+  }
+});
+const stop = () => { app.close(); void store.close().then(() => process.exit(0)); };
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);

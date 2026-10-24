@@ -1,0 +1,65 @@
+// Shared types. Only erasable TypeScript syntax is used (no enums), so Node can run these files directly.
+
+                                                         
+
+                                                            
+                         
+                                                                                                    
+                                                                                      
+ 
+                                                                                                                              
+                                                                          
+                        
+                                                                                                                 
+                                                                                                                              
+ 
+
+/** A stack of identical items. Items made by a player carry that player's id (m) and name (mn). */
+                                                                                           
+                                       
+                                                                      
+                                                                                                                                                 
+                                                    
+
+/** Everything the server stores about one player. Only the server writes it. */
+                              
+                                                         
+                                                                                                      
+                                                                                       
+                                                                       
+                                                                              
+              
+                                                     
+                 
+                                                                                           
+                                                    
+ 
+
+/** The part of a player everyone can see. */
+                            
+                                                                                                                         
+                                                                                                             
+ 
+
+                                                                                                                                              
+                                                                                                           
+                                                                                                     
+                                                                                                                        
+                                                                                                                       
+                                                                                      
+                                                                                       
+                                                                                                
+
+/** What a client needs to draw the shared city. */
+                        
+                                     
+                                  
+                                
+                                   
+                               
+                                 
+                                
+                    
+                  
+ 
+                                
