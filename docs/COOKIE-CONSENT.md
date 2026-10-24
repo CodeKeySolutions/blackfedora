@@ -6,10 +6,26 @@ Privacy & messaging and requires both the player's local advertising choice and
 the CMP's live consent result. Leave the CMP script URL empty to keep ads disabled.
 Do not paste additional tracker or AdSense tags directly into the HTML or GTM.
 
-## Your Google Tag Manager container
+## Your Google Analytics 4 measurement ID
 
-Your supplied ID is `GTM-W8SN84LF`. This is a container ID, not a GA4 measurement
-ID. In the VPS production `.env`, set:
+Your GA4 measurement ID is `G-FDQT2E4HGL`. For the direct, consent-gated
+integration, use these production `.env` settings:
+
+```dotenv
+GA4_MEASUREMENT_ID=G-FDQT2E4HGL
+GTM_CONTAINER_ID=
+```
+
+Restart `blackfedora.service` after changing the environment. Keeping the GTM
+setting blank selects the direct GA4 adapter, which loads only after analytics
+opt-in. Turn off Enhanced Measurement in the GA4 web stream as described below.
+AdSense and Google Privacy & messaging use their separate settings.
+
+## Google Tag Manager alternative
+
+Your supplied GTM ID is `GTM-W8SN84LF`. If you prefer to manage GA4 through that
+container instead of the direct adapter, configure and publish the container as
+described below, then use these alternative settings in the VPS production `.env`:
 
 ```dotenv
 GTM_CONTAINER_ID=GTM-W8SN84LF
@@ -32,7 +48,7 @@ Do not include Custom HTML trackers, AdSense, remarketing, advertising tags, or
 tags that ignore consent. Configure additional `analytics_storage` consent checks
 for analytics tags and review every tag, including third-party templates.
 
-1. Create the GA4 web data stream and Google tag in GTM using its `G-...` ID.
+1. Create the Google tag in GTM using your GA4 measurement ID `G-FDQT2E4HGL`.
 2. Create a Custom Event trigger named `blackfedora_analytics_ready` and use it
    for the Google tag; avoid an additional All Pages tag or duplicate page views.
 3. Create Data Layer Variables for `blackfedora_page_location`,
@@ -53,7 +69,7 @@ Recheck consent and data handling whenever someone edits the container.
 
 ## Direct GA4 alternative
 
-To skip GTM, leave `GTM_CONTAINER_ID` blank and set `GA4_MEASUREMENT_ID=G-...` in
+To skip GTM, leave `GTM_CONTAINER_ID` blank and set `GA4_MEASUREMENT_ID=G-FDQT2E4HGL` in
 the production `.env`, then restart. The direct adapter applies the settings
 above, sends one sanitized page view after opt-in, and never enables Google
 advertising signals. Disable Enhanced Measurement in the stream here as well.
