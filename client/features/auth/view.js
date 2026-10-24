@@ -82,7 +82,9 @@ function landingHtml(kind) {
   return (
     '<div class="ld">' +
     '<header class="ld-top"><div class="ld-brand">BlackFedora<small>Marrow Bay · Est. 1931</small></div>' +
-    (isOnboarding ? loginForm() : "") +
+    (isOnboarding
+      ? '<button id="landing-login-toggle" class="btn ld-login-toggle" type="button" data-a="togglelogin" aria-controls="login-form" aria-expanded="false">Sign in</button>' + loginForm()
+      : "") +
     "</header>" +
     '<section class="ld-hero">' +
     '<div class="ld-sky" aria-hidden="true"><i class="ld-glow"></i><i class="ld-stars"></i></div>' +

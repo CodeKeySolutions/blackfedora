@@ -158,6 +158,9 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 .ld-brand{font:800 28px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--l-ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ld-brand small{font:500 10px var(--mono);letter-spacing:.18em;color:var(--l-mut)}
 .ld-login{display:flex;gap:8px;align-items:flex-end}
+.ld-login-toggle{display:none}
+.ld .ld-login-toggle:hover{background:var(--l-panel);color:var(--l-ink)}
+.ld :focus-visible{outline-color:var(--l-brass)}
 .ld-login .ld-field{width:170px}
 .ld-login .ld-field span{font-size:10px}
 .ld-login input{padding:6px 9px}
@@ -230,6 +233,7 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 .ld-card p{margin:0 0 12px}
 .ld-register{display:grid;gap:12px}
 .ld-note{font-size:12px;color:var(--l-mut);margin:0}
+.ld .ld-note a{color:var(--l-brass)}
 .ld-switch{text-align:center;font-size:13px;color:var(--l-mut);margin:14px 0 0 !important}
 .ld-loading span{animation:ld-dots 1.2s infinite;opacity:0}
 .ld-loading span:nth-child(2){animation-delay:.2s}.ld-loading span:nth-child(3){animation-delay:.4s}
@@ -288,19 +292,51 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 @keyframes ld-dots{40%{opacity:1}}
 
 @media (max-width:860px){
-  .ld-hero-in{grid-template-columns:minmax(0,1fr);padding-bottom:200px}
+  .ld-top{position:relative;top:auto}
+  .ld-login-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-color:var(--l-brass);color:var(--l-ink)}
+  .ld-login{display:none;flex-basis:100%;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;padding:8px 0 4px}
+  .ld-login-toggle[aria-expanded="true"] + .ld-login{display:grid}
+  .ld-login .ld-field{width:auto;min-width:0}
+  .ld-login > .ld-btn{grid-column:1/-1}
+  .ld input{min-height:48px;font-size:16px}
+  .ld .btn.ld-btn{min-height:48px}
+  .ld .btn.ld-link{min-height:44px;padding:10px 4px;white-space:normal}
+  .ld-hero{min-height:0}
+  .ld-hero-in{grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:120px;gap:28px}
   .ld-pitch{transform:none;opacity:1}
   .ld-lede{font-size:16px}
+  .ld-card{width:100%;max-width:520px;justify-self:center;min-width:0}
+  .ld-card h2{overflow-wrap:anywhere}
+  .ld-field{min-width:0}
+  .ld-field span{font-size:12px}
+  .ld-kicker{line-height:1.6;letter-spacing:.12em}
+  .ld-kicker::before{flex-shrink:0}
+  .ld-features{padding-top:44px;padding-bottom:36px}
+  .ld-cta{padding:64px 24px}
 }
 @media (max-width:640px){
-  .ld-top{padding-block:8px}
+  .ld-top{gap:12px;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px))}
   .ld-brand{font-size:22px}.ld-brand small{display:none}
-  .ld-login{width:100%;display:grid;grid-template-columns:1fr 1fr auto}
-  .ld-login .ld-field{width:auto;min-width:0}
-  .ld-hero-in{padding-inline:16px}
+  .ld-login{grid-template-columns:minmax(0,1fr)}
+  .ld-hero-in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:88px;gap:24px}
+  .ld-pitch{padding-top:0}
+  .ld .ld-title{font-size:clamp(44px,12vw,76px);line-height:1;letter-spacing:.02em;margin:12px 0 16px}
+  .ld-lede{line-height:1.55}
+  .ld-points{display:grid;gap:8px;font-size:13px}
+  .ld-card{padding:8px}
   .ld-card-in{padding:18px 16px 14px}
-  .ld-features{padding-inline:16px}
+  .ld-register{gap:14px}
+  .ld-note{font-size:13px;line-height:1.5}
+  .ld-features{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .ld-h2{font-size:clamp(28px,7vw,38px);line-height:1.15;margin-bottom:24px !important}
+  .ld-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ld-feature .photo,.ld-feature:nth-child(even) .photo{transform:none}
   .photo.ld-shot{width:220px}
+  .ld-cta{padding:48px 16px}
+  .ld-cta .btn.ld-big{width:100%;max-width:360px;padding-inline:16px;line-height:1.3}
+  .ld-foot{line-height:1.7;padding-bottom:24px}
+  body:has(.gate.landing:not([hidden])) .cookie-actions .btn{min-height:44px;white-space:normal}
+  body:has(.gate.landing:not([hidden])) .cookie-notice .btn{min-height:44px;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   .ld *,.ld *::before,.ld *::after{animation:none !important;transition:none !important}

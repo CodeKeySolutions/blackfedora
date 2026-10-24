@@ -52,7 +52,20 @@ async function authenticate(mode) {
 
 const authActions = {
   auth: ({ mode }) => authenticate(mode || "login"),
+  togglelogin: () => {
+    const toggle = getElement("landing-login-toggle");
+    if (!toggle) return;
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Close sign in" : "Sign in";
+    if (expanded) getElement("login-username")?.focus();
+  },
   authmode: ({ to }) => {
+    if (to !== "register") {
+      const toggle = getElement("landing-login-toggle");
+      toggle?.setAttribute("aria-expanded", "true");
+      if (toggle) toggle.textContent = "Close sign in";
+    }
     const firstField = getElement(
       to === "register" ? "reg-username" : "login-username",
     );
