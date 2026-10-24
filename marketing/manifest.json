@@ -1,0 +1,139 @@
+{
+  "campaign": "Make your name in Marrow Bay.",
+  "generatedAt": "2026-10-24T15:27:41.090Z",
+  "images": [
+    {
+      "file": "assets/launch-square-1080.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 284892
+    },
+    {
+      "file": "assets/market-square-1080.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 205406
+    },
+    {
+      "file": "assets/launch-landscape-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 525697
+    },
+    {
+      "file": "assets/launch-vertical-1080x1920.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 350471
+    },
+    {
+      "file": "assets/community-banner-1500x500.png",
+      "width": 1500,
+      "height": 500,
+      "bytes": 278493
+    },
+    {
+      "file": "assets/avatar-512.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 12841
+    },
+    {
+      "file": "video/frames/vertical-1.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 354004
+    },
+    {
+      "file": "video/frames/vertical-2.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 280427
+    },
+    {
+      "file": "video/frames/vertical-3.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 260259
+    },
+    {
+      "file": "video/frames/vertical-4.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 220770
+    },
+    {
+      "file": "video/frames/vertical-5.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 348158
+    },
+    {
+      "file": "video/frames/landscape-1.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 529609
+    },
+    {
+      "file": "video/frames/landscape-2.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 519704
+    },
+    {
+      "file": "video/frames/landscape-3.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 514976
+    },
+    {
+      "file": "video/frames/landscape-4.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 477996
+    },
+    {
+      "file": "video/frames/landscape-5.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 523695
+    }
+  ],
+  "videos": [
+    {
+      "file": "video/blackfedora-15s-vertical.mp4",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "duration": "15.000000",
+      "codec": "h264",
+      "audioCodec": "aac",
+      "bytes": 2266027
+    },
+    {
+      "file": "video/blackfedora-15s-landscape.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "duration": "15.000000",
+      "codec": "h264",
+      "audioCodec": "aac",
+      "bytes": 2613632
+    }
+  ],
+  "copyValidation": {
+    "google": {
+      "headlines": 15,
+      "descriptions": 4,
+      "passed": true
+    },
+    "xCharacterCounts": [
+      190,
+      188,
+      170,
+      172,
+      131,
+      125
+    ]
+  }
+}

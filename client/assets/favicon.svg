@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>BlackFedora</title>
+  <rect width="256" height="256" rx="40" fill="#e6d5b4"/>
+  <path d="M62 156 76 74Q79 56 99 64L128 76 157 64Q177 56 180 74L194 156Z" fill="#21180f"/>
+  <path d="m68 123-5 28q65 25 130 0l-5-28q-60 22-120 0Z" fill="#7a3524"/>
+  <path d="M25 157q103 33 206 0l9 25q-112 49-224 0Z" fill="#21180f"/>
+</svg>

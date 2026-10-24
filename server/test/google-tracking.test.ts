@@ -153,7 +153,7 @@ test('GTM container is blocked before opt-in and queues denied advertising plus 
   let unsubscribe: undefined | (() => void);
   try {
     cookies.initializeCookieNotice();
-    unsubscribe = manager.initializeGoogleTagManager('GTM-W8SN84LF');
+    unsubscribe = manager.initializeGoogleTagManager('G-FDQT2E4HGL');
     b.click('cookie-reject');
     assert.equal(b.scripts.length, 0);
     b.controls.get('cookie-advertising').checked = true;
@@ -162,7 +162,7 @@ test('GTM container is blocked before opt-in and queues denied advertising plus 
     b.controls.get('cookie-analytics').checked = true;
     b.click('cookie-save');
     assert.equal(b.scripts.length, 1);
-    assert.equal(b.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-W8SN84LF');
+    assert.equal(b.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=G-FDQT2E4HGL');
     const denied = b.fakeWindow.dataLayer[0][2];
     assert.equal(denied.ad_storage, 'denied');
     assert.equal(denied.ad_user_data, 'denied');
