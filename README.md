@@ -12,6 +12,8 @@ docs/     architecture and scaling notes
 
 ## Run it
 
+For artwork and visual changes, follow the [art direction prompt](docs/ART-DIRECTION.md).
+
 For a Linux VPS with HTTPS, systemd, backups, and automatic deployments from GitHub,
 follow [the VPS installation guide](docs/VPS-INSTALL.md).
 
@@ -176,6 +178,10 @@ The public [cookie policy](client/cookies.html) documents the session cookie, th
 storage, legacy login migration, and Stripe-hosted Checkout. It is linked before
 registration, in the site footer, in Settings, and in the Store. Update it when
 adding storage, tracking, or hosting/security services that set additional cookies.
+The Accept cookies notice remembers acknowledgement in browser local storage and
+can be reopened from the footer. It acknowledges the cookie policy, not separate
+Terms of Service. Bump `COOKIE_NOTICE_VERSION` in `client/core/cookies.js` when a
+policy revision needs to be shown again.
 
 The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
 and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.

@@ -377,6 +377,13 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 }
 
 /* Cookie information is always reachable, including before sign-in. */
+.cookie-banner{max-width:1180px;margin:0 auto 16px;padding:16px;display:flex;align-items:center;gap:20px;border:1px solid var(--line);border-top:3px solid var(--brass);background:var(--panel);font:14px/1.5 var(--sans)}
+.cookie-banner[hidden]{display:none}
+.cookie-banner h2{margin:0 0 6px;font:700 22px var(--print)}
+.cookie-banner p{margin:4px 0}
+.cookie-banner a{color:var(--brass);text-decoration:underline}
+.cookie-banner>.btn{flex-shrink:0}
+@media(max-width:600px){.cookie-banner{align-items:stretch;flex-direction:column;gap:10px}}
 .cookie-notice{max-width:1180px;margin:20px auto;padding:12px;border-top:1px solid var(--line);font:13px/1.6 var(--sans);color:var(--mut);text-align:center}
 .cookie-notice a,.cookie-policy a,.ld-note a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
 .cookie-policy{max-width:900px;margin:24px auto;padding:24px;background:var(--panel);border:1px solid var(--line);font:16px/1.65 var(--sans)}
