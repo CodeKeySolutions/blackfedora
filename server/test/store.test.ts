@@ -23,6 +23,10 @@ function fakeStripe() {
     const form = init.body ? new URLSearchParams(String(init.body)) : undefined;
     calls.push({ method, path, form, key: headers['idempotency-key'] });
     if (method === 'POST' && path === 'checkout/sessions') {
+      // Model accounts where Managed Payments is enabled by default and requires tax codes.
+      if (form!.get('managed_payments[enabled]') !== 'false') {
+        return new Response(JSON.stringify({ error: { message: 'The product tax code is missing. Product tax code is required for Managed Payments.' } }), { status: 400 });
+      }
       const id = 'cs_test_' + (sessions.size + 1);
       const s = {
         id, url: 'https://checkout.stripe.com/c/pay/' + id, client_reference_id: form!.get('client_reference_id'), payment_status: 'unpaid',

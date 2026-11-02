@@ -158,6 +158,8 @@ export function createPayments(cfg: PaymentsConfig, fetchImpl: typeof fetch = fe
     try {
       session = await stripe('POST', 'checkout/sessions', {
         mode: 'payment',
+        // Keep standard Checkout even when the account defaults to Managed Payments.
+        'managed_payments[enabled]': 'false',
         'line_items[0][quantity]': '1',
         'line_items[0][price_data][currency]': currency,
         'line_items[0][price_data][unit_amount]': String(pack.cents),
