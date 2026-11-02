@@ -71,7 +71,7 @@ export async function updateSettings(store: Store, uid: string, name: string, ar
         await tx.put('emails', email, { username: f.key });
       }
       if (old) await tx.del('emails', old);
-      const account = { ...f.account, email: email || undefined, verifiedEmail: false, emailVerification: undefined };
+      const account = { ...f.account, email: email || undefined, verifiedEmail: false, emailVerification: undefined, passwordReset: undefined };
       await tx.put('accounts', f.key, account);
       return { ok: true, msg: email ? 'Email linked.' : 'Email removed.', settings: view(account) };
     });
@@ -84,7 +84,7 @@ export async function updateSettings(store: Store, uid: string, name: string, ar
   return store.tx(async tx => {
     const f = (await accountFor(tx, uid, true))!;
     if (f.account.hash !== before.hash) return fail('Your password just changed. Try again.');
-    await tx.put('accounts', f.key, { ...f.account, salt, hash });
+    await tx.put('accounts', f.key, { ...f.account, salt, hash, passwordReset: undefined });
     // Sign out every other session; this one stays.
     const keep = session ? tokenHash(session) : '';
     for (const r of await tx.list('auth', { where: { uid } })) if (r.id !== keep) await tx.del('auth', r.id);

@@ -31,3 +31,15 @@ test('email delivery: sends a fragment link to Resend with a timeout and handles
   status = 403;
   await assert.rejects(mailer!.send('joe@example.com', 'player', 'secret'), /^Error: Email delivery failed\.$/);
 });
+
+test('recovery email includes username and a 30-minute fragment link', async () => {
+  const mailer = createVerificationMailer({ ...config, fetch: async (_url, init) => {
+    const body = JSON.parse(init!.body as string);
+    assert.equal(body.subject, 'Recover your BlackFedora account');
+    assert.match(body.text, /username is: Joe/);
+    assert.match(body.text, /https:\/\/game.example.com\/recover-account.html#uid=player&token=secret/);
+    assert.match(body.text, /30 minutes/);
+    return new Response(JSON.stringify({ id: 'reset-email' }));
+  } });
+  await mailer!.sendRecovery!('joe@example.com', 'player', 'secret', 'Joe');
+});

@@ -6,4 +6,6 @@ p { line-height: 1.6; }
 button { padding: .8rem 1.2rem; border: 1px solid #c7ac6c; border-radius: .2rem; font: inherit; background: #c7ac6c; color: #171714; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
 a { color: #e0c581; }
+label { display: block; margin: 1rem 0; }
+input { display: block; box-sizing: border-box; width: 100%; margin-top: .4rem; padding: .7rem; border: 1px solid #73664b; border-radius: .2rem; background: #171714; color: #eee7d5; font: inherit; }
 :focus-visible { outline: 3px solid #eee7d5; outline-offset: 4px; }

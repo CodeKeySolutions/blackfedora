@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Recover account — BlackFedora</title>
+  <link rel="stylesheet" href="/verify-email.css">
+  <script type="module" src="/recover-account.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Recover your account</h1>
+    <p id="message" role="status">Enter your username or linked email. We will email your username and a link to choose a new password.</p>
+    <form id="request-form">
+      <label>Username or email<input name="identifier" required maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <button type="submit">Send recovery email</button>
+      <p>You need access to the email linked to your account.</p>
+    </form>
+    <form id="reset-form" hidden>
+      <label>New password<input name="password" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+      <label>Confirm new password<input name="confirmation" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+      <button type="submit">Change password</button>
+    </form>
+    <p><a href="/recover-account.html" id="new-link" hidden>Request a new recovery email</a></p>
+    <p><a href="/">Return to sign in</a></p>
+  </main>
+</body>
+</html>

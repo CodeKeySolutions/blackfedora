@@ -206,7 +206,16 @@ in Settings. Links expire after 24 hours, work once, and open a confirmation pag
 Resends have a persistent one-minute cooldown, including failed deliveries and address changes. Sending a new link,
 changing the address or removing it invalidates the previous link. Only a token hash is stored on the account;
 the raw token travels in the email link's fragment, which the confirmation page removes from browser history.
-Delivery errors leave the email linked and unverified, with a message to retry. Password reset and recovery remain unavailable.
+Delivery errors leave the email linked and unverified, with a message to retry.
+
+**Forgot username or password?** on the sign-in form opens account recovery. Enter a username or linked email address
+(case-insensitive). The linked mailbox receives the username and a password reset link, valid for 30 minutes and one use.
+An email does not need to be verified beforehand: completing recovery proves access and marks it verified.
+Requests always show the same message, including unknown accounts, accounts without an email and delivery failures.
+Requests share the login IP rate limit and have a persistent one-minute account cooldown across both lookup methods.
+Changing/removing the email, changing the password or requesting a new link invalidates earlier reset links.
+A successful reset ends all sessions and live connections; the player signs in again. Recovery does not remove bans.
+Recovery uses the same Resend configuration as verification; accounts without a linked email cannot use it.
 
 ## Today's deaths
 
@@ -243,7 +252,7 @@ Make other changes through the game, and stop the server before editing the file
 
 ## Known limits
 
-* Password reset and email recovery are not implemented. Players must keep their username and password.
+* Account recovery requires access to the linked mailbox and configured email delivery. Players without a linked email must keep their username and password.
 * Keep backups of the server SQLite database: accounts and progress depend on that data. `STORE=memory` is for disposable testing only.
 * SQLite runs one write at a time. That is fine for a first community; move to Postgres when concurrency grows.
 * The Postgres adapter and Redis pub/sub are designed for, not built.

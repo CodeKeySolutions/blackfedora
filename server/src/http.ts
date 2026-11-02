@@ -17,6 +17,7 @@ import { clientIp, ipBan, recordIp } from './ips.ts';
 import { isNewsagent, runNewsAction } from './news.ts';
 import { getSettings, themeOf, updateSettings, sendVerification, verifyEmail } from './settings.ts';
 import type { VerificationMailer } from './email.ts';
+import { requestRecovery, resetPassword } from './recovery.ts';
 import { createPayments } from './payments.ts';
 import type { Payments } from './payments.ts';
 
@@ -164,6 +165,17 @@ export function createApp(opts: AppOptions): { server: Server; hub: Hub; close()
         await recordIp(store, r.uid, ipOf(req));
         setCookie(req, res, r.token);
         return send(res, 200, { uid: r.uid });
+      }
+      case 'POST /api/account/recover': {
+        if (!loginLimiter.take(ipOf(req))) throw new HttpError(429, 'slow_down');
+        const b = await readJson(req);
+        return send(res, 200, { result: await requestRecovery(store, b.identifier, opts.verificationMailer) });
+      }
+      case 'POST /api/account/reset-password': {
+        if (!loginLimiter.take(ipOf(req))) throw new HttpError(429, 'slow_down');
+        const b = await readJson(req), out = await resetPassword(store, b.uid, b.token, b.password);
+        if (out.ok && 'uid' in out && typeof out.uid === 'string') hub.kick(out.uid);
+        return send(res, 200, { result: { ok: out.ok, msg: out.msg } });
       }
       case 'POST /api/account/claim': {
         if (!registerLimiter.take(req.socket.remoteAddress || 'x')) throw new HttpError(429, 'slow_down');

@@ -37,6 +37,7 @@ const loginForm = () =>
   field("login-password", "Password", 'type="password" required autocomplete="current-password"') +
   '<button type="submit" hidden>Sign in</button>' +
   buttonHtml("auth", "Sign in", { mode: "login" }, "pri ld-btn") +
+  '<a href="/recover-account.html">Forgot username or password?</a>' +
   "</form>";
 
 const registerForm = (isClaiming) =>
