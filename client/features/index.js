@@ -31,7 +31,7 @@ const featureDefinitions = [
   modFeature,
   storeFeature,
   settingsFeature,
-  prisonFeatures  
+  // prisonFeatures  
 ];
 const views = Object.fromEntries(
   featureDefinitions
