@@ -193,8 +193,20 @@ defaults to blank; publish your message and follow [the tracking integration gui
 The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
 and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.
 Email and password changes need the current password and share the login rate limit. An address can be linked to one
-account only (the `emails` collection maps each address to its username). Linked emails start as not verified, because
-the game cannot send email yet. A password change signs out every other session.
+account only (the `emails` collection maps each address to its username). A password change signs out every other session.
+
+Verification emails use [Resend](https://resend.com/docs/api-reference/emails/send-email). Verify your sending domain
+in Resend and add its required DNS records, then set `RESEND_API_KEY`, `EMAIL_FROM` (for example,
+`"BlackFedora <noreply@blackfedora.nl>"`) and `PUBLIC_URL=https://blackfedora.nl` in the server's `.env` and restart.
+The key stays on the server. Without it, email linking still works and delivery is disabled. When a key is configured,
+startup requires a valid sender and public HTTPS origin (HTTP localhost is accepted in development).
+
+Linking an address sends a verification email automatically. Existing players can use **Resend verification email**
+in Settings. Links expire after 24 hours, work once, and open a confirmation page that also works while signed out.
+Resends have a persistent one-minute cooldown, including failed deliveries and address changes. Sending a new link,
+changing the address or removing it invalidates the previous link. Only a token hash is stored on the account;
+the raw token travels in the email link's fragment, which the confirmation page removes from browser history.
+Delivery errors leave the email linked and unverified, with a message to retry. Password reset and recovery remain unavailable.
 
 ## Today's deaths
 

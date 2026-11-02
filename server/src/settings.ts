@@ -2,6 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { Store, Tx } from './store/types.ts';
 import { passwordHash, tokenHash } from './auth.ts';
 import type { Account } from './auth.ts';
+import type { VerificationMailer } from './email.ts';
 
 // Player settings: colour theme, linked email and password. All of it lives on the player's row in `accounts`;
 // `emails` maps each linked address (lower case) to its username so one address belongs to one account.
@@ -70,7 +71,7 @@ export async function updateSettings(store: Store, uid: string, name: string, ar
         await tx.put('emails', email, { username: f.key });
       }
       if (old) await tx.del('emails', old);
-      const account = { ...f.account, email: email || undefined, verifiedEmail: false };
+      const account = { ...f.account, email: email || undefined, verifiedEmail: false, emailVerification: undefined };
       await tx.put('accounts', f.key, account);
       return { ok: true, msg: email ? 'Email linked.' : 'Email removed.', settings: view(account) };
     });
@@ -88,5 +89,46 @@ export async function updateSettings(store: Store, uid: string, name: string, ar
     const keep = session ? tokenHash(session) : '';
     for (const r of await tx.list('auth', { where: { uid } })) if (r.id !== keep) await tx.del('auth', r.id);
     return { ok: true, msg: 'Password changed. Other devices have been signed out.', settings: view(f.account) };
+  });
+}
+
+/** Reserve before delivery so concurrent requests and address changes cannot bypass the cooldown. */
+export async function sendVerification(store: Store, uid: string, mailer?: VerificationMailer | null): Promise<SettingsOutcome> {
+  if (!mailer) return { ok: false, msg: 'Email verification is not available yet.' };
+  const token = randomBytes(32).toString('hex'), hash = tokenHash(token), now = Date.now();
+  const reserved = await store.tx(async tx => {
+    const f = await accountFor(tx, uid, true);
+    if (!f?.account.email) return { error: 'Link an email address first.' };
+    if (f.account.verifiedEmail) return { error: 'Your email is already verified.' };
+    if (f.account.emailVerificationSentAt && now - f.account.emailVerificationSentAt < 60_000)
+      return { error: 'Wait a minute before requesting another verification email.' };
+    await tx.put('accounts', f.key, { ...f.account, emailVerificationSentAt: now,
+      emailVerification: { hash, email: f.account.email, expires: now + 24 * 3600_000 } });
+    return { email: f.account.email };
+  });
+  if ('error' in reserved) return { ok: false, msg: reserved.error! };
+  try {
+    await mailer.send(reserved.email, uid, token);
+    return { ok: true, msg: 'Verification email sent. Check your inbox and spam folder.' };
+  } catch {
+    // Do not log provider errors: they can include addresses, credentials or links.
+    await store.tx(async tx => {
+      const f = await accountFor(tx, uid, true);
+      if (f?.account.emailVerification?.hash === hash)
+        await tx.put('accounts', f.key, { ...f.account, emailVerification: undefined });
+    });
+    return { ok: false, msg: 'Could not send the verification email. Wait a minute and try again.' };
+  }
+}
+
+export async function verifyEmail(store: Store, uid: unknown, token: unknown): Promise<SettingsOutcome> {
+  const invalid = { ok: false, msg: 'This verification link is invalid or expired. Request a new email in Settings.' };
+  if (typeof uid !== 'string' || uid.length > 100 || typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return invalid;
+  return store.tx(async tx => {
+    const f = await accountFor(tx, uid, true), pending = f?.account.emailVerification;
+    if (!f || !pending || pending.expires <= Date.now() || pending.email !== f.account.email ||
+        pending.hash !== tokenHash(token)) return invalid;
+    await tx.put('accounts', f.key, { ...f.account, verifiedEmail: true, emailVerification: undefined });
+    return { ok: true, msg: 'Your email is verified. You can return to BlackFedora.' };
   });
 }

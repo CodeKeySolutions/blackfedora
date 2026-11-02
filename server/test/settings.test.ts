@@ -5,12 +5,14 @@ import type { AddressInfo } from 'node:net';
 import { MemoryStore } from '../src/store/memory.ts';
 import { createApp } from '../src/http.ts';
 import { MemoryLimiter } from '../src/limits.ts';
+import type { VerificationMailer } from '../src/email.ts';
+import { tokenHash } from '../src/auth.ts';
 
 const PW = 'a strong password';
 
-async function boot() {
+async function boot(verificationMailer?: VerificationMailer) {
   const store = new MemoryStore();
-  const app = createApp({ store, registerLimiter: new MemoryLimiter(100, 1), loginLimiter: new MemoryLimiter(100, 1) });
+  const app = createApp({ store, verificationMailer, registerLimiter: new MemoryLimiter(100, 1), loginLimiter: new MemoryLimiter(100, 1) });
   await new Promise<void>(r => app.server.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + (app.server.address() as AddressInfo).port;
   const call = async (path: string, cookie?: string, body?: unknown) => {
@@ -39,6 +41,78 @@ test('settings: the theme is saved on the account and returned with /api/me', as
     assert.equal((await s.call('/api/me', joe.cookie)).json.theme, 'dark');
     const again = await s.call('/api/login', undefined, { username: 'joe', password: PW });
     assert.equal((await s.call('/api/me', again.cookie)).json.theme, 'dark', 'follows the account to another session');
+  } finally { await s.close(); }
+});
+
+test('email verification: automatic delivery, hashed token, cooldown, anonymous confirmation and replay prevention', async () => {
+  const sent: { to: string; uid: string; token: string }[] = [];
+  const s = await boot({ async send(to, uid, token) { sent.push({ to, uid, token }); } });
+  try {
+    const joe = await s.account('Joe');
+    assert.ok((await s.set(joe.cookie, 'email', { email: 'joe@example.com', password: PW })).result.ok);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, 'joe@example.com');
+    const stored = await s.store.tx(tx => tx.get('accounts', 'joe'));
+    assert.equal(stored!.emailVerification.hash, tokenHash(sent[0].token));
+    assert.ok(!JSON.stringify(stored).includes(sent[0].token));
+    assert.equal((await s.set(joe.cookie, 'resendVerification', {})).result.ok, false);
+    assert.equal(sent.length, 1);
+    assert.equal((await s.call('/api/email/verify', undefined, { uid: joe.uid, token: '0'.repeat(64) })).json.result.ok, false);
+    assert.equal((await s.call('/api/email/verify', undefined, sent[0])).json.result.ok, true);
+    assert.equal((await s.call('/api/settings', joe.cookie)).json.verified, true);
+    assert.equal((await s.call('/api/email/verify', undefined, sent[0])).json.result.ok, false);
+    assert.equal((await s.set(joe.cookie, 'resendVerification', {})).result.ok, false);
+    assert.equal((await s.call('/api/settings', undefined, { a: 'resendVerification' })).status, 401);
+  } finally { await s.close(); }
+});
+
+test('email verification: expiry, resend rotation, address changes and removal invalidate links', async () => {
+  const sent: { uid: string; token: string }[] = [];
+  const s = await boot({ async send(_to, uid, token) { sent.push({ uid, token }); } });
+  const age = () => s.store.tx(async tx => {
+    const account = (await tx.get('accounts', 'joe'))!;
+    await tx.put('accounts', 'joe', { ...account, emailVerificationSentAt: Date.now() - 61_000 });
+  });
+  const verify = async (index: number) => (await s.call('/api/email/verify', undefined, sent[index])).json.result.ok;
+  try {
+    const joe = await s.account('Joe');
+    await s.set(joe.cookie, 'email', { email: 'joe@example.com', password: PW });
+    await s.store.tx(async tx => {
+      const account = (await tx.get('accounts', 'joe'))!;
+      account.emailVerification.expires = Date.now() - 1;
+      await tx.put('accounts', 'joe', account);
+    });
+    assert.equal(await verify(0), false);
+    await age();
+    assert.equal((await s.set(joe.cookie, 'resendVerification', {})).result.ok, true);
+    await age();
+    await s.set(joe.cookie, 'resendVerification', {});
+    assert.equal(await verify(1), false, 'resending rotates the token');
+    await s.set(joe.cookie, 'email', { email: 'new@example.com', password: PW });
+    assert.equal(await verify(2), false, 'changing the address invalidates the old token');
+    assert.equal(sent.length, 3, 'address changes do not bypass the cooldown');
+    await age();
+    await s.set(joe.cookie, 'resendVerification', {});
+    await s.set(joe.cookie, 'email', { email: '', password: PW });
+    assert.equal(await verify(3), false, 'removing the address invalidates its token');
+  } finally { await s.close(); }
+});
+
+test('email verification: delivery failure keeps the address, clears the token and permits retry after cooldown', async () => {
+  let fail = true;
+  const s = await boot({ async send() { if (fail) throw new Error('provider secret'); } });
+  try {
+    const joe = await s.account('Joe');
+    const out = await s.set(joe.cookie, 'email', { email: 'joe@example.com', password: PW });
+    assert.equal(out.result.ok, true, 'the address was saved');
+    assert.match(out.result.msg, /Could not send/);
+    assert.ok(!JSON.stringify(out).includes('provider secret'));
+    const account = (await s.store.tx(tx => tx.get('accounts', 'joe')))!;
+    assert.equal(account.email, 'joe@example.com');
+    assert.equal(account.emailVerification, undefined);
+    fail = false;
+    await s.store.tx(tx => tx.put('accounts', 'joe', { ...account, emailVerificationSentAt: Date.now() - 61_000 }));
+    assert.equal((await s.set(joe.cookie, 'resendVerification', {})).result.ok, true);
   } finally { await s.close(); }
 });
 

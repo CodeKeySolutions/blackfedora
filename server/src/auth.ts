@@ -15,6 +15,8 @@ export interface Account {
   hash: string;
   email?: string;
   verifiedEmail?: boolean;
+  emailVerification?: { hash: string; email: string; expires: number };
+  emailVerificationSentAt?: number;
   lastLogin: Date;
   createdDate: Date;
   roles: string[];

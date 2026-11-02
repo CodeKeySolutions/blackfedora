@@ -13,6 +13,7 @@ import { artFeature } from "./art/index.js";
 import { modFeature } from "./mod/index.js";
 import { settingsFeature } from "./settings/index.js";
 import { storeFeature } from "./store/index.js";
+import { prisonFeatures } from "./prison/index.js";
 
 const featureDefinitions = [
   homeFeature,
@@ -30,6 +31,7 @@ const featureDefinitions = [
   modFeature,
   storeFeature,
   settingsFeature,
+  prisonFeatures  
 ];
 const views = Object.fromEntries(
   featureDefinitions

@@ -18,6 +18,8 @@ export interface Config {
   stripeWebhookSecret: string;
   /** The game's public address, used for Checkout's return links (e.g. https://BlackFedora.example). */
   publicUrl: string;
+  resendApiKey: string;
+  emailFrom: string;
   storeCurrency: string;
   ga4MeasurementId: string;
   gtmContainerId: string;
@@ -64,6 +66,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     stripeSecretKey,
     stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET || '',
     publicUrl: env.PUBLIC_URL || '',
+    resendApiKey: (env.RESEND_API_KEY || '').trim(),
+    emailFrom: (env.EMAIL_FROM || '').trim(),
     storeCurrency: env.STORE_CURRENCY || 'usd',
     ga4MeasurementId,
     gtmContainerId,

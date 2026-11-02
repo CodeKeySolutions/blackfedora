@@ -15,7 +15,8 @@ import { checkRequestHeaders } from './request-headers.ts';
 import { activeBan, banMessage, inspectPlayer, modOverview, rolesOf, runModAction } from './moderation.ts';
 import { clientIp, ipBan, recordIp } from './ips.ts';
 import { isNewsagent, runNewsAction } from './news.ts';
-import { getSettings, themeOf, updateSettings } from './settings.ts';
+import { getSettings, themeOf, updateSettings, sendVerification, verifyEmail } from './settings.ts';
+import type { VerificationMailer } from './email.ts';
 import { createPayments } from './payments.ts';
 import type { Payments } from './payments.ts';
 
@@ -25,6 +26,7 @@ export interface AppOptions {
   adsensePublisherId?: string;
   googleCmpScriptUrl?: string;
   store: Store;
+  verificationMailer?: VerificationMailer | null;
   clientDir?: string;
   artDrawer?: ArtDrawer | null;
   actionLimiter?: RateLimiter;
@@ -243,11 +245,23 @@ export function createApp(opts: AppOptions): { server: Server; hub: Hub; close()
         if (!settings) throw new HttpError(404, 'no_account');
         return send(res, 200, settings);
       }
+      case 'POST /api/email/verify': {
+        if (!loginLimiter.take(ipOf(req))) throw new HttpError(429, 'slow_down');
+        const b = await readJson(req);
+        const out = await verifyEmail(store, b.uid, b.token);
+        return send(res, 200, { result: out });
+      }
       case 'POST /api/settings': {
         const uid = await needUid(req, url), b = await readJson(req), a = String(b.a || '');
         // Anything that checks the password shares the login limiter, so it cannot be used to guess passwords.
         if (!(a === 'theme' ? actionLimiter.take(uid) : loginLimiter.take(req.socket.remoteAddress || 'x'))) throw new HttpError(429, 'slow_down');
-        const out = await updateSettings(store, uid, a, b.args && typeof b.args === 'object' ? b.args : {}, bearer(req, url));
+        const out = a === 'resendVerification'
+          ? await sendVerification(store, uid, opts.verificationMailer)
+          : await updateSettings(store, uid, a, b.args && typeof b.args === 'object' ? b.args : {}, bearer(req, url));
+        if (a === 'email' && out.ok && out.settings?.email) {
+          const delivery = await sendVerification(store, uid, opts.verificationMailer);
+          out.msg += ' ' + delivery.msg;
+        }
         return send(res, 200, { result: { ok: out.ok, msg: out.msg }, settings: out.settings });
       }
       case 'GET /api/store': {

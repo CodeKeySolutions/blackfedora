@@ -42,6 +42,7 @@ async function saveSetting(actionName, actionArguments, clearInputIds) {
 }
 
 const settingsActions = {
+  resendverification: () => saveSetting("resendVerification", {}),
   settheme: async (actionData) => {
     const previous = viewState.settings.data && viewState.settings.data.theme;
     applyTheme(actionData.v);

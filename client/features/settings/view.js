@@ -37,7 +37,7 @@ function renderSettings() {
         (data.verified
           ? '<span class="good sm">verified</span>'
           : '<span class="mut sm">not verified yet</span>') +
-        "</p>"
+        "</p>" + (!data.verified ? buttonHtml("resendverification", "Resend verification email") : "")
       : '<p class="mut">No email linked to this account.</p>') +
       '<form class="stack" onsubmit="return false">' +
       '<label>Email address<input id="setemail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>' +
