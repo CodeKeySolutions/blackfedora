@@ -22,7 +22,8 @@ export async function serveStatic(
 ): Promise<void> {
   if (!root || (request.method !== 'GET' && request.method !== 'HEAD'))
     throw new HttpError(404, 'not_found');
-  let path = normalize(decodeURIComponent(url.pathname));
+  const pathname = /^\/contact\/?$/.test(url.pathname) ? '/contact.html' : url.pathname;
+  let path = normalize(decodeURIComponent(pathname));
   if (path.endsWith(sep) || path === '.') path = join(path, 'index.html');
   const file = join(root, path);
   if (file !== root && !file.startsWith(root + sep)) throw new HttpError(403, 'forbidden');

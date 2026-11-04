@@ -117,7 +117,7 @@ function landingHtml(kind) {
     '<section class="ld-cta" style="--cta:url(' + scenes.backroom.src + ')"><div class="rv"><p class="ld-kicker">The city never sleeps</p><h2 class="ld-h2">Every name goes in the fedora.</h2>' +
     (isOnboarding ? buttonHtml("authmode", "Claim your seat at the table", { to: "register" }, "pri ld-btn ld-big") : "") +
     "</div></section>" +
-    '<footer class="ld-foot"><a href="/contact.html">Contact</a><p>BlackFedora · A fictional city. Any resemblance to real families is coincidence.</p></footer>' +
+    '<footer class="ld-foot"><a href="/contact">Contact</a><p>BlackFedora · A fictional city. Any resemblance to real families is coincidence.</p></footer>' +
     "</div>"
   );
 }
