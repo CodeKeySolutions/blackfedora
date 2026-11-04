@@ -8,11 +8,14 @@ import { ART_DEFS } from './art-sources/definitions.js';
 import { iconPaths, unknownIcon } from './art-sources/icons.js';
 
 const output = new URL('../client/assets/art/', import.meta.url);
+const vectorOutput = new URL('../artwork/', import.meta.url);
 await mkdir(output, { recursive: true });
+await mkdir(vectorOutput, { recursive: true });
 const defs = ART_DEFS.match(/<defs>[\s\S]*<\/defs>/)[0];
 let total = 0;
 async function raster(name, markup, width, height) {
   const svg = markup.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/(<svg[^>]*>)/, '$1' + defs);
+  await writeFile(new URL(`${name}.svg`, vectorOutput), svg + '\n');
   const png = await sharp(Buffer.from(svg)).resize(width, height).png({ compressionLevel: 9, palette: true, colours: 128 }).toBuffer();
   const hash = createHash('sha256').update(png).digest('hex').slice(0, 12);
   const filename = `${name}.${hash}.png`;
@@ -39,4 +42,4 @@ await writeFile(new URL('../client/components/art/assets.js', import.meta.url),
   `export const scenes = ${JSON.stringify(scenes, null, 2)};\n` +
   `export const skyline = ${JSON.stringify(skyline)};\n` +
   `export const icons = ${JSON.stringify(icons, null, 2)};\n`);
-console.log(`Built ${Object.keys(scenes).length + Object.keys(icons).length + 2} PNGs (${Math.round(total / 1024)} KiB)`);
+console.log(`Built ${Object.keys(scenes).length + Object.keys(icons).length + 2} SVGs and PNGs (${Math.round(total / 1024)} KiB raster)`);

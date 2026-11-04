@@ -17,6 +17,8 @@ Edit it locally and send the completed file back for implementation planning.
 
 For artwork and visual changes, follow the [art direction prompt](docs/ART-DIRECTION.md).
 
+For server structure and extension examples, read the [server development guide](docs/SERVER.md).
+
 For a Linux VPS with HTTPS, systemd, backups, and automatic deployments from GitHub,
 follow [the VPS installation guide](docs/VPS-INSTALL.md).
 
@@ -35,7 +37,7 @@ npm start                     # http://localhost:8787 with the example .env (dat
 npm test                      # rules, accounts, client modules, storage, HTTP, live updates and art sanitizer
 npm run typecheck             # needs `npm install` first (TypeScript + @types/node)
 npm run build:client          # only after you change anything in shared/src
-npm run build:art             # rebuild PNGs after editing scripts/art-sources
+npm run build:art             # rebuild SVG sources and PNGs after editing scripts/art-sources
 ```
 
 Create an account with a username, password and optional character alias. Sign in from any browser to resume the same character.
@@ -46,7 +48,8 @@ See `.env.example`.
 
 Artwork is served as real PNG images. Prebuilt scenes, skyline, icons and paper texture live in
 `client/assets/art/`; their hashed filenames allow long-lived browser caching. Original SVG generators
-remain in `scripts/art-sources/` for rebuilding and are not loaded by the browser. Icons use PNG masks
+remain in `scripts/art-sources/` for rebuilding and are not loaded by the browser. Standalone editable
+SVG files are exported to `artwork/`; see [the vector source guide](artwork/README.md). Icons use PNG masks
 to follow the current theme colour. Portraits and crests are rasterized by `/art/figure.png`, with a bounded
 server cache and browser caching. Existing saved drawings and the art studio keep their sanitized shape
 data, so no player-data migration is needed. Sharp must also be installed on the deployed server.
@@ -91,6 +94,9 @@ Gold from staff grants or bought from other players can be resold right away. Go
   store ship today. Postgres is the planned next adapter (see `docs/SCALING.md`).
 
 ## HTTP API
+
+See the [complete API reference](docs/API.md) for authentication, request and response
+formats, every gameplay action, live updates, account settings, payments, and staff endpoints.
 
 | Method and path | What it does |
 |---|---|

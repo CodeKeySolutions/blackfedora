@@ -12,9 +12,12 @@
     "build:client": "node scripts/build-client.mjs",
     "test": "node --import=tsx --test server/test/*.test.ts",
     "typecheck": "tsc -p .",
-    "build:art": "node scripts/build-art.mjs"
+    "build:art": "node scripts/build-art.mjs",
+    "format:server": "prettier --write \"server/src/**/*.ts\""
   },
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "dependencies": {
     "esbuild": "^0.28.2",
     "sharp": "^0.35.5",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "prettier": "3.6.2",
     "typescript": "^5.8.0"
   }
 }

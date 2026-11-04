@@ -1,21 +1,32 @@
 # Architecture
 
 ```
- browser --HTTPS--> http.ts --> game/index.ts --> game/actions.ts --> Ctx --> Store (SQLite | memory | Postgres later)
+ browser --HTTPS--> http.ts --> routes/ --> game/index.ts --> game/actions/ --> GameContext --> Store
     ^                  |
-    '---- SSE (change events) <-- Hub <-- topics touched by the action
+    '---- SSE (change events) <-- EventHub <-- topics touched by the action
 ```
 
 * `shared/` has no I/O. It holds data tables and pure functions (formulas, turf maths, the art sanitizer). The server uses it to decide;
   the client uses it to preview (progress bars, button states, odds).
-* `server/src/game/ctx.ts` is the unit of work. It lazily loads (and locks) the players, families, roster and turf an action touches,
+The [server development guide](SERVER.md) explains the framework, request lifecycle,
+and how to add routes, actions, and storage adapters. The [API reference](API.md)
+documents the browser-facing contract.
+
+* `server/src/http.ts` constructs per-application services and registers feature routes. `http/` holds routing,
+  JSON/error handling, session policy, SSE, and static file handling. `routes/` translates HTTP requests into service calls.
+* `server/src/game/context.ts` is the unit of work. It lazily loads (and locks) the players, families, roster and turf an action touches,
   keeps their public cards in sync, and records which topics changed so the hub can notify clients.
-* `server/src/game/actions.ts` holds every rule. Actions never touch SQL; they use the `Tx` interface only.
+* `server/src/game/actions/` groups rules by feature. `game/actions.ts` explicitly composes the groups and rejects duplicate commands.
+  Actions never touch SQL; they use the `Tx` interface through `GameContext`. `game/index.ts` owns transaction execution and request deduplication.
+* `server/src/game/players.ts` owns character creation and public-state filtering. Authentication uses these helpers without
+  importing the game action registry. Session lookup belongs to `auth.ts`.
 * `server/src/store/` has the storage adapters. The SQLite adapter also creates readable views per collection (`sqlite-views.ts`) for people browsing the file; the game never reads them. A transaction either fully applies or not at all.
 * Public data (`pub`, `market`, `orders`, `bounties`, `families`, `roster`, `turf`, `feed`, `chat`) is readable by every signed-in player.
   Private state (`players`) is only returned to its owner, minus internal fields.
 
-* `server/src/moderation.ts` holds staff roles, bans, mutes and the audit log. Staff actions run through `POST /api/mod`, separate from game actions.
+* `server/src/moderation.ts` exposes moderation's public API. `moderation/policy.ts` holds roles and sanctions,
+  `moderation/actions.ts` owns audited mutations, and `moderation/queries.ts` builds staff views. Staff actions run through
+  `POST /api/mod`, separate from game actions.
 * `server/src/auth.ts` manages credentials, legacy account upgrades and expiring sessions. Passwords use salted scrypt hashes;
   sessions use hashed random tokens carried in HttpOnly cookies. Account creation and legacy upgrades are atomic with player storage.
 * `client/main.js` starts `client/app.js`. The shell in `client/app/` renders the active feature and dispatches events.

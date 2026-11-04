@@ -1,5 +1,5 @@
-import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -26,33 +26,51 @@ export interface Config {
   adsensePublisherId: string;
   googleCmpScriptUrl: string;
 }
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const adsensePublisherId = (env.ADSENSE_PUBLISHER_ID || '').trim();
   if (adsensePublisherId && !/^ca-pub-\d{16}$/.test(adsensePublisherId)) {
-    throw new Error('ADSENSE_PUBLISHER_ID must be an AdSense publisher ID (ca-pub- followed by 16 digits).');
+    throw new Error(
+      'ADSENSE_PUBLISHER_ID must be an AdSense publisher ID (ca-pub- followed by 16 digits).',
+    );
   }
   const googleCmpScriptUrl = (env.GOOGLE_CMP_SCRIPT_URL || '').trim();
   if (googleCmpScriptUrl) {
     let valid = false;
     try {
       const url = new URL(googleCmpScriptUrl);
-      valid = !!adsensePublisherId && url.origin === 'https://fundingchoicesmessages.google.com' &&
-        !url.username && !url.password && !url.hash &&
+      valid =
+        !!adsensePublisherId &&
+        url.origin === 'https://fundingchoicesmessages.google.com' &&
+        !url.username &&
+        !url.password &&
+        !url.hash &&
         url.pathname === '/i/' + adsensePublisherId.slice(3);
     } catch {}
-    if (!valid) throw new Error('GOOGLE_CMP_SCRIPT_URL must be the Google-generated HTTPS Funding Choices script URL for your ADSENSE_PUBLISHER_ID.');
+    if (!valid)
+      throw new Error(
+        'GOOGLE_CMP_SCRIPT_URL must be the Google-generated HTTPS Funding Choices script URL for your ADSENSE_PUBLISHER_ID.',
+      );
   }
   const gtmContainerId = (env.GTM_CONTAINER_ID || '').trim();
   if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
-    throw new Error('GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-.');
+    throw new Error(
+      'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-.',
+    );
   }
   const ga4MeasurementId = (env.GA4_MEASUREMENT_ID || '').trim();
   if (ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
     throw new Error('GA4_MEASUREMENT_ID must be a GA4 measurement ID beginning with G-.');
   }
   const stripeSecretKey = (env.STRIPE_SECRET_KEY || '').trim();
-  if (env.NODE_ENV === 'production' && stripeSecretKey && !/^(sk|rk)_live_\S+$/.test(stripeSecretKey)) {
-    throw new Error('STRIPE_SECRET_KEY must be a live Stripe secret or restricted key (sk_live_... or rk_live_...) when NODE_ENV=production. Remove it to disable purchases.');
+  if (
+    env.NODE_ENV === 'production' &&
+    stripeSecretKey &&
+    !/^(sk|rk)_live_\S+$/.test(stripeSecretKey)
+  ) {
+    throw new Error(
+      'STRIPE_SECRET_KEY must be a live Stripe secret or restricted key (sk_live_... or rk_live_...) when NODE_ENV=production. Remove it to disable purchases.',
+    );
   }
   return {
     port: Number(env.PORT) || 8788,

@@ -3,12 +3,15 @@ import type { DatabaseSync } from 'node:sqlite';
 // The game stores every collection as JSON rows in one `docs` table (see types.ts). These views lay each
 // collection out as a normal table with named columns and readable dates, for browsing the file in a
 // tool such as DB Browser for SQLite. The game never reads them. They are rebuilt on every start.
-
 const j = (path: string, alias = 'd') => `json_extract(${alias}.data,'$.${path}')`;
+
 /** Millisecond timestamp to 'YYYY-MM-DD HH:MM:SS' (UTC); 0 or missing becomes NULL. */
 const at = (path: string, alias = 'd') => `datetime(nullif(${j(path, alias)},0)/1000,'unixepoch')`;
+
 const from = (coll: string, alias = 'd') => `FROM docs ${alias} WHERE ${alias}.coll='${coll}'`;
-const playerName = (idExpr: string) => `(SELECT ${j('name', 'p')} FROM docs p WHERE p.coll='pub' AND p.id=${idExpr})`;
+
+const playerName = (idExpr: string) =>
+  `(SELECT ${j('name', 'p')} FROM docs p WHERE p.coll='pub' AND p.id=${idExpr})`;
 
 const VIEWS: Record<string, string> = {
   store_purchases: `SELECT d.id AS purchase_id, ${at('ts')} AS started, ${at('paid')} AS paid_at, ${j('st')} AS status, ${j('mode')} AS mode,
@@ -87,7 +90,11 @@ const VIEWS: Record<string, string> = {
 };
 
 export function createReadableViews(db: DatabaseSync) {
-  db.exec(Object.entries(VIEWS).map(([name, body]) => `DROP VIEW IF EXISTS ${name}; CREATE VIEW ${name} AS ${body};`).join('\n'));
+  db.exec(
+    Object.entries(VIEWS)
+      .map(([name, body]) => `DROP VIEW IF EXISTS ${name}; CREATE VIEW ${name} AS ${body};`)
+      .join('\n'),
+  );
   // Editing the roles column in the accounts view writes the list back to the account (comma separated).
   db.exec(`DROP TRIGGER IF EXISTS accounts_edit_roles;
     CREATE TRIGGER accounts_edit_roles INSTEAD OF UPDATE OF roles ON accounts BEGIN

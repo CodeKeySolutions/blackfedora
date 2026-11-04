@@ -274,6 +274,7 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 .ld-cta .ld-h2{margin:14px 0 28px !important}
 .ld-cta .btn.ld-big{display:inline-block;width:auto;padding-inline:34px}
 .ld-foot{padding:22px 16px 40px;text-align:center;font:400 12px var(--mono);letter-spacing:.06em;color:var(--l-mut);border-top:1px solid var(--l-line)}
+.ld-foot a{color:var(--l-brass);text-decoration:underline;text-underline-offset:3px}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out var(--d,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
@@ -427,17 +428,18 @@ body:has(.gate.landing:not([hidden])){padding:0;margin:0}
 .cookie-status{display:block;margin-top:6px}
 @media(max-width:600px){.cookie-banner{align-items:stretch;flex-direction:column;gap:10px}}
 .cookie-notice{max-width:1180px;margin:20px auto;padding:12px;border-top:1px solid var(--line);font:13px/1.6 var(--sans);color:var(--mut);text-align:center}
-.cookie-notice a,.cookie-policy a,.ld-note a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
-.cookie-policy{max-width:900px;margin:24px auto;padding:24px;background:var(--panel);border:1px solid var(--line);font:16px/1.65 var(--sans)}
-.cookie-policy h1{font:700 36px/1.2 var(--print)}
-.cookie-policy h2{margin-top:28px;font:700 24px/1.3 var(--print)}
+.cookie-notice a,.cookie-policy a,.contact-page a,.ld-note a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.cookie-policy,.contact-page{max-width:900px;margin:24px auto;padding:24px;background:var(--panel);border:1px solid var(--line);font:16px/1.65 var(--sans)}
+.cookie-policy h1,.contact-page h1{font:700 36px/1.2 var(--print)}
+.cookie-policy h2,.contact-page h2{margin-top:28px;font:700 24px/1.3 var(--print)}
+.contact-page address{font-style:normal}
 .cookie-policy code{font-size:.85em;overflow-wrap:anywhere}
 .cookie-table{overflow-x:auto}
 .cookie-table table{width:100%;min-width:600px;border-collapse:collapse}
 .cookie-table caption{text-align:left;font-weight:700;padding:8px 0}
 .cookie-table th,.cookie-table td{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal}
 .cookie-table th{font-weight:600}
-@media(max-width:600px){.cookie-policy{padding:16px;margin:12px auto}}
+@media(max-width:600px){.cookie-policy,.contact-page{padding:16px;margin:12px auto}}
 
 /* Gold store */
 .gild{color:var(--brass);text-shadow:0 0 1px var(--brass);font-weight:700;letter-spacing:.02em}
