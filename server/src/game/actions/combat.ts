@@ -1,8 +1,6 @@
 import type { Bounty } from '../../../../shared/src/index.ts';
 import {
   fmtDur,
-  guard,
-  gv,
   HOUR,
   ln,
   lvl,
@@ -10,6 +8,9 @@ import {
   MIN,
   money,
   SEC,
+  COMBAT_APPROACHES,
+  combatMatchup,
+  isApproach,
 } from '../../../../shared/src/index.ts';
 import type { Action } from '../action.ts';
 import { GameContext, no, ok } from '../context.ts';
@@ -60,6 +61,8 @@ const mug: Action = async (context, args) => {
   const player = context.state;
   const targetId = stringArg(args.tid, 40);
   const now = context.now;
+  const approach = args.approach === undefined ? 'assault' : args.approach;
+  if (!isApproach(approach)) return no('Choose assault, ambush or intimidation.');
   const blocked = checkAvailability(context, true);
   if (blocked) return blocked;
   if (targetId === context.uid) return no('Pick another player.');
@@ -78,15 +81,33 @@ const mug: Action = async (context, args) => {
     );
   if (target.jail > now) return no(target.name + ' is in jail.');
   player.en -= 10;
-  const A =
-    (25 + 5 * lvl(player) + gv(player, 'weapon', 'pow') + 0.5 * gv(player, 'style', 'chm')) *
-    (0.75 + 0.5 * context.random());
-  const D = (25 + 5 * lvl(target) + guard(target)) * (0.75 + 0.5 * context.random());
+  const matchup = combatMatchup(player, target, approach);
+  const A = matchup.attack * (0.9 + 0.2 * context.random());
+  const D = matchup.defence * (0.9 + 0.2 * context.random());
+  const report =
+    ' Combat report: ' +
+    COMBAT_APPROACHES[approach].n +
+    ' vs ' +
+    COMBAT_APPROACHES[matchup.stance].n +
+    '. ' +
+    (matchup.counter === 1
+      ? 'Your counter grants +15% attack. '
+      : matchup.counter === -1
+        ? 'Their counter grants +15% defence. '
+        : 'No counter bonus. ') +
+    'Attack ' +
+    A.toFixed(1) +
+    ' vs defence ' +
+    D.toFixed(1) +
+    ' (equipment, level and a 10% roll).';
   const w = player.eq.weapon;
   const wl = w
     ? ln(w.k) + ' Q' + w.q + (w.m && w.m !== context.uid ? ' made by ' + w.mn : '')
     : 'bare fists';
   wearEquipment(context, player, 'weapon');
+  if (approach === 'ambush') wearEquipment(context, player, 'tool');
+  if (approach === 'intimidation') wearEquipment(context, player, 'style');
+  context.note(player, target.name + ':' + report);
   player.lastHit[targetId] = now;
   const win = A > D;
   let extra = '';
@@ -106,7 +127,18 @@ const mug: Action = async (context, args) => {
     target.hosp = Math.max(target.hosp, now + context.randomInt(8, 20) * 60 * SEC);
     target.hp = Math.min(target.hp, Math.round(maxHp(target) * 0.25));
     wearEquipment(context, target, 'armor');
-    context.note(target, player.name + ' mugged you for ' + money(loot) + ' with ' + wl + '.');
+    context.note(
+      target,
+      player.name +
+        ' mugged you for ' +
+        money(loot) +
+        ' with ' +
+        wl +
+        '.' +
+        report
+          .replaceAll('Your counter', 'Attacker counter')
+          .replaceAll('Their counter', 'Defender counter'),
+    );
     context.save(target);
     const b = await claimBounties(context, targetId);
     if (b) extra = ' Plus a ' + money(b) + ' bounty.';
@@ -131,13 +163,20 @@ const mug: Action = async (context, args) => {
       player.name + ' mugged ' + target.name + ' for ' + money(loot) + ' using ' + wl + '.',
     );
     await context.death(target, 'mug', { by: player, w: w ? ln(w.k) : 'bare fists' });
-    return ok('You roughed up ' + target.name + ' and took ' + money(loot) + '.' + extra);
+    return ok('You roughed up ' + target.name + ' and took ' + money(loot) + '.' + extra + report);
   }
   player.hosp = Math.max(player.hosp, now + context.randomInt(6, 14) * MIN);
   player.hp = Math.min(player.hp, Math.round(maxHp(player) * 0.3));
   player.xp += 3;
   target.xp += 5;
-  context.note(target, player.name + ' tried to mug you and got the worst of it.');
+  context.note(
+    target,
+    player.name +
+      ' tried to mug you and got the worst of it.' +
+      report
+        .replaceAll('Your counter', 'Attacker counter')
+        .replaceAll('Their counter', 'Defender counter'),
+  );
   context.save(target);
   await context.feed('mug', player.name + ' tried to mug ' + target.name + ' and was beaten back.');
   await context.death(player, 'fight', { by: target });
@@ -145,7 +184,8 @@ const mug: Action = async (context, args) => {
     target.name +
       ' got the better of you. You are hospitalised for ' +
       fmtDur(player.hosp - now) +
-      '.',
+      '.' +
+      report,
   );
 };
 
@@ -187,4 +227,10 @@ const withdrawBounty: Action = async (context, args) => {
   return ok('Bounty withdrawn. ' + money(bounty.amt) + ' back (broker fee kept).');
 };
 
-export const combatActions = { mug, bounty, uncbounty: withdrawBounty };
+const setStance: Action = async (context, args) => {
+  if (!isApproach(args.stance)) return no('Choose assault, ambush or intimidation.');
+  context.state.stance = args.stance;
+  return ok('Defensive stance: ' + COMBAT_APPROACHES[args.stance].n + '.');
+};
+
+export const combatActions = { mug, bounty, uncbounty: withdrawBounty, stance: setStance };

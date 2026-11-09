@@ -1,6 +1,8 @@
 // Shared types. Only erasable TypeScript syntax is used (no enums), so Node can run these files directly.
 
 export type Slot = 'weapon' | 'armor' | 'style' | 'tool';
+export type CombatApproach = 'assault' | 'ambush' | 'intimidation';
+export type OperationRole = 'muscle' | 'supplies' | 'intel';
 
 export interface RawMat { n: string; v: number; ab: string }
 export interface Recipe {
@@ -29,6 +31,7 @@ export interface PlayerState {
   jail: number; hosp: number; cd: Record<string, number>; dist: string;
   log: { t: number; x: string }[]; st: Stats; lastHit: Record<string, number>;
   art: string;
+  stance?: CombatApproach;
   /** Players whose street talk this player hides. */
   ign?: string[];
   /** Gold: the premium currency bought in the store with real money. Players can sell it to each other on the gold market (glist/gbuy), never through send. */
@@ -66,7 +69,7 @@ export interface Order { rid: string; rn: string; k: string; mq: number; n: numb
 export interface Bounty { tid: string; tn: string; pid: string; pn: string; amt: number; ts: number }
 export interface Family { name: string; tag: string; don: string; dn: string; ts: number; motto: string; crest: string }
 export interface Roster { fid: string; uid: string; st: 'm' | 'p'; role: 'don' | 'cap' | 'sol'; ts: number; n: string }
-export interface TurfDoc { d: string; uid: string; fid: string; p: number; t: number }
+export interface TurfDoc { d: string; uid: string; fid: string; p: number; t: number; operation?: { start: number; role: OperationRole; actions: number } }
 export interface FeedEntry { id?: string; ts: number; k: string; x: string; u: string }
 /** An article in the Marrow Bay Ledger, written by a newsagent or staff member. */
 export interface NewsPost { id?: string; title: string; body: string; by: string; byn: string; ts: number }

@@ -1,8 +1,9 @@
 import { performAction } from "../../core/api.js";
 import { uiCallbacks, viewState } from "../../core/state.js";
-import { inputNumber } from "../../core/dom.js";
+import { inputNumber, inputValue } from "../../core/dom.js";
 
-const mug = (targetPlayerId) => performAction("mug", { tid: targetPlayerId });
+const mug = (targetPlayerId, approach) =>
+  performAction("mug", { tid: targetPlayerId, approach });
 
 const postBounty = (targetPlayerId, amount) =>
   performAction("bounty", { tid: targetPlayerId, amt: amount });
@@ -14,7 +15,9 @@ const playersActions = {
     viewState.selectedPlayerId = actionData.id;
     uiCallbacks.render();
   },
-  mug: (actionData) => mug(actionData.id),
+  mug: (actionData) => mug(actionData.id, inputValue("combat-approach")),
+  stance: () =>
+    performAction("stance", { stance: inputValue("combat-stance") }),
   bounty: (actionData) => postBounty(actionData.id, inputNumber("bamt")),
   uncbounty: (actionData) => cancelBounty(actionData.id),
   reportplayer: (actionData) => {

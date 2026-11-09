@@ -1,6 +1,7 @@
 // Pure rules that only read a player's state. Used by the server to decide and by the client to preview.
 import { RAW, REC, USE, MAXEN, MAXNE, MIN, SEC, HOUR, DAY, HALF, TURF_MIN } from './data.ts';
 import type { PlayerState, Item, Slot, Crime, World } from './types.ts';
+import { operationInfluence } from './operations.ts';
 
 export const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 export const qm = (q: number) => 0.5 + q / 100;
@@ -88,9 +89,9 @@ export function regenScalars(S: PlayerState, now: number): void {
 /* ---- turf: points decay with a 36 hour half-life; the top family needs TURF_MIN to hold a district ---- */
 export const decayed = (p: number, t: number, now: number) => p * Math.pow(0.5, (now - t) / HALF);
 export function turfScores(W: Pick<World, 'turf' | 'fams'>, d: string, now: number): Record<string, number> {
-  const m: Record<string, number> = {};
+  const m: Record<string, number> = operationInfluence(W, d, now);
   for (const x of Object.values(W.turf)) {
-    if (x.d !== d || !x.fid || !W.fams[x.fid]) continue;
+    if (x.operation || x.d !== d || !x.fid || !W.fams[x.fid]) continue;
     m[x.fid] = (m[x.fid] || 0) + decayed(x.p, x.t, now);
   }
   return m;

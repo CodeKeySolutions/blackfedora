@@ -1,5 +1,10 @@
 import { ago, clock } from "../../core/clock.js";
-import { playerId, playerState, viewState, worldState } from "../../core/state.js";
+import {
+  playerId,
+  playerState,
+  viewState,
+  worldState,
+} from "../../core/state.js";
 import { online } from "./selectors.js";
 import { familyTagHtml, playerNameHtml } from "../../components/player.js";
 import { escapeHtml } from "../../core/dom.js";
@@ -7,6 +12,21 @@ import { itemName, money } from "../../core/rules.js";
 import { buttonHtml } from "../../components/button.js";
 import { empty, panel, tableWrapper } from "../../components/layout.js";
 import { artFigure } from "../../components/art/figure.js";
+import { COMBAT_APPROACHES } from "../../shared/index.js";
+
+const approachOptions = (selected = "assault") =>
+  Object.entries(COMBAT_APPROACHES)
+    .map(
+      ([id, approach]) =>
+        '<option value="' +
+        id +
+        '"' +
+        (id === selected ? " selected" : "") +
+        ">" +
+        approach.n +
+        "</option>",
+    )
+    .join("");
 
 function renderPlayers() {
   const now = clock(),
@@ -92,6 +112,9 @@ function renderPlayers() {
             escapeHtml(itemName(selectedPlayer.bk))
           : "") +
         '</p><div class="row">' +
+        '<label>Approach <select id="combat-approach">' +
+        approachOptions() +
+        "</select></label>" +
         buttonHtml(
           "mug",
           "Mug · 10 energy",
@@ -105,10 +128,27 @@ function renderPlayers() {
           { id: viewState.selectedPlayerId },
           "",
         ) +
-        buttonHtml("reportplayer", "Report", { id: viewState.selectedPlayerId }, "sm") +
-        (((playerState && playerState.ign) || []).includes(viewState.selectedPlayerId)
-          ? buttonHtml("ignore", "Unignore", { id: viewState.selectedPlayerId, on: "0" }, "sm")
-          : buttonHtml("ignore", "Ignore chat", { id: viewState.selectedPlayerId, on: "1" }, "sm")) +
+        buttonHtml(
+          "reportplayer",
+          "Report",
+          { id: viewState.selectedPlayerId },
+          "sm",
+        ) +
+        (((playerState && playerState.ign) || []).includes(
+          viewState.selectedPlayerId,
+        )
+          ? buttonHtml(
+              "ignore",
+              "Unignore",
+              { id: viewState.selectedPlayerId, on: "0" },
+              "sm",
+            )
+          : buttonHtml(
+              "ignore",
+              "Ignore chat",
+              { id: viewState.selectedPlayerId, on: "1" },
+              "sm",
+            )) +
         '</div><p class="sm mut" style="margin:8px 0 0">A mug takes up to a third of the cash they carry. Cash in the Vault is safe. Winners also collect any bounties. New arrivals get two hours of peace.</p>' +
         (protectionTimeRemaining.length
           ? '<div class="sm" style="margin-top:8px">Open bounties: ' +
@@ -131,6 +171,15 @@ function renderPlayers() {
     .sort((a, bounty) => bounty[1].amt - a[1].amt)
     .slice(0, 10);
   return (
+    panel(
+      "Combat tactics",
+      '<p class="sm">Assault counters ambush; ambush counters intimidation; intimidation counters assault. A counter grants 15% strength. Assault favours weapons and armour, ambush uses tools, and intimidation uses charm. Rolls vary by 10%.</p>' +
+        '<div class="row"><label>Your defensive stance <select id="combat-stance">' +
+        approachOptions(playerState?.stance) +
+        "</select></label>" +
+        buttonHtml("stance", "Save stance", {}, "sm pri") +
+        '</div><p class="sm mut">Your stance is private until a fight reveals it. Read combat reports in your activity log to plan your next attack.</p>',
+    ) +
     panel(
       "Players",
       '<div class="row" style="margin-bottom:8px"><input id="pf" placeholder="Search by name" value="' +

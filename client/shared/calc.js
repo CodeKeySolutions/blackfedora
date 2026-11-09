@@ -1,4 +1,5 @@
 import { RAW, REC, USE, MAXEN, MAXNE, MIN, SEC, HOUR, DAY, HALF, TURF_MIN } from "./data.js";
+import { operationInfluence } from "./operations.js";
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const qm = (q) => 0.5 + q / 100;
 const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
@@ -83,9 +84,9 @@ function regenScalars(S, now) {
 }
 const decayed = (p, t, now) => p * Math.pow(0.5, (now - t) / HALF);
 function turfScores(W, d, now) {
-  const m = {};
+  const m = operationInfluence(W, d, now);
   for (const x of Object.values(W.turf)) {
-    if (x.d !== d || !x.fid || !W.fams[x.fid]) continue;
+    if (x.operation || x.d !== d || !x.fid || !W.fams[x.fid]) continue;
     m[x.fid] = (m[x.fid] || 0) + decayed(x.p, x.t, now);
   }
   return m;

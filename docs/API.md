@@ -292,7 +292,8 @@ available balances impose additional checks.
 
 | `a` | `args` | Effect |
 | --- | --- | --- |
-| `mug` | `{tid}` | Attempt to mug another player; combat rules and cooldowns apply |
+| `mug` | `{tid,approach?}` | Mug using `assault` (default), `ambush` or `intimidation`; result and activity logs include the combat report |
+| `stance` | `{stance}` | Save a private defensive stance: `assault`, `ambush` or `intimidation` |
 | `bounty` | `{tid,amt}` | Post a cash bounty, subject to broker fees and restrictions |
 | `uncbounty` | `{id}` | Withdraw own unclaimed bounty; broker fee is retained |
 | `dep` | `{a}` | Deposit cash; 2% handling fee rounded up; inner `a` is the amount |
@@ -315,6 +316,7 @@ Example deposit body: `{ "a": "dep", "args": { "a": 100 }, "rid": "unique-id" }`
 | `fhand` | `{id}` | Don transfers leadership to a member's roster entry |
 | `fdis` | `{}` | Don disbands family after other members are removed |
 | `fmotto` | `{text}` | Don sets motto, up to 80 characters |
+| `fpush` | `{start,role}` | Contribute 10 energy to the active family operation; `start` is the window timestamp in milliseconds, `role` is `muscle`, `supplies` or `intel` |
 | `artuse` | `{kind,inner}` | Save sanitized SVG fragment as `portrait` or family `crest`; crest requires Don |
 | `artclear` | `{kind}` | Clear portrait or family crest; crest requires Don |
 

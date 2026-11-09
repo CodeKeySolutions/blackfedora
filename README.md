@@ -15,6 +15,8 @@ docs/     architecture and scaling notes
 Plan gameplay changes with the [fillable Game Design Document](docs/GAME-DESIGN.md).
 Edit it locally and send the completed file back for implementation planning.
 
+For combat approaches, defensive stances and scheduled family turf operations, see the [competitive gameplay rules](docs/COMPETITION.md).
+
 For artwork and visual changes, follow the [art direction prompt](docs/ART-DIRECTION.md).
 
 For server structure and extension examples, read the [server development guide](docs/SERVER.md).

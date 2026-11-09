@@ -22,6 +22,7 @@ Open [preview.html](preview.html) to review the posters and both videos locally.
 | `documents/02-discord.md` | Announcement, community intro, feedback and update copy |
 | `documents/03-google-ads.md` | Search campaign, 15 headlines, 4 descriptions, keywords and negatives |
 | `documents/04-reddit.md` | Organic disclosure, feedback post, paid variants and response copy |
+| `documents/09-reddit-paid-campaign.md` | €200 / ten-day paid Reddit draft targeting Netherlands and UK, with two ads, setup steps, and measurement gaps |
 | `documents/05-x-twitter.md` | Organic posts, thread, paid variants and profile bio |
 | `documents/06-tiktok-youtube.md` | Scripts, captions, titles, shot list and upload guidance |
 | `documents/07-asset-guide.md` | Dimensions, provenance, editing and source references |

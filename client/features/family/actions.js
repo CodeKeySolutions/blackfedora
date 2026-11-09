@@ -18,6 +18,7 @@ const famDisband = () => performAction("fdis");
 const famMotto = (text) => performAction("fmotto", { text });
 
 const familyActions = {
+  fpush: (data) => performAction("fpush", { role: data.role, start: Number(data.start) }),
   fnew: () => famCreate(inputValue("fn"), inputValue("ft")),
   fapply: (actionData) => famApply(actionData.id),
   fok: (actionData) => famApprove(actionData.id),

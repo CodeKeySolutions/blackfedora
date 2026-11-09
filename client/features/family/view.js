@@ -14,6 +14,7 @@ import { familyTagHtml } from "../../components/player.js";
 import { empty, panel, tableWrapper } from "../../components/layout.js";
 import { artFigure } from "../../components/art/figure.js";
 import { studio } from "../art/view.js";
+import { renderOperations } from "./operations.js";
 
 function renderFamily() {
   const familyId = currentFamilyId(),
@@ -118,6 +119,7 @@ function renderFamily() {
               "</div>"
             : ""),
       ) +
+      renderOperations(familyId) +
       (isDon ? panel("Crest studio", studio("crest")) : "") +
       (isDon && pendingApplications.length
         ? panel(
