@@ -1,6 +1,7 @@
 import { performAction, requestApi } from "../../core/api.js";
 import { inputValue } from "../../core/dom.js";
 import { failureResult } from "../../core/results.js";
+import { playerChoices, selectedEntity } from "../../components/entity-picker.js";
 import {
   playerId,
   messagingState,
@@ -73,8 +74,10 @@ export const messageActions = {
     return loadMessages();
   },
   pmsend: async () => {
+    const recipientId = selectedEntity("pm-to", playerChoices());
+    if (!recipientId) return failureResult("Choose a player from the suggestions.");
     const result = await performAction("pmsend", {
-      tid: inputValue("pm-to"),
+      tid: recipientId,
       text: inputValue("pm-body"),
     });
     if (result.ok) {

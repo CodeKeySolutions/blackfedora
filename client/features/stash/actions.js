@@ -1,6 +1,8 @@
 import { performAction } from "../../core/api.js";
 import { playerState, uiCallbacks, viewState } from "../../core/state.js";
-import { inputNumber, inputValue } from "../../core/dom.js";
+import { inputNumber } from "../../core/dom.js";
+import { failureResult } from "../../core/results.js";
+import { playerChoices, selectedEntity } from "../../components/entity-picker.js";
 import { itemStackKey } from "../../core/rules.js";
 
 const equip = (key) => performAction("equip", { key });
@@ -55,10 +57,12 @@ const stashActions = {
     return result;
   },
   send: async () => {
+    const recipientId = selectedEntity("sto", playerChoices());
+    if (!recipientId) return failureResult("Choose a player from the suggestions.");
     const result = await sendItem(
       viewState.selectedItemKey,
       inputNumber("sq"),
-      inputValue("sto"),
+      recipientId,
     );
     if (
       result.ok &&

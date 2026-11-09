@@ -2,13 +2,13 @@ import {
   playerId,
   playerState,
   messagingState,
-  worldState,
   viewState,
 } from "../../core/state.js";
 import { escapeHtml } from "../../core/dom.js";
 import { empty, panel } from "../../components/layout.js";
 import { buttonHtml } from "../../components/button.js";
 import { loadMessages } from "./actions.js";
+import { entityPicker, playerChoices } from "../../components/entity-picker.js";
 
 export function renderMessages() {
   const state = viewState.messages;
@@ -21,24 +21,10 @@ export function renderMessages() {
     setTimeout(loadMessages, 0);
   const data = state.loadedKey === key ? state.data : null;
   const canSend = messagingState.canSend;
-  const recipients = Object.entries(worldState.players)
-    .filter(([id]) => id !== playerId)
-    .sort((a, b) => a[1].name.localeCompare(b[1].name));
   const composer = canSend
-    ? '<div class="row"><label>To <select id="pm-to" aria-label="Recipient"><option value="">Choose a player</option>' +
-      recipients
-        .map(
-          ([id, player]) =>
-            '<option value="' +
-            escapeHtml(id) +
-            '"' +
-            (id === state.recipient ? " selected" : "") +
-            ">" +
-            escapeHtml(player.name) +
-            "</option>",
-        )
-        .join("") +
-      "</select></label></div>" +
+    ? '<div class="row"><label>To ' +
+      entityPicker("pm-to", "Recipient", playerChoices(), state.recipient) +
+      "</label></div>" +
       '<p><textarea id="pm-body" rows="4" maxlength="1000" placeholder="Write a private message" aria-label="Private message" style="width:100%;box-sizing:border-box"></textarea></p>' +
       buttonHtml("pmsend", "Send message", {}, "pri") +
       '<p class="sm mut">Up to 1,000 characters. Wait 10 seconds between messages; 60 per hour.</p>'

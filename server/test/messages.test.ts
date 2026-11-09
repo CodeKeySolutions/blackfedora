@@ -389,7 +389,7 @@ test('client: unverified receivers can read, report and block; verified senders 
   actions.messageActions.pmcompose({ id: 'sender' });
   assert.equal(client.viewState.currentTab, 'messages');
   assert.equal(inbox.recipient, 'sender');
-  assert.match(view.renderMessages(), /value="sender" selected/);
+  assert.match(view.renderMessages(), /id="pm-to"[^>]*value="Sender &lt;unsafe&gt;"/);
   client.playerState.ign = ['sender'];
   html = view.renderMessages();
   assert.match(html, /Unblock/);

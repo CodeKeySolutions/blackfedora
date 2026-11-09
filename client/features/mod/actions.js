@@ -2,6 +2,7 @@ import { requestApi } from "../../core/api.js";
 import { failureResult } from "../../core/results.js";
 import { inputValue } from "../../core/dom.js";
 import { uiCallbacks, viewState, worldState } from "../../core/state.js";
+import { playerChoices, familyChoices, selectedEntity } from "../../components/entity-picker.js";
 
 async function loadModOverview() {
   if (viewState.mod.loading) return;
@@ -35,6 +36,8 @@ async function loadInspector(targetId) {
 async function performModAction(actionName, actionArguments) {
   if ("uid" in actionArguments && !actionArguments.uid)
     return failureResult("Choose a player from the suggestions.");
+  if ("fid" in actionArguments && !actionArguments.fid)
+    return failureResult("Choose a family from the suggestions.");
   try {
     const response = await requestApi("POST", "/api/mod", {
       a: actionName,
@@ -55,14 +58,8 @@ async function performModAction(actionName, actionArguments) {
 }
 
 const reason = () => inputValue("modreason");
-const target = (actionData = {}) => {
-  if (actionData.id) return actionData.id;
-  const value = inputValue("modplayer").trim();
-  const matches = Object.entries(worldState.players).filter(
-    ([id, player]) => id === value || player.name.toLowerCase() === value.toLowerCase(),
-  );
-  return matches.length === 1 ? matches[0][0] : "";
-};
+const target = (actionData = {}) =>
+  actionData.id || selectedEntity("modplayer", playerChoices(true));
 const hours = () => +inputValue("modhours");
 
 const modActions = {
@@ -96,7 +93,7 @@ const modActions = {
     }),
   modfamrename: () =>
     performModAction("famrename", {
-      fid: inputValue("modfam"),
+      fid: selectedEntity("modfam", familyChoices()),
       name: inputValue("modfamname"),
       clearMotto: inputValue("modmotto") === "clear",
       reason: reason(),
@@ -122,7 +119,7 @@ const modActions = {
   modclearart: (actionData) =>
     performModAction("clearart", { uid: target(actionData), reason: reason() }),
   modclearcrest: () =>
-    performModAction("clearcrest", { fid: inputValue("modfam"), reason: reason() }),
+    performModAction("clearcrest", { fid: selectedEntity("modfam", familyChoices()), reason: reason() }),
   modundo: (actionData) => {
     if (!confirm("Reverse this trade? Cash and goods go back to where they came from.")) return null;
     return performModAction("undo", { id: actionData.id, reason: reason() });

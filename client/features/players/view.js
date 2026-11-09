@@ -13,6 +13,7 @@ import { buttonHtml } from "../../components/button.js";
 import { empty, panel, tableWrapper } from "../../components/layout.js";
 import { artFigure } from "../../components/art/figure.js";
 import { COMBAT_APPROACHES } from "../../shared/index.js";
+import { entityPicker, playerChoices } from "../../components/entity-picker.js";
 
 const approachOptions = (selected = "assault") =>
   Object.entries(COMBAT_APPROACHES)
@@ -183,9 +184,9 @@ function renderPlayers() {
     ) +
     panel(
       "Players",
-      '<div class="row" style="margin-bottom:8px"><input id="pf" placeholder="Search by name" value="' +
-        escapeHtml(viewState.playerFilter) +
-        '" aria-label="Search players"></div>' +
+      '<div class="row" style="margin-bottom:8px">' +
+        entityPicker("pf", "Search players", playerChoices(), "", viewState.playerFilter) +
+        '</div>' +
         (rows
           ? tableWrapper(
               '<table class="tbl"><thead><tr><th>Name</th><th class="r">Lvl</th><th class="r">Cash</th><th>Status</th><th>Seen</th><th></th></tr></thead><tbody>' +

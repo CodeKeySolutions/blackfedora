@@ -8,7 +8,8 @@ import {
   worth,
 } from "../../../core/rules.js";
 import { lowestAskingPrice } from "../../market/selectors.js";
-import { playerId, viewState, worldState } from "../../../core/state.js";
+import { viewState } from "../../../core/state.js";
+import { entityPicker, playerChoices } from "../../../components/entity-picker.js";
 import { escapeHtml } from "../../../core/dom.js";
 import { panel } from "../../../components/layout.js";
 import { itemDescription } from "../../../components/items.js";
@@ -18,19 +19,7 @@ function renderSelectedItem(selectedItem) {
   let selectedItemPanel = "";
   if (selectedItem) {
     const recipe = recipes[selectedItem.k],
-      lowestPrice = lowestAskingPrice(selectedItem.k),
-      players = Object.entries(worldState.players)
-        .filter(([id]) => id !== playerId)
-        .sort((a, b) => a[1].name.localeCompare(b[1].name))
-        .map(
-          ([id, player]) =>
-            '<option value="' +
-            escapeHtml(id) +
-            '">' +
-            escapeHtml(player.name) +
-            "</option>",
-        )
-        .join("");
+      lowestPrice = lowestAskingPrice(selectedItem.k);
     selectedItemPanel = panel(
       "Selected: " + escapeHtml(label(selectedItem)),
       '<p class="sm mut" style="margin:0 0 8px">' +
@@ -62,9 +51,7 @@ function renderSelectedItem(selectedItem) {
         (consumables[selectedItem.k]
           ? buttonHtml("use", "Use one", { key: viewState.selectedItemKey }, "")
           : "") +
-        '<select id="sto" aria-label="Send to"><option value="">Send to…</option>' +
-        players +
-        "</select>" +
+        entityPicker("sto", "Send to", playerChoices()) +
         buttonHtml("send", "Send", {}) +
         "</div>",
     );

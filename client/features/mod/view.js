@@ -3,13 +3,13 @@ import {
   isAdmin,
   isSuperadmin,
   viewState,
-  worldState,
 } from "../../core/state.js";
 import { empty, panel, tableWrapper } from "../../components/layout.js";
 import { buttonHtml } from "../../components/button.js";
 import { escapeHtml } from "../../core/dom.js";
 import { loadModOverview } from "./actions.js";
 import { renderAddressPanels, renderInspector } from "./inspector.js";
+import { entityPicker, playerChoices, familyChoices } from "../../components/entity-picker.js";
 
 const ACTION_LABELS = {
   ban: "Banned",
@@ -54,15 +54,6 @@ const when = (timestamp) =>
     minute: "2-digit",
   });
 
-const options = (entries) =>
-  entries
-    .sort((first, second) => first[1].localeCompare(second[1]))
-    .map(
-      ([id, label]) =>
-        '<option value="' + escapeHtml(id) + '">' + escapeHtml(label) + "</option>",
-    )
-    .join("");
-
 function renderMod() {
   const { data, loading, error } = viewState.mod;
   if (!data && !loading && !error) setTimeout(loadModOverview, 0);
@@ -72,24 +63,14 @@ function renderMod() {
       empty(error ? escapeHtml(error) : "Opening the files…"),
     );
 
-  const playerOptions = Object.values(worldState.players)
-    .sort((first, second) => first.name.localeCompare(second.name))
-    .map((player) => '<option value="' + escapeHtml(player.name) + '"></option>')
-    .join("");
-  const familyOptions = options(
-    Object.entries(worldState.fams).map(([id, family]) => [
-      id,
-      family.name + " [" + family.tag + "]",
-    ]),
-  );
+  const families = familyChoices();
 
   const actionsPanel = panel(
     "Take action",
     '<p class="mut">Every action needs a reason. It goes in the audit log.</p>' +
       '<div class="row"><input id="modreason" maxlength="200" placeholder="Reason" style="flex:1;min-width:0" aria-label="Reason"></div>' +
-      '<h3>Player</h3><div class="row"><input id="modplayer" type="text" list="modplayers" placeholder="Type a player name…" autocomplete="off" aria-label="Player" style="flex:1;min-width:0"><datalist id="modplayers">' +
-      playerOptions +
-      "</datalist>" +
+      '<h3>Player</h3><div class="row">' +
+      entityPicker("modplayer", "Player", playerChoices(true)) +
       buttonHtml("modinspect", "Inspect", {}, "pri") +
       '</div><div class="row"><input id="modhours" type="number" min="0" step="1" value="24" style="width:90px" aria-label="Hours" title="Hours. 0 bans permanently."><span class="mut">hours (0 = permanent ban)</span>' +
       (isAdmin()
@@ -115,10 +96,10 @@ function renderMod() {
       '<div class="row"><input id="modname" maxlength="16" placeholder="New alias" style="flex:1;min-width:0" aria-label="New alias">' +
       buttonHtml("modrename", "Rename player") +
       "</div>" +
-      (familyOptions
-        ? '<h3>Family</h3><div class="row"><select id="modfam" aria-label="Family" style="flex:1;min-width:0">' +
-          familyOptions +
-          '</select><select id="modmotto" aria-label="Motto"><option value="keep">Keep motto</option><option value="clear">Clear motto</option></select></div>' +
+      (families.length
+        ? '<h3>Family</h3><div class="row">' +
+          entityPicker("modfam", "Family", families) +
+          '<select id="modmotto" aria-label="Motto"><option value="keep">Keep motto</option><option value="clear">Clear motto</option></select></div>' +
           '<div class="row"><input id="modfamname" maxlength="22" placeholder="New family name" style="flex:1;min-width:0" aria-label="New family name">' +
           buttonHtml("modfamrename", "Rename family") +
           buttonHtml("modclearcrest", "Clear crest", {}, "dng") +
