@@ -1,7 +1,7 @@
 import { requestApi } from "../../core/api.js";
 import { failureResult } from "../../core/results.js";
 import { inputValue } from "../../core/dom.js";
-import { uiCallbacks, viewState } from "../../core/state.js";
+import { uiCallbacks, viewState, worldState } from "../../core/state.js";
 
 async function loadModOverview() {
   if (viewState.mod.loading) return;
@@ -19,6 +19,7 @@ async function loadModOverview() {
 }
 
 async function loadInspector(targetId) {
+  if (!targetId) return failureResult("Choose a player from the suggestions.");
   try {
     viewState.mod.inspect = await requestApi(
       "GET",
@@ -32,6 +33,8 @@ async function loadInspector(targetId) {
 }
 
 async function performModAction(actionName, actionArguments) {
+  if ("uid" in actionArguments && !actionArguments.uid)
+    return failureResult("Choose a player from the suggestions.");
   try {
     const response = await requestApi("POST", "/api/mod", {
       a: actionName,
@@ -52,7 +55,14 @@ async function performModAction(actionName, actionArguments) {
 }
 
 const reason = () => inputValue("modreason");
-const target = (actionData) => actionData.id || inputValue("modplayer");
+const target = (actionData = {}) => {
+  if (actionData.id) return actionData.id;
+  const value = inputValue("modplayer").trim();
+  const matches = Object.entries(worldState.players).filter(
+    ([id, player]) => id === value || player.name.toLowerCase() === value.toLowerCase(),
+  );
+  return matches.length === 1 ? matches[0][0] : "";
+};
 const hours = () => +inputValue("modhours");
 
 const modActions = {
@@ -99,11 +109,11 @@ const modActions = {
       reason: reason(),
     }),
   modpick: (actionData) => {
-    const select = document.getElementById("modplayer");
-    if (select) select.value = actionData.id;
+    const input = document.getElementById("modplayer");
+    if (input) input.value = worldState.players[actionData.id]?.name || actionData.id;
     return loadInspector(actionData.id);
   },
-  modinspect: () => loadInspector(inputValue("modplayer")),
+  modinspect: () => loadInspector(target()),
   modcloseinspect: () => {
     viewState.mod.inspect = null;
     uiCallbacks.render();

@@ -72,9 +72,10 @@ function renderMod() {
       empty(error ? escapeHtml(error) : "Opening the files…"),
     );
 
-  const playerOptions = options(
-    Object.entries(worldState.players).map(([id, player]) => [id, player.name]),
-  );
+  const playerOptions = Object.values(worldState.players)
+    .sort((first, second) => first.name.localeCompare(second.name))
+    .map((player) => '<option value="' + escapeHtml(player.name) + '"></option>')
+    .join("");
   const familyOptions = options(
     Object.entries(worldState.fams).map(([id, family]) => [
       id,
@@ -86,9 +87,9 @@ function renderMod() {
     "Take action",
     '<p class="mut">Every action needs a reason. It goes in the audit log.</p>' +
       '<div class="row"><input id="modreason" maxlength="200" placeholder="Reason" style="flex:1;min-width:0" aria-label="Reason"></div>' +
-      '<h3>Player</h3><div class="row"><select id="modplayer" aria-label="Player" style="flex:1;min-width:0">' +
+      '<h3>Player</h3><div class="row"><input id="modplayer" type="text" list="modplayers" placeholder="Type a player name…" autocomplete="off" aria-label="Player" style="flex:1;min-width:0"><datalist id="modplayers">' +
       playerOptions +
-      "</select>" +
+      "</datalist>" +
       buttonHtml("modinspect", "Inspect", {}, "pri") +
       '</div><div class="row"><input id="modhours" type="number" min="0" step="1" value="24" style="width:90px" aria-label="Hours" title="Hours. 0 bans permanently."><span class="mut">hours (0 = permanent ban)</span>' +
       (isAdmin()
