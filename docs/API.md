@@ -182,6 +182,7 @@ time-based player state before returning:
   account: boolean;
   roles: string[]; // superadmin/admin/moderator, and newsagent when assigned
   theme: 'system' | 'light' | 'dark';
+  messaging: { canSend: boolean; unread: number };
 }
 ```
 
@@ -192,7 +193,53 @@ markup (`art`). Premium/optional fields include `gold`, `perks`, `title`, gold h
 (`gh`), gold freeze (`gfz`), and ignored player IDs (`ign`). See the complete
 [PlayerState and related types](../shared/src/types.ts).
 
+### `GET /api/messages?folder=inbox&before=<message-id>`
+
+Requires authentication, but no linked email. `folder` is `inbox` (default) or `sent`.
+Returns only the authenticated player's selected folder, newest first, in pages of 50:
+
+```json
+{
+  "canSend": false,
+  "unread": 1,
+  "folder": "inbox",
+  "messages": [
+    { "id": "message-id", "from": "p_sender", "to": "p_recipient", "fn": "Sender", "tn": "Recipient", "text": "Meet at the docks.", "ts": 1800000000000, "read": false }
+  ],
+  "next": ""
+}
+```
+
+Pass the returned `next` as `before` to fetch older messages; an empty string means
+there are no more pages. Cursors must belong to the caller's selected folder;
+otherwise the endpoint returns `400 invalid_cursor`. Invalid folders or oversized
+cursors return `400 invalid_request`. Other players' email addresses are never
+included. `GET /api/me` also includes `messaging: {canSend, unread}` for navigation.
+
+Private-message actions use the normal `POST /api/act` envelope and retry ID:
+
+| `a` | `args` | Effect |
+| --- | --- | --- |
+| `pmsend` | `{tid,text}` | Send to another player; only the sender needs a linked, verified email |
+| `pmread` | `{id}` | Recipient marks own incoming message read; repeat calls are safe |
+| `report` | `{pmid,why}` | Recipient shares this incoming private message with staff; existing report limits apply |
+
+Send checks happen inside the transaction, including email verification, mutes,
+bans, ignores in either direction and rate limits. Text must contain 1?1,000
+characters. The existing word/link filter applies. Sending allows one message
+per 10 seconds and 60 in an hour-long window starting with the first send. Changing or
+removing the sender's email disables sending until a linked address is verified;
+existing correspondence remains readable. No game resources are consumed.
+
+Message bodies are stored in `privateMessages`, separate from public world topics,
+profiles and activity logs. The recipient receives a private `me` invalidation over
+SSE; clients should refetch their messaging status and inbox. Reporting stores an
+authoritative copy of the message text in the existing staff report system with a
+`pm:`-prefixed message reference. Unrelated players cannot read, mark or report it.
+
 ### `GET /api/world?topics=market,feed`
+
+Private messages are never returned by this route. Use the authenticated `/api/messages` endpoint below.
 
 Requires authentication. Returns an object keyed by the requested topics, without
 an enclosing `world` property. Omit `topics` or leave it empty for all topics.
@@ -328,8 +375,8 @@ does not save the drawing; apply its returned `inner` with `artuse`.
 | `a` | `args` | Effect |
 | --- | --- | --- |
 | `chat` | `{text}` | Post up to 200 characters; two-second cooldown, mute and content filters apply |
-| `report` | `{why,tid?,mid?}` | Report player or chat message; `mid` determines target when supplied; reason 3–200 characters |
-| `ignore` | `{tid,on}` | Add/remove player from own ignore list; maximum 200 |
+| `report` | `{why,tid?,mid?,pmid?}` | Report player, chat or own incoming private message; message ID determines target; reason 3–200 characters |
+| `ignore` | `{tid,on}` | Add/remove player from own ignore list; maximum 200. Also blocks private messages between both players |
 
 Reports have a 20-second cooldown, at most 10 open reports per author, and reject
 duplicate open reports for the same target/message.

@@ -1,5 +1,10 @@
 import { requestApi } from "./api.js";
-import { setCurrentPlayer, uiCallbacks, worldState } from "./state.js";
+import {
+  setCurrentPlayer,
+  uiCallbacks,
+  worldState,
+  viewState,
+} from "./state.js";
 import { clock } from "./clock.js";
 
 let playerRefreshInProgress = false;
@@ -10,6 +15,8 @@ async function refreshPlayer() {
   try {
     const playerResponse = await requestApi("GET", "/api/me");
     setCurrentPlayer(playerResponse);
+    viewState.messages.loadedAt = 0;
+    viewState.messages.revision++;
     uiCallbacks.render();
     return playerResponse;
   } finally {

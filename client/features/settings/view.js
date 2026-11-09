@@ -46,7 +46,7 @@ function renderSettings() {
       buttonHtml("setemail", data.email ? "Change email" : "Link email", {}, "pri") +
       (data.email ? buttonHtml("unsetemail", "Remove email") : "") +
       "</div></form>" +
-      '<p class="mut sm">It is never shown to other players. Each address can be linked to one account.</p>',
+      '<p class="mut sm">Verify your email to send private messages. You can receive messages without one. Your address is never shown to other players, and each address can be linked to one account.</p>',
   );
 
   const password = panel(

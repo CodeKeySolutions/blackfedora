@@ -9,6 +9,7 @@ let playerState = null;
 let legacyToken = null;
 
 let playerRoles = [];
+const messagingState = { canSend: false, unread: 0 };
 
 const worldState = {
   players: {},
@@ -34,9 +35,25 @@ function setLegacyToken(value) {
 }
 
 function setCurrentPlayer(player) {
+  if (playerId && playerId !== player.uid) {
+    viewState.messages.data = null;
+    viewState.messages.recipient = "";
+    viewState.messages.before = "";
+    viewState.messages.folder = "inbox";
+    viewState.messages.loadedKey = "";
+    viewState.messages.loadedAt = 0;
+    viewState.messages.error = "";
+    viewState.messages.reportId = "";
+    viewState.messages.reportedIds = [];
+    viewState.messages.revision++;
+  }
   playerId = player.uid;
   playerState = player.state;
   playerRoles = player.roles || [];
+  Object.assign(
+    messagingState,
+    player.messaging || { canSend: false, unread: 0 },
+  );
   if (player.theme) applyTheme(player.theme);
 }
 
@@ -52,6 +69,19 @@ const isAdmin = () =>
 const isSuperadmin = () => playerRoles.includes("superadmin");
 
 const viewState = {
+  messages: {
+    reportId: "",
+    reportedIds: [],
+    data: null,
+    loading: false,
+    error: "",
+    folder: "inbox",
+    before: "",
+    recipient: "",
+    loadedAt: 0,
+    loadedKey: "",
+    revision: 0,
+  },
   artDrafts: {},
   lastArtRequestAt: 0,
   drawingKind: "",
@@ -85,6 +115,7 @@ export {
   setLegacyToken,
   legacyToken,
   playerRoles,
+  messagingState,
   isStaff,
   canWriteNews,
   isAdmin,

@@ -107,6 +107,7 @@ formats, every gameplay action, live updates, account settings, payments, and st
 | `POST /api/logout` `{}` | Revokes the current session and clears its cookie |
 | `POST /api/account/claim` `{username, password}` | Adds credentials to an authenticated legacy player, preserving progress |
 | `GET /api/me` | The player's own state, brought up to date |
+| `GET /api/messages?folder=inbox` | Own private inbox; use `folder=sent` for sent mail and `before` for older pages |
 | `GET /api/world?topics=market,feed` | The shared city (players, market, orders, bounties, families, roster, turf, feed, chat) |
 | `POST /api/act` `{a, args, rid}` | Performs an action, returns `{result, state}` |
 | `POST /api/art/draw` `{kind, desc}` | Asks Claude for a portrait or crest (needs the API key) |
@@ -119,7 +120,7 @@ formats, every gameplay action, live updates, account settings, payments, and st
 | `POST /api/stripe/webhook` | Stripe events (signature checked; exempt from the browser header filter) |
 | `GET /api/config`, `GET /api/health` | Feature flags, liveness |
 
-Actions: `report ignore hustle crime craft equip unequip use pawn list buy unlist order fill uncancel send mug bounty uncbounty fnew fapply fok fkick fhand fdis fmotto artuse artclear dep wd clinic bail chat shop title glist gbuy gunlist`.
+Actions: `pmsend pmread report ignore hustle crime craft equip unequip use pawn list buy unlist order fill uncancel send mug bounty uncbounty fnew fapply fok fkick fhand fdis fmotto artuse artclear dep wd clinic bail chat shop title glist gbuy gunlist`.
 Usernames are case-insensitive, with 3?24 letters, numbers or underscores. Passwords must contain at least 10 characters
 and at most 256 bytes. The server stores salted scrypt password hashes and hashed session tokens. Sessions expire after
 30 days and use HttpOnly, SameSite=Lax cookies. Set `NODE_ENV=production` behind HTTPS to enable Secure cookies.
@@ -172,7 +173,7 @@ Staff roles come from the `roles` list on each row of the `accounts` collection:
 * **Word filter**: blocked words are starred out in street talk and refused in aliases, family names, tags and mottos, catching
   swaps like `0` for `o` and `$` for `s`. Links in street talk are refused. Admins edit the list (and allow links) on the Mod tab.
   A default list applies until then.
-* **Ignore**: players can hide someone's street talk from their profile. It is saved on the server and follows them to any browser.
+* **Ignore**: players can hide someone's street talk and block private messages between both players from their profile or inbox. It is saved on the server and follows them to any browser.
 * **Inspect** a player from the Mod tab (or by clicking a name in reports and shared addresses): their account, cash, vault,
   stash, the last 60 days of trades (market buys, deliveries, items sent, muggings, bounties), addresses, reports and staff history.
 * **Reverse a trade** from the inspector: cash and goods go back where they came from, as far as the receiver still has them,
@@ -184,6 +185,8 @@ Staff roles come from the `roles` list on each row of the `accounts` collection:
 * Every staff action requires a reason and is written to the `modlog` collection, shown as the audit log on the Mod tab.
 
 ## Settings
+
+The **Messages** tab provides private inbox and sent folders, replies, unread indicators and older-message pages. A verified email is required **only to send**; anyone can receive, read, block and report messages. Link and verify your email in Settings. Changing or removing it disables sending until the new address is verified. Messages stay inside the game; email addresses are never shared with other players. Sending is limited to 1,000 characters, one message per 10 seconds and 60 per hour. Ignores and mutes apply, and recipients can report a message to share its text with staff. Private messages are stored separately from public world topics and are never posted to the public feed.
 
 The public [cookie policy](client/cookies.html) documents the session cookie, theme
 storage, legacy login migration, and Stripe-hosted Checkout. It is linked before

@@ -1,4 +1,6 @@
 import { combatActions } from './actions/combat.ts';
+import { privateMessageActions } from './actions/messages.ts';
+import type { PrivateMessage } from '../../../shared/src/index.ts';
 import { operationActions } from './actions/operations.ts';
 import { createActionRegistry } from './action.ts';
 // Every rule of the game. Each action runs on the server, inside one store transaction, so cross-player
@@ -936,7 +938,14 @@ const report: Action = async (context, action) => {
     mid = str(action.mid, 60);
   let tid = str(action.tid, 60),
     text = '';
-  if (mid) {
+  const pmid = str(action.pmid, 60);
+  if (pmid && mid) return no('Choose one message to report.');
+  if (pmid) {
+    const message = await context.transaction.get<PrivateMessage>('privateMessages', pmid);
+    if (!message || message.to !== context.uid) return no('Message not found.');
+    tid = message.from;
+    text = message.text;
+  } else if (mid) {
     const reportedMessage = await context.transaction.get<{ u: string; x: string }>('chat', mid);
     if (!reportedMessage) return no('That message is already gone.');
     tid = reportedMessage.u;
@@ -951,7 +960,8 @@ const report: Action = async (context, action) => {
   const mine = await context.transaction.list<{ tid: string; mid: string }>('reports', {
     where: { by: context.uid, st: 'open' },
   });
-  if (mine.some((r) => r.doc.tid === tid && r.doc.mid === mid))
+  const reportId = pmid ? 'pm:' + pmid : mid;
+  if (mine.some((r) => r.doc.tid === tid && r.doc.mid === reportId))
     return no('You already reported that. The staff will look at it.');
   if (mine.length >= 10)
     return no('You have 10 open reports. Wait for the staff to work through them.');
@@ -961,7 +971,7 @@ const report: Action = async (context, action) => {
     byn: context.state.name,
     tid,
     tn: targetPlayer.name,
-    mid,
+    mid: reportId,
     text,
     why,
     st: 'open',
@@ -985,8 +995,8 @@ const ignore: Action = async (context, action) => {
   if (!on) player.ign = list.filter((id) => id !== tid);
   return ok(
     on
-      ? 'You will no longer see street talk from ' + targetPlayer.name + '.'
-      : 'You can see ' + targetPlayer.name + "'s street talk again.",
+      ? 'You will no longer see street talk from ' + targetPlayer.name + '. Private messages are blocked too.'
+      : 'You can see ' + targetPlayer.name + "'s street talk again. Your private-message block is removed.",
   );
 };
 
@@ -1206,6 +1216,7 @@ export const ACTIONS = createActionRegistry({
   uncancel,
   send,
   ...combatActions,
+  ...privateMessageActions,
   ...operationActions,
   fnew,
   fapply,

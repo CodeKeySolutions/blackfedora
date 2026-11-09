@@ -112,6 +112,7 @@ function renderPlayers() {
             escapeHtml(itemName(selectedPlayer.bk))
           : "") +
         '</p><div class="row">' +
+        buttonHtml("pmcompose", "Private message", { id: viewState.selectedPlayerId }, "sm") +
         '<label>Approach <select id="combat-approach">' +
         approachOptions() +
         "</select></label>" +
@@ -145,7 +146,7 @@ function renderPlayers() {
             )
           : buttonHtml(
               "ignore",
-              "Ignore chat",
+              "Ignore / block messages",
               { id: viewState.selectedPlayerId, on: "1" },
               "sm",
             )) +

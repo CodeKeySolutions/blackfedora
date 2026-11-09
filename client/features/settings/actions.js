@@ -1,7 +1,7 @@
 import { requestApi } from "../../core/api.js";
 import { failureResult } from "../../core/results.js";
 import { inputValue } from "../../core/dom.js";
-import { uiCallbacks, viewState } from "../../core/state.js";
+import { uiCallbacks, viewState, messagingState } from "../../core/state.js";
 import { applyTheme } from "../../core/theme.js";
 
 async function loadSettings() {
@@ -27,7 +27,12 @@ async function saveSetting(actionName, actionArguments, clearInputIds) {
       a: actionName,
       args: actionArguments,
     });
-    if (response.settings) viewState.settings.data = response.settings;
+    if (response.settings) {
+      viewState.settings.data = response.settings;
+      messagingState.canSend = !!(
+        response.settings.email && response.settings.verified
+      );
+    }
     if (response.result.ok) viewState.resetInputIds = clearInputIds || [];
     uiCallbacks.render();
     return response.result;

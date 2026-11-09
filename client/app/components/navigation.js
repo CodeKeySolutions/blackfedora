@@ -1,5 +1,5 @@
 import { currentFamilyId } from "../../features/family/selectors.js";
-import { playerId, viewState, worldState } from "../../core/state.js";
+import { playerId, viewState, worldState, messagingState } from "../../core/state.js";
 import { navigationTabs } from "../../features/index.js";
 
 // On phones the first tabs sit in a bar along the bottom of the screen and the rest open from "More".
@@ -18,6 +18,7 @@ function navHtml() {
       : 0;
   })();
   const notificationCounts = {
+    messages: messagingState.unread,
     market: Object.values(worldState.market).filter(
       (listing) => listing.sid !== playerId,
     ).length,

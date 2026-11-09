@@ -77,6 +77,9 @@ export interface NewsPost { id?: string; title: string; body: string; by: string
 export interface Death { id?: string; u: string; n: string; k: 'mug' | 'fight' | 'job'; by: string; byn: string; w: string; x: string; ts: number }
 export interface ChatMsg { id?: string; u: string; n: string; t: string; x: string; ts: number }
 
+/** Private correspondence. Never included in World or public player profiles. */
+export interface PrivateMessage { from: string; to: string; fn: string; tn: string; text: string; ts: number; read: boolean }
+
 /** What a client needs to draw the shared city. */
 export interface World {
   players: Record<string, PubPlayer>;

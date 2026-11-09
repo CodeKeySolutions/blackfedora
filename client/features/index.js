@@ -6,6 +6,7 @@ import { marketFeature } from "./market/index.js";
 import { playersFeature } from "./players/index.js";
 import { familyFeature } from "./family/index.js";
 import { wireFeature } from "./wire/index.js";
+import { messagesFeature } from "./messages/index.js";
 import { ranksFeature } from "./ranks/index.js";
 import { downtownFeature } from "./downtown/index.js";
 import { authFeature } from "./auth/index.js";
@@ -24,6 +25,7 @@ const featureDefinitions = [
   playersFeature,
   familyFeature,
   wireFeature,
+  messagesFeature,
   ranksFeature,
   downtownFeature,
   authFeature,

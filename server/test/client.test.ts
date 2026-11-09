@@ -61,6 +61,7 @@ test('client: module imports, all city views, and account gates work without sha
       'players',
       'family',
       'wire',
+      'messages',
       'ranks',
       'town',
     ]) {

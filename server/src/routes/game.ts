@@ -8,6 +8,7 @@ import { recordIp } from '../ips.ts';
 import { rolesOf } from '../moderation.ts';
 import { isNewsagent } from '../news.ts';
 import { themeOf } from '../settings.ts';
+import { getMessages, messageStatus } from '../messages.ts';
 
 export function registerGameRoutes(router: Router, services: ServerServices): void {
   const { store, sessions, events, limits } = services;
@@ -21,7 +22,17 @@ export function registerGameRoutes(router: Router, services: ServerServices): vo
       ...((await isNewsagent(transaction, uid)) ? ['newsagent'] : []),
     ]);
     const theme = await store.tx((transaction) => themeOf(transaction, uid));
-    json(200, { uid, state, account: await hasAccount(store, uid), roles, theme });
+    const messaging = await store.tx((transaction) => messageStatus(transaction, uid));
+    json(200, { uid, state, account: await hasAccount(store, uid), roles, theme, messaging });
+  });
+  router.add('GET', '/api/messages', async ({ request, url, json }) => {
+    const uid = await sessions.requirePlayer(request, url);
+    const folder = url.searchParams.get('folder') || 'inbox';
+    const before = url.searchParams.get('before') || '';
+    if ((folder !== 'inbox' && folder !== 'sent') || before.length > 60)
+      return json(400, { error: 'invalid_request' });
+    const inbox = await getMessages(store, uid, folder, before);
+    json('error' in inbox ? 400 : 200, inbox);
   });
   router.add('GET', '/api/world', async ({ request, url, json }) => {
     await sessions.requirePlayer(request, url);
