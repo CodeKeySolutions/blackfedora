@@ -54,11 +54,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       );
   }
   const gtmContainerId = (env.GTM_CONTAINER_ID || '').trim();
-  if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
-    throw new Error(
-      'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-.',
-    );
-  }
+  // if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
+  //   throw new Error(
+  //     'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-.',
+  //   );
+  // }
   const ga4MeasurementId = (env.GA4_MEASUREMENT_ID || '').trim();
   if (ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
     throw new Error('GA4_MEASUREMENT_ID must be a GA4 measurement ID beginning with G-.');
