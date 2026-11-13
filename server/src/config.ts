@@ -53,17 +53,21 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
         'GOOGLE_CMP_SCRIPT_URL must be the Google-generated HTTPS Funding Choices script URL for your ADSENSE_PUBLISHER_ID.',
       );
   }
-  const gtmContainerId = (env.GTM_CONTAINER_ID || '').trim();
-  // if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
-  //   throw new Error(
-  //     'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-.',
-  //   );
-  // }
+  const configuredGtmId = (env.GTM_CONTAINER_ID || '').trim();
+  // Older deployments may put a direct Google tag ID in the container setting.
+  // Route it to gtag.js; gtm.js only accepts actual GTM containers.
+  const legacyGoogleTagId = /^(GT|G)-[A-Z0-9]+$/.test(configuredGtmId) ? configuredGtmId : '';
+  const gtmContainerId = legacyGoogleTagId ? '' : configuredGtmId;
+  if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
+    throw new Error(
+      'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-. For a direct Google tag beginning with GT- or G-, use GOOGLE_TAG_ID instead. Leave GTM_CONTAINER_ID blank to disable Tag Manager.',
+    );
+  }
   const ga4MeasurementId = (env.GA4_MEASUREMENT_ID || '').trim();
   if (ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
     throw new Error('GA4_MEASUREMENT_ID must be a GA4 measurement ID beginning with G-.');
   }
-  const googleTagId = (env.GOOGLE_TAG_ID || '').trim();
+  const googleTagId = (env.GOOGLE_TAG_ID || '').trim() || legacyGoogleTagId;
   if (googleTagId && !/^(GT|G)-[A-Z0-9]+$/.test(googleTagId)) {
     throw new Error('GOOGLE_TAG_ID must be a Google tag ID beginning with GT- or G-.');
   }

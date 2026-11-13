@@ -33,6 +33,13 @@ Measurement disabled as below. Advertising destinations and `AW-`/`DC-` IDs
 are outside this analytics integration. Consent gating, sanitized page data,
 cookie settings, and withdrawal follow the direct GA4 rules below.
 
+For compatibility, a `G-...` or `GT-...` ID placed in `GTM_CONTAINER_ID` is
+treated as a direct Google tag, with no Tag Manager container loaded. An explicit
+`GOOGLE_TAG_ID` overrides this fallback. Other malformed container IDs are rejected
+before deployment switches releases. In the VPS setup, edit
+`/var/lib/blackfedora/.env` to move direct tag IDs to `GOOGLE_TAG_ID` and leave
+`GTM_CONTAINER_ID` blank, then rerun `sudo systemctl start blackfedora-update.service`.
+
 Your supplied GTM ID is `GTM-W8SN84LF`. If you prefer to manage GA4 through that
 container instead of the direct adapter, configure and publish the container as
 described below, then use these alternative settings in the VPS production `.env`:

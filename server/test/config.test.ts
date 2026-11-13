@@ -21,7 +21,24 @@ test('GA4 defaults off and accepts only public measurement IDs', () => {
 test('Tag Manager defaults off and accepts only container IDs', () => {
   assert.equal(loadConfig({}).gtmContainerId, '');
   assert.equal(loadConfig({ GTM_CONTAINER_ID: ' GTM-W8SN84LF ' }).gtmContainerId, 'GTM-W8SN84LF');
-  assert.throws(() => loadConfig({ GTM_CONTAINER_ID: 'G-ABC123' }), /GTM_CONTAINER_ID/);
+  for (const invalid of ['not-an-id', 'GTM-', 'GTM-ABC?x=1', 'AW-123', 'https://tracker.example']) {
+    assert.throws(() => loadConfig({ GTM_CONTAINER_ID: invalid }), /GTM_CONTAINER_ID.*GOOGLE_TAG_ID/);
+  }
+});
+
+test('direct Google tag IDs in the legacy container setting select the direct loader', () => {
+  for (const id of ['G-ABC123', 'GT-ABC123']) {
+    const config = loadConfig({ GTM_CONTAINER_ID: ' ' + id + ' ', GA4_MEASUREMENT_ID: 'G-OTHER' });
+    assert.equal(config.gtmContainerId, '');
+    assert.equal(config.googleTagId, id);
+    assert.equal(config.ga4MeasurementId, 'G-OTHER');
+  }
+  const explicit = loadConfig({ GTM_CONTAINER_ID: 'GT-LEGACY', GOOGLE_TAG_ID: 'GT-EXPLICIT' });
+  assert.equal(explicit.gtmContainerId, '');
+  assert.equal(explicit.googleTagId, 'GT-EXPLICIT');
+  const container = loadConfig({ GTM_CONTAINER_ID: 'GTM-ABC123', GOOGLE_TAG_ID: 'GT-EXPLICIT' });
+  assert.equal(container.gtmContainerId, 'GTM-ABC123');
+  assert.equal(container.googleTagId, 'GT-EXPLICIT');
 });
 
 test('Google CMP configuration requires the publisher-specific Google HTTPS tag', () => {
