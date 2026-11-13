@@ -17,7 +17,7 @@ import { showToast } from "./components/toast.js";
 import { configureAuthentication } from "./features/auth/actions.js";
 import { bindEvents } from "./app/events.js";
 import { handleCheckoutReturn } from "./features/store/actions.js";
-import { initializeGoogleAnalytics } from "./core/google-analytics.js";
+import { initializeGoogleTag } from "./core/google-analytics.js";
 import { initializeGoogleTagManager } from "./core/google-tag-manager.js";
 import { initializeGooglePrivacy } from "./core/google-privacy.js";
 
@@ -50,7 +50,7 @@ async function boot() {
     viewState.artEnabled = !!config.art;
     initializeGooglePrivacy(config.adsensePublisherId, config.googleCmpScriptUrl);
     if (config.gtmContainerId) initializeGoogleTagManager(config.gtmContainerId);
-    else initializeGoogleAnalytics(config.ga4MeasurementId);
+    else initializeGoogleTag(config.googleTagId || config.ga4MeasurementId);
   } catch {
     return showAccountGate("error");
   }

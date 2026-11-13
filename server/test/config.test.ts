@@ -2,6 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadConfig } from '../src/config.ts';
 
+test('Google tag defaults off and accepts GT and G identifiers only', () => {
+  assert.equal(loadConfig({}).googleTagId, '');
+  for (const id of ['GT-ABC123', 'G-ABC123']) {
+    assert.equal(loadConfig({ GOOGLE_TAG_ID: ' ' + id + ' ' }).googleTagId, id);
+  }
+  for (const id of ['GTM-ABC123', 'AW-123', 'DC-123', 'GT-', 'https://example.com', 'GT-ABC?x=1']) {
+    assert.throws(() => loadConfig({ GOOGLE_TAG_ID: id }), /GOOGLE_TAG_ID/);
+  }
+});
+
 test('GA4 defaults off and accepts only public measurement IDs', () => {
   assert.equal(loadConfig({}).ga4MeasurementId, '');
   assert.equal(loadConfig({ GA4_MEASUREMENT_ID: ' G-ABC123 ' }).ga4MeasurementId, 'G-ABC123');

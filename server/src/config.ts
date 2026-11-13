@@ -22,6 +22,7 @@ export interface Config {
   emailFrom: string;
   storeCurrency: string;
   ga4MeasurementId: string;
+  googleTagId: string;
   gtmContainerId: string;
   adsensePublisherId: string;
   googleCmpScriptUrl: string;
@@ -62,6 +63,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
     throw new Error('GA4_MEASUREMENT_ID must be a GA4 measurement ID beginning with G-.');
   }
+  const googleTagId = (env.GOOGLE_TAG_ID || '').trim();
+  if (googleTagId && !/^(GT|G)-[A-Z0-9]+$/.test(googleTagId)) {
+    throw new Error('GOOGLE_TAG_ID must be a Google tag ID beginning with GT- or G-.');
+  }
   const stripeSecretKey = (env.STRIPE_SECRET_KEY || '').trim();
   if (
     env.NODE_ENV === 'production' &&
@@ -88,6 +93,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     emailFrom: (env.EMAIL_FROM || '').trim(),
     storeCurrency: env.STORE_CURRENCY || 'usd',
     ga4MeasurementId,
+    googleTagId,
     gtmContainerId,
     adsensePublisherId,
     googleCmpScriptUrl,

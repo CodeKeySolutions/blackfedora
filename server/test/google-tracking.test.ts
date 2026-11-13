@@ -73,6 +73,35 @@ test('direct GA4 loads only after analytics consent and withdrawal disables coll
   } finally { unsubscribe?.(); b.restore(); }
 });
 
+test('GT Google tag loads once after consent and withdraws consent before reload', async () => {
+  const cookiesPath = '../../client/core/cookies.js';
+  const tagPath = '../../client/core/google-analytics.js?google-tag-test';
+  const cookies = await import(cookiesPath), tag = await import(tagPath);
+  const b = browser();
+  let unsubscribe: undefined | (() => void);
+  try {
+    cookies.initializeCookieNotice();
+    tag.initializeGoogleTag('GTM-INVALID');
+    unsubscribe = tag.initializeGoogleTag('GT-ABC123');
+    assert.equal(b.scripts.length, 0);
+    b.click('cookie-reject');
+    assert.equal(b.scripts.length, 0);
+    b.click('cookie-accept');
+    assert.equal(b.scripts.length, 1);
+    assert.equal(b.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=GT-ABC123');
+    assert.equal(typeof b.fakeWindow.gtag, 'function');
+    const commands = b.fakeWindow.dataLayer.map((entry: any) => Array.from(entry));
+    assert.equal(commands.filter((entry: any) => entry[0] === 'config').length, 1);
+    assert.equal(commands.find((entry: any) => entry[0] === 'config')[1], 'GT-ABC123');
+    b.click('cookie-accept');
+    assert.equal(b.scripts.length, 1);
+    b.click('cookie-withdraw');
+    assert.equal(b.fakeWindow.dataLayer.at(-1)[2].analytics_storage, 'denied');
+    assert.equal(b.reloads(), 1);
+    assert.equal(cookies.readCookieConsent().analytics, false);
+  } finally { unsubscribe?.(); b.restore(); }
+});
+
 test('AdSense waits for local opt-in and live Google CMP consent, pauses during review, and stops on withdrawal', async () => {
   const cookiesPath = '../../client/core/cookies.js';
   const privacyPath = '../../client/core/google-privacy.js';

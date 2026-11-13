@@ -16,7 +16,7 @@ function clearAnalyticsCookies() {
 }
 
 function initializeGoogleAnalytics(measurementId) {
-  if (initialized || !/^G-[A-Z0-9]+$/.test(measurementId || "")) return;
+  if (initialized || !/^(GT|G)-[A-Z0-9]+$/.test(measurementId || "")) return;
   initialized = true;
   let loaded = false;
   window["ga-disable-" + measurementId] = true;
@@ -24,6 +24,9 @@ function initializeGoogleAnalytics(measurementId) {
   return onCookieConsentChange(choice => {
     window["ga-disable-" + measurementId] = !choice.analytics;
     if (!choice.analytics) {
+      if (loaded) {
+        window.gtag("consent", "update", { analytics_storage: "denied" });
+      }
       clearAnalyticsCookies();
       if (loaded) {
         // Already executed code cannot be unloaded by removing a script tag.
@@ -36,6 +39,7 @@ function initializeGoogleAnalytics(measurementId) {
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     const gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag = gtag;
     gtag("consent", "default", {
       analytics_storage: "denied", ad_storage: "denied",
       ad_user_data: "denied", ad_personalization: "denied",
@@ -64,4 +68,4 @@ function initializeGoogleAnalytics(measurementId) {
   });
 }
 
-export { initializeGoogleAnalytics, clearAnalyticsCookies };
+export { initializeGoogleAnalytics, initializeGoogleAnalytics as initializeGoogleTag, clearAnalyticsCookies };

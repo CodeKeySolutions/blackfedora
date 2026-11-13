@@ -20,6 +20,7 @@ export interface AppOptions {
   /** Only enable behind a trusted proxy that sets forwarding headers. */
   trustProxy?: boolean;
   ga4MeasurementId?: string;
+  googleTagId?: string;
   gtmContainerId?: string;
   adsensePublisherId?: string;
   googleCmpScriptUrl?: string;

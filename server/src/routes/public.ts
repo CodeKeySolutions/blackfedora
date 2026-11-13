@@ -8,6 +8,7 @@ export function registerPublicRoutes(router: Router, { options, payments }: Serv
       art: !!options.artDrawer,
       store: payments.enabled ? payments.mode : '',
       ga4MeasurementId: options.ga4MeasurementId || '',
+      googleTagId: options.googleTagId || '',
       gtmContainerId: options.gtmContainerId || '',
       adsensePublisherId: options.adsensePublisherId || '',
       googleCmpScriptUrl: options.googleCmpScriptUrl || '',

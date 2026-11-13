@@ -570,7 +570,7 @@ action-specific permissions and restrictions.
 | Method and path | Response |
 | --- | --- |
 | `GET /api/health` | `{ok:true}`; liveness only, no browser/session required |
-| `GET /api/config` | `{art,store,ga4MeasurementId,gtmContainerId,adsensePublisherId,googleCmpScriptUrl}`; browser headers required, no session |
+| `GET /api/config` | `{art,store,googleTagId,ga4MeasurementId,gtmContainerId,adsensePublisherId,googleCmpScriptUrl}`; browser headers required, no session |
 
 `art` is a boolean. Config `store` is the enabled payment mode or an empty string
 when disabled. Analytics/advertising values are configured IDs/URLs or empty strings.

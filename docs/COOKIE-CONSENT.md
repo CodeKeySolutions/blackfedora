@@ -23,6 +23,16 @@ AdSense and Google Privacy & messaging use their separate settings.
 
 ## Google Tag Manager alternative
 
+For a direct [Google tag](https://developers.google.com/tag-platform/gtagjs),
+set `GOOGLE_TAG_ID` to your `GT-...` or `G-...` ID and leave `GTM_CONTAINER_ID`
+blank. `GOOGLE_TAG_ID` overrides the legacy `GA4_MEASUREMENT_ID` setting.
+The precedence is `GTM_CONTAINER_ID`, then `GOOGLE_TAG_ID`, then
+`GA4_MEASUREMENT_ID`; only one loader runs. Restart after changing settings.
+Use a tag connected only to your reviewed analytics destination, with Enhanced
+Measurement disabled as below. Advertising destinations and `AW-`/`DC-` IDs
+are outside this analytics integration. Consent gating, sanitized page data,
+cookie settings, and withdrawal follow the direct GA4 rules below.
+
 Your supplied GTM ID is `GTM-W8SN84LF`. If you prefer to manage GA4 through that
 container instead of the direct adapter, configure and publish the container as
 described below, then use these alternative settings in the VPS production `.env`:

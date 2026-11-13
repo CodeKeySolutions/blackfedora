@@ -33,6 +33,7 @@ const app = createApp({
   clientDir: cfg.clientDir,
   trustProxy: cfg.trustProxy,
   ga4MeasurementId: cfg.ga4MeasurementId,
+  googleTagId: cfg.googleTagId,
   gtmContainerId: cfg.gtmContainerId,
   adsensePublisherId: cfg.adsensePublisherId,
   googleCmpScriptUrl: cfg.googleCmpScriptUrl,

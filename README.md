@@ -186,6 +186,13 @@ Staff roles come from the `roles` list on each row of the `accounts` collection:
 
 ## Settings
 
+The **Hospital** and **Prison** tabs list current patients and prisoners, their
+remaining time, and the cost to help. Pay from your pocket cash to treat and
+discharge a patient (restoring at least half life) or post a prisoner's bail.
+You can help yourself or another player. Prices use the recipient's level and
+remaining time, following the same rules as the Downtown clinic and jail office.
+Recipients see who helped them in their activity log.
+
 The **Messages** tab provides private inbox and sent folders, replies, unread indicators and older-message pages. A verified email is required **only to send**; anyone can receive, read, block and report messages. Link and verify your email in Settings. Changing or removing it disables sending until the new address is verified. Messages stay inside the game; email addresses are never shared with other players. Sending is limited to 1,000 characters, one message per 10 seconds and 60 per hour. Ignores and mutes apply, and recipients can report a message to share its text with staff. Private messages are stored separately from public world topics and are never posted to the public feed.
 
 The public [cookie policy](client/cookies.html) documents the session cookie, theme
@@ -200,6 +207,10 @@ Google Analytics 4 can be configured directly or through Tag Manager and loads
 only after analytics consent. AdSense supports Google Privacy & messaging, with ad
 requests gated by local opt-in and the CMP's live consent result. Its loader URL
 defaults to blank; publish your message and follow [the tracking integration guide](docs/COOKIE-CONSENT.md) to enable it.
+
+For a direct Google tag, set `GOOGLE_TAG_ID` to your `GT-...` or `G-...` ID.
+It takes precedence over `GA4_MEASUREMENT_ID`; `GTM_CONTAINER_ID` takes precedence
+over both. Only one analytics loader runs.
 
 The **Settings** tab lets each player pick a colour theme (match the device, light or dark), link or remove an email address,
 and change their password. The theme is saved on the account (`accounts.theme`) so it follows the player to every device.

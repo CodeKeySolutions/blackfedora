@@ -1,4 +1,5 @@
 import { combatActions } from './actions/combat.ts';
+import { servicesActions } from './actions/services.ts';
 import { privateMessageActions } from './actions/messages.ts';
 import type { PrivateMessage } from '../../../shared/src/index.ts';
 import { operationActions } from './actions/operations.ts';
@@ -884,25 +885,6 @@ const hospCost = (player: PlayerState, now: number) =>
   Math.ceil((player.hosp - now) / MIN) * (6 + lvl(player) * 2);
 const bailCost = (player: PlayerState, now: number) =>
   Math.ceil((player.jail - now) / MIN) * (10 + lvl(player) * 3);
-const clinic: Action = async (context) => {
-  const player = context.state;
-  if (player.hosp <= context.now) return no('You are not in hospital.');
-  const cost = hospCost(player, context.now);
-  if (player.cash < cost) return no('The clinic wants ' + money(cost) + '.');
-  player.cash -= cost;
-  player.hosp = 0;
-  player.hp = Math.max(player.hp, Math.round(maxHp(player) * 0.5));
-  return ok('Discharged for ' + money(cost) + '.');
-};
-const bail: Action = async (context) => {
-  const player = context.state;
-  if (player.jail <= context.now) return no('You are not in jail.');
-  const cost = bailCost(player, context.now);
-  if (player.cash < cost) return no('Bail is ' + money(cost) + '.');
-  player.cash -= cost;
-  player.jail = 0;
-  return ok('Bail paid: ' + money(cost) + '.');
-};
 const chat: Action = async (context, action) => {
   const raw = str(action.text, 200).trim();
   if (!raw) return no('Say something.');
@@ -1229,8 +1211,8 @@ export const ACTIONS = createActionRegistry({
   artclear,
   dep,
   wd,
-  clinic,
-  bail,
+  clinic: servicesActions.clinic,
+  bail: servicesActions.bail,
   chat,
   report,
   ignore,

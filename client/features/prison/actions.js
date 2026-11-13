@@ -1,13 +1,7 @@
-
+import { performAction } from "../../core/api.js";
 
 const prisonActions = {
-  "prison:visit": {
-    label: "Visit Prison",
-    action: () => {
-      // Logic to visit the prison
-      console.log("Visiting the prison...");
-    }
-    },
-}
+  "prison:bail": ({ id }) => performAction("bail", { tid: id }),
+};
 
 export { prisonActions };

@@ -15,6 +15,7 @@ import { modFeature } from "./mod/index.js";
 import { settingsFeature } from "./settings/index.js";
 import { storeFeature } from "./store/index.js";
 import { prisonFeatures } from "./prison/index.js";
+import { hospitalFeature } from "./hospital/index.js";
 
 const featureDefinitions = [
   homeFeature,
@@ -28,12 +29,14 @@ const featureDefinitions = [
   messagesFeature,
   ranksFeature,
   downtownFeature,
+    hospitalFeature,
+  prisonFeatures,
   authFeature,
   artFeature,
   modFeature,
   storeFeature,
   settingsFeature,
-  // prisonFeatures  
+
 ];
 const views = Object.fromEntries(
   featureDefinitions
