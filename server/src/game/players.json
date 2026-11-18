@@ -1,0 +1,47 @@
+[
+  {
+    "uid": "p_seed999boss",
+    "name": "Boss_999",
+    "level": 999,
+    "cash": 1000000,
+    "xp": 99900000,
+    "created": 1795012308225,
+    "seen": 1795012308225,
+    "hp": 100,
+    "heat": 0,
+    "t": 1795012308225,
+    "sk": {},
+    "inv": [],
+    "eq": {
+      "weapon": null,
+      "armor": null,
+      "style": null,
+      "tool": null
+    },
+    "q": [],
+    "jail": 0,
+    "hosp": 0,
+    "cd": {},
+    "dist": "docks",
+    "log": [
+      {
+        "t": 1795012308225,
+        "x": "Level 999 Boss with  cash"
+      }
+    ],
+    "st": {
+      "made": 0,
+      "sold": 0,
+      "crimes": 0,
+      "wins": 0,
+      "earned": 0,
+      "bestQ": 0,
+      "bestK": "",
+      "mugged": 0
+    },
+    "lastHit": {},
+    "art": "",
+    "idem": {},
+    "idemOrder": []
+  }
+]

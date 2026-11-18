@@ -1,5 +1,6 @@
 import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
+import type { PlayerState } from '../../../shared/src/index.ts';
 import { anthropicDrawer } from './art.ts';
 import { loadConfig } from './config.ts';
 import { createVerificationMailer } from './email.ts';
@@ -8,13 +9,22 @@ import { createPayments } from './payments.ts';
 import { MemoryStore } from './store/memory.ts';
 import { SqliteStore } from './store/sqlite.ts';
 
-// Resolve from this file so startup also works outside the project directory.
 // Host environment variables take precedence over values in .env.
 try {
-  loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)));
+  loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url))); // @ts-ignore
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
+
+// Load existing players from JSON file when using memory store
+const playerFile = new URL('../players.json', import.meta.url);
+let existingPlayers: Map<string, PlayerState> = new Map();
+try {
+  const content = await import('node:fs').then(fs => fs.promises.readFile(playerFile, 'utf8'));
+  if (content) {
+    existingPlayers = new Map(Object.fromEntries(JSON.parse(content).entries()));
+  }
+} catch {}
 
 const cfg = loadConfig();
 
@@ -46,10 +56,19 @@ const app = createApp({
   artDrawer: cfg.anthropicKey ? anthropicDrawer(cfg.anthropicKey, cfg.anthropicModel) : null,
 });
 
-app.server.listen(cfg.port, cfg.host, () => {
+app.server.listen(cfg.port, cfg.host, async () => {
   console.log(
     `BlackFedora listening on http://localhost:${cfg.port}  (store: ${cfg.store}${cfg.store === 'sqlite' ? ', ' + cfg.dbFile : ''})`,
   );
+
+  // Load existing players into memory store when using STORE=memory
+  if (cfg.store === 'memory' && existingPlayers.size > 0) {
+    for (const [uid, player] of existingPlayers) {
+      await app.store.put('players', uid, player);
+      console.log(`Loaded existing player: ${player.name}`);
+    }
+  }
+
   if (!cfg.anthropicKey)
     console.log('ANTHROPIC_API_KEY not set: the portrait and crest studio is turned off.');
   if (!verificationMailer) console.log('RESEND_API_KEY not set: email verification is turned off.');

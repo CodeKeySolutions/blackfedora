@@ -27,7 +27,9 @@ const REC = {
   havana: { n: "Fine Cigar", t: "roll", lvl: 5, in: { leaf: 6, wood: 1, paper: 1 }, en: 6, sec: 300, v: 150 },
   tonic: { n: "Doc's Tonic", t: "apoth", lvl: 1, in: { herb: 3, paper: 1 }, en: 3, sec: 60, v: 38 },
   salve: { n: "Ward Salve", t: "apoth", lvl: 4, in: { herb: 5, cloth: 2, whiskey: 1 }, en: 6, sec: 300, v: 180 },
-  papers: { n: "Forged Papers", t: "forge", lvl: 2, in: { paper: 4, brass: 1 }, en: 4, sec: 150, v: 110 },
+  papers: { n: "Forged Papers", t: "forge", lvl: 2, in: { paper: 4, brass: 1 }, en: 4, sec: 150, v: 110, slot: "tool" },
+  pistol: { n: "Revolver Pistol", t: "smith", lvl: 6, in: { revolver: 2, scrap: 5, brass: 2 }, en: 10, sec: 300, v: 450, slot: "weapon", pow: 28, uses: 60 },
+  id_card: { n: "Official ID", t: "forge", lvl: 5, in: { paper: 5, wood: 1, herb: 1 }, en: 7, sec: 300, v: 200, slot: "tool", pick: 15, uses: 20 },
   permit: { n: "Phony Permit", t: "forge", lvl: 4, in: { paper: 3, brass: 2, leaf: 1 }, en: 5, sec: 300, v: 160 }
 };
 const USE = {
