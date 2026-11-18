@@ -1,6 +1,6 @@
 import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import type { PlayerState } from '../../../shared/src/index.ts';
+import type { PlayerState } from '../types.ts';
 import { anthropicDrawer } from './art.ts';
 import { loadConfig } from './config.ts';
 import { createVerificationMailer } from './email.ts';
@@ -61,13 +61,13 @@ app.server.listen(cfg.port, cfg.host, async () => {
     `BlackFedora listening on http://localhost:${cfg.port}  (store: ${cfg.store}${cfg.store === 'sqlite' ? ', ' + cfg.dbFile : ''})`,
   );
 
-  // Load existing players into memory store when using STORE=memory
-  if (cfg.store === 'memory' && existingPlayers.size > 0) {
-    for (const [uid, player] of existingPlayers) {
-      await app.store.put('players', uid, player);
-      console.log(`Loaded existing player: ${player.name}`);
-    }
+  // Load existing players into MemoryStore when using STORE=memory
+if (cfg.store === 'memory' && existingPlayers.size > 0) {
+  for (const [uid, player] of existingPlayers.entries()) {
+    await store.put('players', uid, player);
+    console.log(`Loaded existing player: ${player.name}`);
   }
+}
 
   if (!cfg.anthropicKey)
     console.log('ANTHROPIC_API_KEY not set: the portrait and crest studio is turned off.');
