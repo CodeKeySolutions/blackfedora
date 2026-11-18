@@ -63,9 +63,17 @@ app.server.listen(cfg.port, cfg.host, async () => {
 
   // Load existing players into MemoryStore when using STORE=memory
 if (cfg.store === 'memory' && existingPlayers.size > 0) {
-  for (const [uid, player] of existingPlayers.entries()) {
-    await store.put('players', uid, player);
-    console.log(`Loaded existing player: ${player.name}`);
+  // Convert JSON to array of [uid, player] pairs for MemoryStore
+  const playersArray = Object.keys(existingPlayers).map(key => [
+    key,
+    existingPlayers.get(key)
+  ] as const);
+  
+  for (const pair of playersArray) {
+    await store.tx(async tx => {
+      await tx.put('players', pair[0], pair[1]);
+    });
+    console.log(`Loaded existing player: ${pair[1].name}`);
   }
 }
 
