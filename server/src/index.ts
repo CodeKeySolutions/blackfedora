@@ -1,6 +1,6 @@
 import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { PlayerState } from '../../shared/src/types.ts';
+import type { PlayerState } from '../../shared/src/types.ts';
 import { anthropicDrawer } from './art.ts';
 import { loadConfig } from './config.ts';
 import { createVerificationMailer } from './email.ts';
@@ -18,16 +18,16 @@ try {
 
 // Load existing players from JSON file when using memory store
 const playerFile = new URL('../players.json', import.meta.url);
-let existingPlayers: Map<string, PlayerState> | null = null;
+let existingPlayers: Map<string, PlayerState> | undefined = undefined;
 try {
   const content = await import('node:fs').then(fs => fs.promises.readFile(playerFile, 'utf8'));
   if (content) {
+    // JSON parse returns an array of [uid, player] pairs
     const jsonPlayers: [string, PlayerState][] = JSON.parse(content);
     existingPlayers = new Map(jsonPlayers);
   }
-} catch (error) {
-  // If file doesn't exist or can't be read, set to null
-  existingPlayers = null;
+} catch {
+  // If file doesn't exist or can't be read, leave as undefined
 }
 
 const cfg = loadConfig();
@@ -66,12 +66,9 @@ app.server.listen(cfg.port, cfg.host, async () => {
   );
 
   // Load existing players into MemoryStore when using STORE=memory
-if (cfg.store === 'memory' && existingPlayers.size > 0) {
-  // Convert JSON to array of [uid, player] pairs for MemoryStore
-  const playersArray = Object.keys(existingPlayers).map(key => [
-    key,
-    existingPlayers.get(key)
-  ] as const);
+if (cfg.store === 'memory' && existingPlayers && existingPlayers.size > 0) {
+  // Convert Map entries to array of [uid, player] pairs for transaction
+  const playersArray = Array.from(existingPlayers.entries());
   
   for (const pair of playersArray) {
     await store.tx(async tx => {
