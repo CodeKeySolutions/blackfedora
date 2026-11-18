@@ -1,6 +1,6 @@
 import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import type { PlayerState } from '../types.ts';
+import { PlayerState } from '../../shared/src/types.ts';
 import { anthropicDrawer } from './art.ts';
 import { loadConfig } from './config.ts';
 import { createVerificationMailer } from './email.ts';
@@ -18,13 +18,17 @@ try {
 
 // Load existing players from JSON file when using memory store
 const playerFile = new URL('../players.json', import.meta.url);
-let existingPlayers: Map<string, PlayerState> = new Map();
+let existingPlayers: Map<string, PlayerState> | null = null;
 try {
   const content = await import('node:fs').then(fs => fs.promises.readFile(playerFile, 'utf8'));
   if (content) {
-    existingPlayers = new Map(Object.fromEntries(JSON.parse(content).entries()));
+    const jsonPlayers: [string, PlayerState][] = JSON.parse(content);
+    existingPlayers = new Map(jsonPlayers);
   }
-} catch {}
+} catch (error) {
+  // If file doesn't exist or can't be read, set to null
+  existingPlayers = null;
+}
 
 const cfg = loadConfig();
 
