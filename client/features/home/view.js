@@ -20,6 +20,7 @@ import { renderNewspaper } from "./news.js";
 import { renderDeaths } from "./deaths.js";
 
 function renderHome() {
+  
   const level = playerLevel(),
     currentLevelXp = experienceForLevel(level),
     nextLevelXp = experienceForLevel(level + 1),
@@ -103,6 +104,8 @@ function renderHome() {
       worldState.feed.slice(0, 8).map(feedRow).join("") +
       "</ul>"
     : empty("The city is quiet.");
+
+  
   return (
     hero("Marrow Bay, 1931") +
     renderNewspaper() +

@@ -36,6 +36,7 @@ async function authenticate(mode) {
     try {
       await refreshPlayer();
       await refreshWorld();
+      if (window.rdt) rdt('track', 'SignUp');
       onAuthenticated();
     } catch {
       showAccountGate("error");
