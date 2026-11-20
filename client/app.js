@@ -78,7 +78,7 @@ async function boot() {
     if (!legacyToken) {
       viewState.authMode = "login";
      
-      window.rdt('track', 'PageVisit', {"page": "onboard"});
+     
       return showAccountGate("onboard");
     }
     setLegacyToken(legacyToken);
@@ -91,7 +91,7 @@ async function boot() {
         viewState.authMode = "login";
 
         
-      window.rdt('track', 'PageVisit', {"page": "onboard"});
+    
         return showAccountGate("onboard");
       }
       return showAccountGate("error");
@@ -113,6 +113,8 @@ function initializeClient() {
   if (initialized) return;
   initialized = true;
   
+  window.rdt && window.rdt('track', 'PageVisit', {"page": "onboard"});
+
   uiCallbacks.render = scheduleRender;
   uiCallbacks.toast = showToast;
   configureAuthentication(startClient);
