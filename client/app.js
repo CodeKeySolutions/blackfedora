@@ -61,6 +61,14 @@ async function boot() {
   try {
     playerResponse = await refreshPlayer();
   } catch (error) {
+
+    let triggered = false;
+    if(window.rdt && !triggered) {      
+      window.rdt('track', 'PageVisit', {"page": "onboard"});
+      triggered = true;
+    }
+
+    // window.rdt && window.rdt('track', 'PageVisit', {"page": "onboard"});
     if (error.code === "banned") {
       viewState.authMode = "login";
       showAccountGate("onboard");
@@ -70,6 +78,7 @@ async function boot() {
     const legacyToken = readLegacyToken();
     if (!legacyToken) {
       viewState.authMode = "login";
+     
       return showAccountGate("onboard");
     }
     setLegacyToken(legacyToken);
@@ -80,6 +89,8 @@ async function boot() {
       if (error.status === 401) {
         removeLegacyToken();
         viewState.authMode = "login";
+
+        
         return showAccountGate("onboard");
       }
       return showAccountGate("error");
@@ -104,6 +115,7 @@ function initializeClient() {
   uiCallbacks.render = scheduleRender;
   uiCallbacks.toast = showToast;
   configureAuthentication(startClient);
+ 
   bindEvents();
 }
 
