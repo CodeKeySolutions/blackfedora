@@ -24,7 +24,7 @@ export interface AppOptions {
   gtmContainerId?: string;
   adsensePublisherId?: string;
   googleCmpScriptUrl?: string;
-  redditPixelId?: string;
+  loadredditPixel?: string;
 }
 
 /** Constructed once per application and passed to route modules explicitly. */

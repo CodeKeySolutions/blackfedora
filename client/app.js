@@ -17,7 +17,7 @@ import { showToast } from "./components/toast.js";
 import { configureAuthentication } from "./features/auth/actions.js";
 import { bindEvents } from "./app/events.js";
 import { handleCheckoutReturn } from "./features/store/actions.js";
-import { initializeGoogleTag } from "./core/google-analytics.js";
+import { initializeGoogleTag, loadRedditPixel } from "./core/google-analytics.js";
 import { initializeGoogleTagManager } from "./core/google-tag-manager.js";
 import { initializeGooglePrivacy } from "./core/google-privacy.js";
 
@@ -49,7 +49,8 @@ async function boot() {
     const config = await requestApi("GET", "/api/config");
     viewState.artEnabled = !!config.art;
     initializeGooglePrivacy(config.adsensePublisherId, config.googleCmpScriptUrl);
-    if(config.loadredditPixel) loadredditPixel (config.redditPixelId);
+    if(config.loadredditPixel) loadRedditPixel(config.loadredditPixel);
+    
     if (config.gtmContainerId) initializeGoogleTagManager(config.gtmContainerId);
     else initializeGoogleTag(config.googleTagId || config.ga4MeasurementId);
     

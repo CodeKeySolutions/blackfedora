@@ -10,7 +10,7 @@ export function registerPublicRoutes(router: Router, { options, payments }: Serv
       ga4MeasurementId: options.ga4MeasurementId || '',
       googleTagId: options.googleTagId || '',
       gtmContainerId: options.gtmContainerId || '',
-      redditPixelId: options.redditPixelId || '',
+      loadredditPixel: options.loadredditPixel || '',
       adsensePublisherId: options.adsensePublisherId || '',
       googleCmpScriptUrl: options.googleCmpScriptUrl || '',
     }),

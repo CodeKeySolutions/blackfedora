@@ -26,7 +26,7 @@ export interface Config {
   gtmContainerId: string;
   adsensePublisherId: string;
   googleCmpScriptUrl: string;
-  redditPixelId?: string;
+  loadredditPixel?: string;
  
 }
 
@@ -60,7 +60,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   // Route it to gtag.js; gtm.js only accepts actual GTM containers.
   const legacyGoogleTagId = /^(GT|G)-[A-Z0-9]+$/.test(configuredGtmId) ? configuredGtmId : '';
   const gtmContainerId = legacyGoogleTagId ? '' : configuredGtmId;
-  const redditPixelId = (env.REDDIT_PIXEL_ID || '').trim();
+  const loadredditPixel = (env.REDDIT_PIXEL_ID || '').trim();
   // if (gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(gtmContainerId)) {
   //   throw new Error(
   //     'GTM_CONTAINER_ID must be a Google Tag Manager container ID beginning with GTM-. For a direct Google tag beginning with GT- or G-, use GOOGLE_TAG_ID instead. Leave GTM_CONTAINER_ID blank to disable Tag Manager.',
@@ -102,7 +102,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ga4MeasurementId,
     googleTagId,
     gtmContainerId,
-    redditPixelId,
+    loadredditPixel,
     adsensePublisherId,
     googleCmpScriptUrl,
   };
