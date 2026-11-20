@@ -113,8 +113,32 @@ export async function registerAccount(
       }))
         await transaction.del('auth', storedSession.id);
     }
+
+    fetch('https://ads-api.reddit.com/api/v3/pixels/p2_19zhgaghc6g80/conversion_events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.REDDIT_PIXEL_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          events: [
+            {
+              event_at: Date.now(),
+              action_source: 'website',
+              type: {
+                tracking_type: 'CUSTOM',
+                custom_event_name: 'account_registration',
+              },
+            },
+          ],
+        },
+      }),
+    }).catch((err) => console.error('Failed to send Reddit pixel event:', err));
+
     return createSession(transaction, player.uid);
-  });
+  }
+  );
 }
 
 export async function login(store: Store, username: unknown, password: unknown) {

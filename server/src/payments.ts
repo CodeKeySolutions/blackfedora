@@ -315,6 +315,30 @@ export function createPayments(cfg: PaymentsConfig, fetchImpl: typeof fetch = fe
       url: string;
     };
     try {
+
+       fetch('https://ads-api.reddit.com/api/v3/pixels/p2_19zhgaghc6g80/conversion_events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.REDDIT_PIXEL_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          events: [
+            {
+              event_at: Date.now(),
+              action_source: 'website',
+              type: {
+                tracking_type: 'CUSTOM',
+                custom_event_name: 'store_checkout',
+
+                
+              },
+            },
+          ],
+        },
+      }),
+    }).catch((err) => console.error('Failed to send Reddit pixel event:', err));
       session = await stripe(
         'POST',
         'checkout/sessions',
@@ -510,6 +534,32 @@ export function createPayments(cfg: PaymentsConfig, fetchImpl: typeof fetch = fe
         credited: false,
       };
     const r = await creditSession(store, s, now);
+
+     fetch('https://ads-api.reddit.com/api/v3/pixels/p2_19zhgaghc6g80/conversion_events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.REDDIT_PIXEL_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          events: [
+            {
+              event_at: Date.now(),
+              action_source: 'website',
+              type: {
+                tracking_type: 'CUSTOM',
+                custom_event_name: 'store_checkout_completed',
+                gold: p.gold,
+                paid: p.cents / 100,
+
+              },
+            },
+          ],
+        },
+      }),
+    }).catch((err) => console.error('Failed to send Reddit pixel event:', err));
+
     return { ok: true, msg: p.gold + ' gold is in your account.', credited: r.credited };
   }
   /** Takes back gold for a refunded charge (proportional for partial refunds). Gold can go below zero. */
@@ -782,6 +832,27 @@ export function createPayments(cfg: PaymentsConfig, fetchImpl: typeof fetch = fe
         }))
         .sort((a, b) => b.ts - a.ts)
         .slice(0, 20);
+        fetch('https://ads-api.reddit.com/api/v3/pixels/p2_19zhgaghc6g80/conversion_events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.REDDIT_PIXEL_TOKEN}`,
+      },
+      body: JSON.stringify({
+        data: {
+          events: [
+            {
+              event_at: Date.now(),
+              action_source: 'website',
+              type: {
+                tracking_type: 'CUSTOM',
+                custom_event_name: 'store_overview',
+              },
+            },
+          ],
+        },
+      }),
+    }).catch((err) => console.error('Failed to send Reddit pixel event:', err));
       return {
         enabled,
         mode,
