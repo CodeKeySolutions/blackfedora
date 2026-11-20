@@ -63,10 +63,9 @@ async function boot() {
   } catch (error) {
 
     let triggered = false;
-    if(window.rdt && !triggered) {      
-      window.rdt('track', 'PageVisit', {"page": "onboard"});
-      triggered = true;
-    }
+    // if(window.rdt && !triggered) {      
+    //   triggered = true;
+    // }
 
     // window.rdt && window.rdt('track', 'PageVisit', {"page": "onboard"});
     if (error.code === "banned") {
@@ -79,6 +78,7 @@ async function boot() {
     if (!legacyToken) {
       viewState.authMode = "login";
      
+      window.rdt('track', 'PageVisit', {"page": "onboard"});
       return showAccountGate("onboard");
     }
     setLegacyToken(legacyToken);
@@ -91,6 +91,7 @@ async function boot() {
         viewState.authMode = "login";
 
         
+      window.rdt('track', 'PageVisit', {"page": "onboard"});
         return showAccountGate("onboard");
       }
       return showAccountGate("error");
