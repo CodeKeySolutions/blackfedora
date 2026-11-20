@@ -49,8 +49,10 @@ async function boot() {
     const config = await requestApi("GET", "/api/config");
     viewState.artEnabled = !!config.art;
     initializeGooglePrivacy(config.adsensePublisherId, config.googleCmpScriptUrl);
+    if(config.loadredditPixel) loadredditPixel (config.redditPixelId);
     if (config.gtmContainerId) initializeGoogleTagManager(config.gtmContainerId);
     else initializeGoogleTag(config.googleTagId || config.ga4MeasurementId);
+    
   } catch {
     return showAccountGate("error");
   }
@@ -97,6 +99,7 @@ let initialized = false;
 function initializeClient() {
   if (initialized) return;
   initialized = true;
+  
   uiCallbacks.render = scheduleRender;
   uiCallbacks.toast = showToast;
   configureAuthentication(startClient);

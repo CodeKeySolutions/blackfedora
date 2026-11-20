@@ -49,6 +49,7 @@ const app = createApp({
   ga4MeasurementId: cfg.ga4MeasurementId,
   googleTagId: cfg.googleTagId,
   gtmContainerId: cfg.gtmContainerId,
+  redditPixelId: cfg.redditPixelId,
   adsensePublisherId: cfg.adsensePublisherId,
   googleCmpScriptUrl: cfg.googleCmpScriptUrl,
   payments: createPayments({

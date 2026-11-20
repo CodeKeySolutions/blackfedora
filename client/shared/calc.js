@@ -102,7 +102,7 @@ function turfOwner(W, d, now) {
 function crimeBlock(S, c) {
   if (lvl(S) < c.lvl) return "Level " + c.lvl;
   if (c.gear && c.gear.weapon && gv(S, "weapon", "pow") < c.gear.weapon) return "Weapon power " + c.gear.weapon + "+";
-  if (c.gear && c.tool && !S.eq.tool) return "Lockpick set";
+  if (c.tool && !S.eq.tool) return "Lockpick set";
   if (c.need) {
     for (const [k, q] of Object.entries(c.need)) if (count(S, k) < q) return q + "\xD7 " + ln(k);
   }

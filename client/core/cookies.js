@@ -11,6 +11,7 @@ function readCookieConsent(storage, now = Date.now()) {
         typeof saved.analytics !== "boolean" || typeof saved.advertising !== "boolean" ||
         !Number.isFinite(saved.updatedAt) || saved.updatedAt > now ||
         now - saved.updatedAt >= CONSENT_LIFETIME) return null;
+        
     return { necessary: true, analytics: saved.analytics, advertising: saved.advertising,
       version: CONSENT_VERSION, updatedAt: saved.updatedAt };
   } catch {
