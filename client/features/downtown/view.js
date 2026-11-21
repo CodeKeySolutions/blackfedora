@@ -33,20 +33,20 @@ function renderDowntown() {
         money(playerState.bank) +
         "</p>",
     ) +
-    panel(
-      "Clinic",
-      playerStatus.hosp
-        ? '<p style="margin:0 0 8px">You are in hospital for ' +
-            until(playerState.hosp) +
-            ".</p>" +
-            buttonHtml(
-              "clinic",
-              "Pay " + money(hospitalCost()) + " and walk out",
-              {},
-              "pri",
-            )
-        : '<p class="mut" style="margin:0">You are not admitted. A Ward Salve cuts hospital time, and tonics restore life.</p>',
-    ) +
+    // panel(
+    //   "Clinic",
+    //   playerStatus.hosp
+    //     ? '<p style="margin:0 0 8px">You are in hospital for ' +
+    //         until(playerState.hosp) +
+    //         ".</p>" +
+    //         buttonHtml(
+    //           "clinic",
+    //           "Pay " + money(hospitalCost()) + " and walk out",
+    //           {},
+    //           "pri",
+    //         )
+    //     : '<p class="mut" style="margin:0">You are not admitted. A Ward Salve cuts hospital time, and tonics restore life.</p>',
+    // ) +
     
     // panel(
     //   "Jail office",
@@ -61,7 +61,7 @@ function renderDowntown() {
     //   "Pawnbroker",
     //   '<p class="sm mut" style="margin:0">Select any item in your Stash and pawn it. Raw materials fetch half their street value, crafted goods about a third. Players pay more.</p>',
     // ) +
-    panel("Portrait studio", studio("portrait")) +
+    // panel("Portrait studio", studio("portrait")) +
     careRoster("hospital") +
     careRoster("prison") +
     "</div>"   
