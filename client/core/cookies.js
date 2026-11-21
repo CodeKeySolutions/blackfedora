@@ -56,6 +56,12 @@ function initializeCookieNotice() {
   function choose(allowAnalytics, allowAdvertising) {
     consent = { necessary: true, analytics: allowAnalytics, advertising: allowAdvertising,
       version: CONSENT_VERSION, updatedAt: Date.now() };
+
+      if(allowAnalytics) {
+        
+        window.rdt && window.rdt('track', 'PageVisit', {"page": "onboard"});
+      }
+
     let persisted = false;
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
