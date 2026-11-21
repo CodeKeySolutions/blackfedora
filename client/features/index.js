@@ -29,8 +29,7 @@ const featureDefinitions = [
   messagesFeature,
   ranksFeature,
   downtownFeature,
-    hospitalFeature,
-  prisonFeatures,
+
   authFeature,
   artFeature,
   modFeature,

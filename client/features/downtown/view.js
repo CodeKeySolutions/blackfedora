@@ -6,7 +6,17 @@ import { playerState } from "../../core/state.js";
 import { until } from "../../components/time.js";
 import { bailCost, hospitalCost } from "./selectors.js";
 import { studio } from "../art/view.js";
+import { careRoster } from "../../components/care-roster.js";
 
+
+// const hospitalFeature = {
+//   id: "hospital",
+//   label: "Hospital",
+//   render: () => careRoster("hospital"),
+//   actions: {
+//     "hospital:treat": ({ id }) => performAction("clinic", { tid: id }),
+//   },
+// };
 function renderDowntown() {
   const now = clock(),
     playerStatus = statusOf(now);
@@ -37,6 +47,7 @@ function renderDowntown() {
             )
         : '<p class="mut" style="margin:0">You are not admitted. A Ward Salve cuts hospital time, and tonics restore life.</p>',
     ) +
+    
     panel(
       "Jail office",
       playerStatus.jail
@@ -50,8 +61,12 @@ function renderDowntown() {
       "Pawnbroker",
       '<p class="sm mut" style="margin:0">Select any item in your Stash and pawn it. Raw materials fetch half their street value, crafted goods about a third. Players pay more.</p>',
     ) +
-    panel("Portrait studio", studio("portrait")) +
-    "</div>"
+    // panel("Portrait studio", studio("portrait")) +
+    careRoster("hospital") +
+    careRoster("prison") +
+    "</div>"   
+
+
   );
 }
 
