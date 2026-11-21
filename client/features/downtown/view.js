@@ -62,8 +62,8 @@ function renderDowntown() {
       '<p class="sm mut" style="margin:0">Select any item in your Stash and pawn it. Raw materials fetch half their street value, crafted goods about a third. Players pay more.</p>',
     ) +
     // panel("Portrait studio", studio("portrait")) +
-    careRoster("hospital") +
-    careRoster("prison") +
+    // careRoster("hospital") +
+    // careRoster("prison") +
     "</div>"   
 
 
