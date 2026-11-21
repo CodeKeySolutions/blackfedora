@@ -5,17 +5,17 @@ const bankDeposit = (amount) => performAction("dep", { a: amount });
 
 const bankWithdraw = (amount) => performAction("wd", { a: amount });
 
-const payHospital = () => performAction("clinic");
+// const payHospital = () => performAction("clinic");
 
-const payBail = () => performAction("bail");
-const treatHospital = (id) => performAction("clinic", { tid: id });
-const bailOut = (id) => performAction("jail", { tid: id });
+// const payBail = () => performAction("bail");
+const treatHospital = (id) => performAction("hospital:treat", { tid: id });
+const bailOut = (id) => performAction("prison:bail", { tid: id });
 
 const downtownActions = {
   dep: () => bankDeposit(inputNumber("bk")),
   wd: () => bankWithdraw(inputNumber("bk")),
-  clinic: () => payHospital(),
-  bail: () => payBail(),
+  // clinic: () => payHospital(),
+  // bail: () => payBail(),
   treat: ({ id }) => treatHospital(id),
   bailout: ({ id }) => bailOut(id),
 };

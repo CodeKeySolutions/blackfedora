@@ -55,9 +55,9 @@ function careRoster(kind) {
         ? "Pay for your own treatment or help another patient. Treatment ends hospital time and restores life to at least half."
         : "Pay your own bail or release another prisoner. Bail ends jail time; hospital treatment is separate.") +
       " Payments come from your pocket cash. Prices depend on remaining time and player level.</p>" +
-      '<p class="num">Your cash: ' +
-      money(playerState?.cash || 0) +
-      "</p>" +
+      // '<p class="num">Your cash: ' +
+      // money(playerState?.cash || 0) +
+      // "</p>" +
       (rows
         ? tableWrapper(
             '<table class="tbl"><thead><tr><th>Player</th><th class="r">Level</th><th>Time remaining</th><th class="r">Cost</th><th>Action</th></tr></thead><tbody>' +
