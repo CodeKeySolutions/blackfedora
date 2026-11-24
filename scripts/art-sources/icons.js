@@ -50,7 +50,11 @@ const iconPaths = {
     '<rect x="5" y="2.5" width="14" height="19" rx="1"/><circle cx="12" cy="9.5" r="3"/><path d="M7.5 18.5c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4"/><path d="M5 5.5h14"/>',
   permit:
     '<rect x="2.5" y="5.5" width="19" height="13" rx="1"/><path d="M5.5 9.5h8M5.5 12.5h6M5.5 15.5h4"/><circle cx="17" cy="13" r="2.6"/><path d="M15.6 15.2l-.8 2.8 2.2-1 2.2 1-.8-2.8"/>',
-};
+  hospital:
+  '<g xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M8.504 0 L12.004 0 L12.004 20 L8.504 20 Z" class="cls-1"/><path fill="#000" d="M20.014 8.289 L20 11.789 L0 11.709 L0.014 8.209 Z" class="cls-1"/></g>'
+      
+    
+  };
 
 const unknownIcon = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 16.3v.2"/>';
 

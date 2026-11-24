@@ -5,6 +5,7 @@ import { playerNameHtml, familyTagHtml } from "./player.js";
 import { buttonHtml } from "./button.js";
 import { empty, panel, tableWrapper } from "./layout.js";
 import { until } from "./time.js";
+import { icon } from "./art/icons.js";
 
 function careRoster(kind) {
   const hospital = kind === "hospital",
@@ -49,7 +50,7 @@ function careRoster(kind) {
     })
     .join("");
   return panel(
-    hospital ? "Hospital" : "Prison",
+    hospital ? "Hospital"+ icon("hospital") : "Prison",
     '<p class="sm mut">' +
       (hospital
         ? "Pay for your own treatment or help another patient. Treatment ends hospital time and restores life to at least half."
