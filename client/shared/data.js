@@ -28,7 +28,7 @@ const REC = {
   tonic: { n: "Doc's Tonic", t: "apoth", lvl: 1, in: { herb: 3, paper: 1 }, en: 3, sec: 60, v: 38 },
   salve: { n: "Ward Salve", t: "apoth", lvl: 4, in: { herb: 5, cloth: 2, whiskey: 1 }, en: 6, sec: 300, v: 180 },
   papers: { n: "Forged Papers", t: "forge", lvl: 2, in: { paper: 4, brass: 1 }, en: 4, sec: 150, v: 110, slot: "tool" },
-  //  counterfeit:{n:'Counterfeit Cash',t:'forge',lvl:1,in:{paper:5,herb:1},en:5,sec:300,v:150, uses: 1},
+  counterfeit: { n: "Counterfeit Cash", t: "forge", lvl: 1, in: { paper: 5, herb: 1 }, en: 5, sec: 300, v: 150, uses: 1 },
   pistol: { n: "Revolver Pistol", t: "smith", lvl: 6, in: { revolver: 2, scrap: 5, brass: 2 }, en: 10, sec: 300, v: 450, slot: "weapon", pow: 28, uses: 60 },
   id_card: { n: "Official ID", t: "forge", lvl: 5, in: { paper: 5, wood: 1, herb: 1 }, en: 7, sec: 300, v: 200, slot: "tool", pick: 15, uses: 20 },
   permit: { n: "Phony Permit", t: "forge", lvl: 4, in: { paper: 3, brass: 2, leaf: 1 }, en: 5, sec: 300, v: 160 }
@@ -41,8 +41,7 @@ const USE = {
   tonic: { cd: "med", hp: 35 },
   salve: { cd: "med", hosp: 40 },
   papers: { jail: 1 },
-  permit: { heat: 30 },
-  counterfeit: { cd: "use", en: 50 }
+  permit: { heat: 30 }
 };
 const CD = { drink: 300, smoke: 240, med: 120 };
 const SLOTS = { weapon: "Weapon", armor: "Armor", style: "Style", tool: "Tool" };
@@ -79,7 +78,8 @@ const TITLES = {
   money: "Old Money",
   undertaker: "The Undertaker",
   ghost: "The Ghost",
-  cheese: "The Big Cheese"
+  cheese: "The Big Cheese",
+  beta: "Beta Tester"
 };
 const STORE_ITEMS = {
   gild: { n: "Gilded Name", gold: 400, kind: "cosmetic", tx: "Your name is printed in gold leaf on the player list, the ranks and street talk. Yours for good." },
@@ -88,6 +88,8 @@ const STORE_ITEMS = {
   lawyer: { n: "Mouthpiece", gold: 30, kind: "service", tx: "A sharp lawyer walks you out of jail right now." },
   doctor: { n: "House Call", gold: 30, kind: "service", tx: "A private doctor discharges you from hospital at half life." }
 };
+STORE_ITEMS['t_beta'].tx = 'A special title for beta testers. You can switch between your titles any time.';
+STORE_ITEMS['t_beta'].gold = 0; // beta testers get this title for free
 export {
   CD,
   CRIMES,
