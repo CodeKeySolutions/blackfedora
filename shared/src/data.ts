@@ -12,7 +12,7 @@ export const RAW: Record<string, RawMat> = {
 export const TR: Record<string, string> = {smith:'Smithing',tailor:'Tailoring',still:'Distilling',roll:'Cigar Rolling',apoth:'Apothecary',forge:'Forgery'};
 export const REC: Record<string, Recipe> = {
  knuckles:{n:'Brass Knuckles',t:'smith',lvl:1,in:{scrap:3,brass:1},en:4,sec:60,v:60,slot:'weapon',pow:8,uses:30},
- lockpick:{n:'Lockpick Set',t:'smith',lvl:1,in:{scrap:2,brass:1},en:3,sec:45,v:45,slot:'tool',pick:12,uses:14},
+  lockpick:{n:'Lockpick Set',t:'smith',lvl:1,in:{scrap:2,brass:1},en:3,sec:45,v:45,slot:'tool',pick:12,uses:14},
  blade:{n:'Switchblade',t:'smith',lvl:3,in:{scrap:4,wood:1,brass:1},en:5,sec:120,v:120,slot:'weapon',pow:14,uses:40},
  revolver:{n:'Snub Revolver',t:'smith',lvl:5,in:{scrap:6,wood:2,brass:3},en:8,sec:300,v:380,slot:'weapon',pow:26,uses:60},
  chopper:{n:'Drum Chopper',t:'smith',lvl:8,in:{revolver:1,scrap:8,wood:3,brass:4},en:12,sec:900,v:1500,slot:'weapon',pow:45,uses:80},
@@ -26,13 +26,14 @@ export const REC: Record<string, Recipe> = {
  tonic:{n:"Doc's Tonic",t:'apoth',lvl:1,in:{herb:3,paper:1},en:3,sec:60,v:38},
  salve:{n:'Ward Salve',t:'apoth',lvl:4,in:{herb:5,cloth:2,whiskey:1},en:6,sec:300,v:180},
  papers:{n:'Forged Papers',t:'forge',lvl:2,in:{paper:4,brass:1},en:4,sec:150,v:110,slot:'tool'},
+ counterfeit:{n:'Counterfeit Cash',t:'forge',lvl:1,in:{paper:5,herb:1},en:5,sec:300,v:150, uses: 1},
  pistol:{n:'Revolver Pistol',t:'smith',lvl:6,in:{revolver:2,scrap:5,brass:2},en:10,sec:300,v:450,slot:'weapon',pow:28,uses:60},
  id_card:{n:'Official ID',t:'forge',lvl:5,in:{paper:5,wood:1,herb:1},en:7,sec:300,v:200,slot:'tool',pick:15,uses:20},
  permit:{n:'Phony Permit',t:'forge',lvl:4,in:{paper:3,brass:2,leaf:1},en:5,sec:300,v:160}
 };
 export const USE: Record<string, UseEffect> = {
  whiskey:{cd:'drink',en:20},rye:{cd:'drink',en:45,ne:5},cigar:{cd:'smoke',ne:6},havana:{cd:'smoke',ne:16},
- tonic:{cd:'med',hp:35},salve:{cd:'med',hosp:40},papers:{jail:1},permit:{heat:30}
+ tonic:{cd:'med',hp:35},salve:{cd:'med',hosp:40},papers:{jail:1},permit:{heat:30},counterfeit:{cd:'use',en:50}  
 };
 export const CD: Record<string, number> = {drink:300,smoke:240,med:120};
 export const SLOTS: Record<string, string> = {weapon:'Weapon',armor:'Armor',style:'Style',tool:'Tool'};

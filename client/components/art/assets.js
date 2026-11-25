@@ -83,6 +83,7 @@ export const icons = {
   "salve": "/assets/art/icon-salve.9734520bd1eb.png",
   "papers": "/assets/art/icon-papers.7dcacf8bcbf8.png",
   "permit": "/assets/art/icon-permit.d3ea939bc060.png",
-  "hospital": "/assets/art/icon-hospital.a8f522d4648c.png",
+  "hospital": "/assets/art/icon-hospital.bacb55795383.png",
+  "prison": "/assets/art/icon-prison.3b3f222ea44c.png",
   "unknown": "/assets/art/icon-unknown.8a39bd0a8771.png"
 };

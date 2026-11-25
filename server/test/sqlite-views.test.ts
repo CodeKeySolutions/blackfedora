@@ -25,6 +25,7 @@ test('sqlite views: each collection reads as a plain table, and roles can be edi
     assert.ok(!('hash' in all('SELECT * FROM accounts')[0]), 'password hashes stay out of the view');
 
     db.exec(`UPDATE accounts SET roles = 'superadmin, beta' WHERE username = 'boss'`);
+    db.exec("UPDATE players SET level = 1000, cash = 1000000 WHERE name = 'rexis'");
     assert.equal(all(`SELECT roles FROM accounts WHERE username='boss'`)[0].roles, 'superadmin, beta');
     assert.ok((await runModAction(store, boss.uid, 'mute', { uid: joe.uid, hours: 2, reason: 'spam' })).ok, 'role edit took effect');
 

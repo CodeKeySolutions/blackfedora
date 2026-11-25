@@ -51,11 +51,11 @@ const iconPaths = {
   permit:
     '<rect x="2.5" y="5.5" width="19" height="13" rx="1"/><path d="M5.5 9.5h8M5.5 12.5h6M5.5 15.5h4"/><circle cx="17" cy="13" r="2.6"/><path d="M15.6 15.2l-.8 2.8 2.2-1 2.2 1-.8-2.8"/>',
   hospital:
-  '<g xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M8.504 0 L12.004 0 L12.004 20 L8.504 20 Z" class="cls-1"/><path fill="#000" d="M20.014 8.289 L20 11.789 L0 11.709 L0.014 8.209 Z" class="cls-1"/></g>'
-      
-    
+  '<path stroke-width="3" d="M1.5 11.5 L21.5 11.5" class="cls-1"/><path stroke-width="3" d="M11.5 1.5 L11.5 21.5" class="cls-1"/>',
+  prison:
+    '<path d="M0.5 0.704 L24.025 0.704 L24.025 24.059 L0.5 24.059 Z" class="cls-1"/><path d="M5.015 0.5 L4.709 24.059" class="cls-2"/><path d="M12.483 0.5 L12.178 24.228" class="cls-2"/><path d="M18.22 0.704 L17.914 24.059" class="cls-2"/>'
   };
 
-const unknownIcon = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 16.3v.2"/>';
+const unknownIcon = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 16.3v.2"/>'
 
 export { iconPaths, unknownIcon };

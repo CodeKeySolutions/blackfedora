@@ -50,7 +50,7 @@ function careRoster(kind) {
     })
     .join("");
   return panel(
-    hospital ? "Hospital"+ icon("hospital") : "Prison",
+    hospital ? "Hospital"+ icon("hospital") : "Prison "+ icon("prison"),
     '<p class="sm mut">' +
       (hospital
         ? "Pay for your own treatment or help another patient. Treatment ends hospital time and restores life to at least half."
