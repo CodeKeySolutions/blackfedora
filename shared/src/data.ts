@@ -70,7 +70,8 @@ export const GOLD_FEE = 0.10;
 export const TITLES: Record<string, string> = {
  accountant:'The Accountant',silk:'Silk Glove',owl:'Night Owl',royal:'Dockside Royalty',
  money:'Old Money',undertaker:'The Undertaker',ghost:'The Ghost',cheese:'The Big Cheese',
-    beta:'Beta Tester'
+    beta:'Beta Tester',
+      founder: "Founding Member"
 };
 export const STORE_ITEMS: Record<string, StoreItem> = {
  gild:{n:'Gilded Name',gold:400,kind:'cosmetic',tx:'Your name is printed in gold leaf on the player list, the ranks and street talk. Yours for good.'},
@@ -81,3 +82,5 @@ export const STORE_ITEMS: Record<string, StoreItem> = {
 };
 STORE_ITEMS['t_beta'].tx = 'A special title for beta testers. You can switch between your titles any time.';
 STORE_ITEMS['t_beta'].gold = 0; // beta testers get this title for free
+STORE_ITEMS['t_founder'].tx = 'A special title for the city founders. You can switch between your titles any time.';
+STORE_ITEMS['t_founder'].gold = 80; // founder get this title for free
