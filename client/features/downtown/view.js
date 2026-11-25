@@ -7,6 +7,7 @@ import { until } from "../../components/time.js";
 import { bailCost, hospitalCost } from "./selectors.js";
 import { studio } from "../art/view.js";
 import { careRoster } from "../../components/care-roster.js";
+import { icon } from "../../components/art/icons.js";
 
 
 // const hospitalFeature = {
@@ -23,7 +24,7 @@ function renderDowntown() {
   return (
     '<div class="cols">' +
     panel(
-      "The Vault",
+      "The Vault "+ icon("vault"),
       '<p class="sm mut" style="margin:0 0 8px">Cash in your pocket can be mugged. Cash in the Vault cannot. Deposits cost 2%.</p><div class="row"><input id="bk" type="number" min="1" value="100" aria-label="Amount">' +
         buttonHtml("dep", "Deposit", {}, "pri") +
         buttonHtml("wd", "Withdraw", {}) +

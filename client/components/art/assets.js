@@ -85,5 +85,6 @@ export const icons = {
   "permit": "/assets/art/icon-permit.d3ea939bc060.png",
   "hospital": "/assets/art/icon-hospital.bacb55795383.png",
   "prison": "/assets/art/icon-prison.3b3f222ea44c.png",
+  "vault": "/assets/art/icon-vault.7aad28e11ba2.png",
   "unknown": "/assets/art/icon-unknown.8a39bd0a8771.png"
 };

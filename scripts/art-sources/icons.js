@@ -53,7 +53,16 @@ const iconPaths = {
   hospital:
   '<path stroke-width="3" d="M1.5 11.5 L21.5 11.5" class="cls-1"/><path stroke-width="3" d="M11.5 1.5 L11.5 21.5" class="cls-1"/>',
   prison:
-    '<path d="M0.5 0.704 L24.025 0.704 L24.025 24.059 L0.5 24.059 Z" class="cls-1"/><path d="M5.015 0.5 L4.709 24.059" class="cls-2"/><path d="M12.483 0.5 L12.178 24.228" class="cls-2"/><path d="M18.22 0.704 L17.914 24.059" class="cls-2"/>'
+    '<path d="M0.5 0.704 L24.025 0.704 L24.025 24.059 L0.5 24.059 Z" class="cls-1"/><path d="M5.015 0.5 L4.709 24.059" class="cls-2"/><path d="M12.483 0.5 L12.178 24.228" class="cls-2"/><path d="M18.22 0.704 L17.914 24.059" class="cls-2"/>',
+  vault: 
+  '<path d="M0.2 12.2 C0.2 5.6 5.6 0.2 12.2 0.2 C18.9 0.2 24.2 5.6 24.2 12.2 C24.2 18.9 18.9 24.2 12.2 24.2 C5.6 24.2 0.2 18.9 0.2 12.2 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-miterlimit="10"/>'+
+    '<path d="M3.2 12.3 C3.2 7.3 7.3 3.3 12.2 3.3 C17.2 3.3 21.2 7.3 21.2 12.3 C21.2 17.2 17.2 21.2 12.2 21.2 C7.3 21.2 3.2 17.2 3.2 12.3 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-miterlimit="10"/>'+
+    '<path d="M8.2 12.3 C8.2 10 10 8.3 12.2 8.3 C14.5 8.3 16.2 10 16.2 12.3 C16.2 14.5 14.5 16.2 12.2 16.2 C10 16.2 8.2 14.5 8.2 12.3 Z" fill="#000000" stroke="#000000" stroke-width="0.5" stroke-miterlimit="10"/>'+
+    '<path d="M10.2 12.3 C10.2 11.1 11.1 10.3 12.2 10.3 C13.4 10.3 14.2 11.1 14.2 12.3 C14.2 13.4 13.4 14.3 12.2 14.3 C11.1 14.3 10.2 13.4 10.2 12.3 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-miterlimit="10"/>'+
+    '<path d="M12.2 5.3 L12.2 9.3" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10"/>'+
+    '<path d="M12.2 15.2 L12.2 19.2" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10"/>'+
+    '<path d="M9.2 12.2 L5.3 12.3" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10"/>'+
+    '<path d="M19.2 12.2 L15.3 12.3" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10"/>'
   };
 
 const unknownIcon = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 16.3v.2"/>'

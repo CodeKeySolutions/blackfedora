@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-25T11:27:20.398Z",
+  "generatedAt": "2026-11-25T17:00:03.235Z",
   "sourceFile": "..\\shared\\src\\data.ts",
   "hash": "50a625c589a259e1641538dca68de60bbfb9f5f480085db7ebb0fe712f7b8081",
   "data": "{\"exports\":[\"SEC\",\"MIN\",\"HOUR\",\"DAY\",\"MAXEN\",\"MAXNE\",\"FEE\",\"TURF_MIN\",\"HALF\",\"RAW\",\"TR\",\"REC\"],\"recipeCount\":0}"
